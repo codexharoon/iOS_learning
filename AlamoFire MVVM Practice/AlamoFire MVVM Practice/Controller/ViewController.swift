@@ -7,7 +7,7 @@
 
 import UIKit
 
-class ViewController: UIViewController, UITableViewDataSource {
+class ViewController: UIViewController, UITableViewDataSource,UITableViewDelegate {
     
     let userViewModel = UserViewModel()
     let postViewModel = PostViewModel()
@@ -40,6 +40,10 @@ class ViewController: UIViewController, UITableViewDataSource {
         cell.backgroundColor = statusColor
         
         return cell
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        userDataTable.deselectRow(at: indexPath, animated: true)
     }
 
 
