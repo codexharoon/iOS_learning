@@ -31,7 +31,7 @@ class UserViewModel{
                         self.vc?.userDataTable.reloadData()
                     }
                     
-                    print(self.usersArr)
+//                    print(self.usersArr)
                 }
                 catch let error{
                     print(error.localizedDescription)

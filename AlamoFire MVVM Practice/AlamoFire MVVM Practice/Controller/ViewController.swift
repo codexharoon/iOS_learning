@@ -10,6 +10,7 @@ import UIKit
 class ViewController: UIViewController, UITableViewDataSource {
     
     let userViewModel = UserViewModel()
+    let postViewModel = PostViewModel()
 
     @IBOutlet weak var userDataTable: UITableView!
     
@@ -18,6 +19,8 @@ class ViewController: UIViewController, UITableViewDataSource {
         // Do any additional setup after loading the view.
         userViewModel.vc = self
         userViewModel.getAllUsers()
+        
+        postViewModel.makePostRequest()
     }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int{
