@@ -16,8 +16,18 @@ class SecondViewController: UIViewController {
     
     @IBOutlet weak var bioText: UITextView!
     
+    @IBOutlet weak var activityIndicator: UIActivityIndicatorView!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        myImage.isHidden = true
+        myLabel.isHidden = true
+        bioText.isHidden = true
+        
+        activityIndicator.center = view.center
+        activityIndicator.style = .large
+        activityIndicator.hidesWhenStopped = true
         
         Task{
             do{
@@ -25,12 +35,18 @@ class SecondViewController: UIViewController {
             }
             catch{
                 print(error)
+                activityIndicator.stopAnimating()
+                
+                showErrorAlert()
             }
         }
     }
     
-
+    @MainActor
     func getGithubUserData() async throws {
+        self.view.isUserInteractionEnabled = false
+        activityIndicator.startAnimating()
+        
         let data = try await getGithubUser(username: username)
         
         print("username: \(data.login)")
@@ -43,6 +59,24 @@ class SecondViewController: UIViewController {
 //        try await loadImage(url: data.avatarUrl)
         
         myImage.imageFromServerURL(data.avatarUrl, placeHolder: UIImage(systemName: "person.circle"))
+        
+        activityIndicator.stopAnimating()
+        self.view.isUserInteractionEnabled = true
+        
+        myImage.isHidden = false
+        myLabel.isHidden = false
+        bioText.isHidden = false
+    }
+    
+    
+    func showErrorAlert(){
+        let alert = UIAlertController(title: "Something went wrong", message: "Invalid username or response from server", preferredStyle: .alert)
+        
+        alert.addAction(UIAlertAction(title: "OK", style: .cancel, handler: {_ in
+            self.navigationController?.popViewController(animated: true)
+        }))
+        
+        self.present(alert,animated: true)
     }
     
     

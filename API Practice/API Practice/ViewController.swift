@@ -27,7 +27,7 @@ class ViewController: UIViewController {
         
         vc.username = username
         
-        self.present(vc,animated: true)
+        self.navigationController?.pushViewController(vc, animated: true)
     }
     
 }
