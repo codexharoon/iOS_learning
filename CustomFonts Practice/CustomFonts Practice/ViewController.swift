@@ -17,9 +17,9 @@ class ViewController: UIViewController {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
         
-        myLabel.font = UIFont(name: "Roboto-Bold", size: 17)
+        myLabel.font = .RobotoBold(size: 17)
         
-        myTextView.font = UIFont(name: "Roboto-Bold", size: 14)
+        myTextView.font = .RobotoBold(size: 14)
     }
 
 
