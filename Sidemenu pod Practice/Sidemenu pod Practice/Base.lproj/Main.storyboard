@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="ULb-7V-ITz">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
@@ -8,7 +8,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--View Controller-->
+        <!--Home-->
         <scene sceneID="tne-QT-ifu">
             <objects>
                 <viewController id="BYZ-38-t0r" customClass="ViewController" customModule="Sidemenu_pod_Practice" customModuleProvider="target" sceneMemberID="viewController">
@@ -16,29 +16,29 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="zGW-P9-WGj">
-                                <rect key="frame" x="0.0" y="118" width="51" height="40"/>
+                            <containerView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="siT-mi-JBG">
+                                <rect key="frame" x="0.0" y="118" width="393" height="40"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="40" id="u08-Kh-FKw"/>
+                                    <constraint firstAttribute="height" constant="40" id="TpX-C6-bH7"/>
                                 </constraints>
-                                <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" image="line.3.horizontal" catalog="system"/>
                                 <connections>
-                                    <action selector="sideMenuBtn:" destination="BYZ-38-t0r" eventType="touchUpInside" id="ZFJ-bS-yAc"/>
+                                    <segue destination="1gi-zx-GFv" kind="embed" id="iqJ-a6-nhG"/>
                                 </connections>
-                            </button>
+                            </containerView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="zGW-P9-WGj" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="66V-fU-2FE"/>
-                            <constraint firstItem="zGW-P9-WGj" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="UsH-9o-aFP"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="siT-mi-JBG" secondAttribute="trailing" id="210-I5-Dnt"/>
+                            <constraint firstItem="siT-mi-JBG" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="9hU-KJ-FTu"/>
+                            <constraint firstItem="siT-mi-JBG" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="U2x-Cq-DPx"/>
                         </constraints>
                     </view>
+                    <tabBarItem key="tabBarItem" title="Home" image="house.fill" catalog="system" id="LaW-1h-nis"/>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="57" y="4"/>
+            <point key="canvasLocation" x="982.44274809160299" y="3.5211267605633805"/>
         </scene>
         <!--Menu View Controller-->
         <scene sceneID="eKn-2d-ezD">
@@ -136,7 +136,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="n78-e2-WVU" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1843.5114503816794" y="0.70422535211267612"/>
+            <point key="canvasLocation" x="2770.2290076335876" y="0.70422535211267612"/>
         </scene>
         <!--Side Menu Navigation Controller-->
         <scene sceneID="2Ze-Ih-l50">
@@ -157,17 +157,105 @@
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="6Vv-n7-dCL" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="916.79389312977094" y="0.70422535211267612"/>
+            <point key="canvasLocation" x="1843.5114503816794" y="0.70422535211267612"/>
+        </scene>
+        <!--Home-->
+        <scene sceneID="ohs-VU-PVd">
+            <objects>
+                <tabBarController title="Home" automaticallyAdjustsScrollViewInsets="NO" id="ULb-7V-ITz" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <tabBar key="tabBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="v3u-Gw-FjN">
+                        <autoresizingMask key="autoresizingMask"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    </tabBar>
+                    <connections>
+                        <segue destination="BYZ-38-t0r" kind="relationship" relationship="viewControllers" id="unS-M5-Y0B"/>
+                        <segue destination="NKZ-MD-OFs" kind="relationship" relationship="viewControllers" id="VWQ-pw-lfB"/>
+                    </connections>
+                </tabBarController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="8D4-3V-s14" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="55.725190839694655" y="3.5211267605633805"/>
+        </scene>
+        <!--Videos-->
+        <scene sceneID="fJ6-Si-DFf">
+            <objects>
+                <viewController storyboardIdentifier="VideosViewController" id="NKZ-MD-OFs" customClass="VideosViewController" customModule="Sidemenu_pod_Practice" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="gYj-uv-Jko">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <containerView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ijQ-jX-deL">
+                                <rect key="frame" x="0.0" y="118" width="393" height="40"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="40" id="8jO-jO-miO"/>
+                                </constraints>
+                                <connections>
+                                    <segue destination="1gi-zx-GFv" kind="embed" id="FYS-w1-cZd"/>
+                                </connections>
+                            </containerView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="x6k-y0-9Yt"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="ijQ-jX-deL" firstAttribute="top" secondItem="x6k-y0-9Yt" secondAttribute="top" id="0TV-UT-sz2"/>
+                            <constraint firstItem="ijQ-jX-deL" firstAttribute="leading" secondItem="x6k-y0-9Yt" secondAttribute="leading" id="A2H-f1-UtT"/>
+                            <constraint firstItem="ijQ-jX-deL" firstAttribute="trailing" secondItem="x6k-y0-9Yt" secondAttribute="trailing" id="fP8-LZ-JPl"/>
+                        </constraints>
+                    </view>
+                    <tabBarItem key="tabBarItem" title="Videos" image="video.bubble.fill" catalog="system" id="voH-3G-eEU"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Ohw-b2-xQg" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="290.83969465648852" y="839.43661971830988"/>
+        </scene>
+        <!--Container View Controller-->
+        <scene sceneID="qcW-hd-St9">
+            <objects>
+                <viewController storyboardIdentifier="ContainerViewController" id="1gi-zx-GFv" customClass="ContainerViewController" customModule="Sidemenu_pod_Practice" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="hZV-Ii-aUF">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="40"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="TKO-H4-pgX">
+                                <rect key="frame" x="16" y="0.0" width="51" height="40"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="40" id="1Cc-EQ-OlE"/>
+                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="40" id="ybN-Q5-asq"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" image="line.3.horizontal" catalog="system"/>
+                                <connections>
+                                    <action selector="sideMenuBtn:" destination="1gi-zx-GFv" eventType="touchUpInside" id="Pof-26-dFS"/>
+                                    <action selector="sideMenuBtn:" destination="BYZ-38-t0r" eventType="touchUpInside" id="WWf-az-voV"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="TKO-H4-pgX" firstAttribute="leading" secondItem="hZV-Ii-aUF" secondAttribute="leading" constant="16" id="AAF-oo-cbb"/>
+                            <constraint firstItem="TKO-H4-pgX" firstAttribute="top" secondItem="hZV-Ii-aUF" secondAttribute="top" id="ngM-ns-itb"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="X4m-Te-AmU" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1346" y="626"/>
         </scene>
     </scenes>
+    <inferredMetricsTieBreakers>
+        <segue reference="FYS-w1-cZd"/>
+    </inferredMetricsTieBreakers>
     <resources>
         <image name="bolt.fill" catalog="system" width="100" height="128"/>
         <image name="gearshape.fill" catalog="system" width="128" height="123"/>
+        <image name="house.fill" catalog="system" width="128" height="104"/>
         <image name="line.3.horizontal" catalog="system" width="128" height="65"/>
         <image name="list.bullet.rectangle.portrait.fill" catalog="system" width="115" height="128"/>
         <image name="moon.fill" catalog="system" width="128" height="125"/>
         <image name="person.circle.fill" catalog="system" width="128" height="123"/>
         <image name="person.fill" catalog="system" width="128" height="120"/>
+        <image name="video.bubble.fill" catalog="system" width="128" height="110"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
