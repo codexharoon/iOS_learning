@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import SwiftyJSON
 
 class ViewController: UIViewController {
     
@@ -13,12 +14,13 @@ class ViewController: UIViewController {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
         
-//        readUsersDataFromJsonFile()
-        jsonParsingUsingCodable()
+//        jsonParsingUsingJsonSerialization()
+//        jsonParsingUsingCodable()
+        jsonParsingUsingSwiftyJson()
     }
     
     
-    func readUsersDataFromJsonFile(){
+    func jsonParsingUsingJsonSerialization(){
         if let path = Bundle.main.path(forResource: "data", ofType: "json"){
             
             do{
@@ -48,6 +50,32 @@ class ViewController: UIViewController {
     }
     
     
+    func jsonParsingUsingSwiftyJson(){
+        if let path = Bundle.main.path(forResource: "data", ofType: "json"){
+            
+            do{
+                let data = try Data(contentsOf: URL(fileURLWithPath: path))
+                
+                let parsedData = try JSON(data:data)
+                
+                let users = parsedData["users"]
+                
+                for user in users.arrayValue{
+                    print(user["name"].stringValue)
+                    
+                    print(user["skills"].arrayValue.map({item in
+                        return item.stringValue
+                    }))
+                }
+                
+            }
+            catch let error{
+                print(error.localizedDescription)
+            }
+        }
+    }
+    
+    
     
     func jsonParsingUsingCodable(){
         if let path = Bundle.main.path(forResource: "data", ofType: "json"){
@@ -60,7 +88,7 @@ class ViewController: UIViewController {
                     let users = parsedData.users
                     
                     for user in users {
-                        
+            
                         let name = user.name
                         let email = user.email
                         
