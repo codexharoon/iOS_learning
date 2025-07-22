@@ -21,6 +21,10 @@ class ViewController: UIViewController {
         sideMenu = menu
         sideMenu?.leftSide = true
         SideMenuManager.default.leftMenuNavigationController = menu
+        
+        SideMenuManager.default.addPanGestureToPresent(toView: self.view)
+        SideMenuManager.default.addScreenEdgePanGesturesToPresent(toView: self.view,forMenu: .left)
+
     }
     
     
