@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="5gg-2p-rRv">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="collection view cell content view" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Home-->
+        <scene sceneID="tne-QT-ifu">
+            <objects>
+                <viewController storyboardIdentifier="ViewController" id="BYZ-38-t0r" customClass="ViewController" customModule="ImageScannertoTextPdf" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="KLx-nt-MbG">
+                                <rect key="frame" x="16" y="123" width="51" height="30"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="30" id="mBh-Hc-NZa"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" image="line.3.horizontal" catalog="system"/>
+                                <connections>
+                                    <action selector="sideMenuBtnAction:" destination="BYZ-38-t0r" eventType="touchUpInside" id="I1b-ic-Yxe"/>
+                                </connections>
+                            </button>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="IVO-Z9-8ez">
+                                <rect key="frame" x="16" y="208" width="361" height="200"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="aSa-Wu-xgS">
+                                        <rect key="frame" x="0.0" y="0.0" width="361" height="60"/>
+                                        <color key="tintColor" systemColor="systemCyanColor"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" image="camera" catalog="system" title="Take Photos" imagePadding="10"/>
+                                        <connections>
+                                            <action selector="takePhotosBtnAction:" destination="BYZ-38-t0r" eventType="touchUpInside" id="4WQ-2I-t0f"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="BJQ-bd-Mp0">
+                                        <rect key="frame" x="0.0" y="70" width="361" height="60"/>
+                                        <color key="tintColor" systemColor="systemIndigoColor"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" image="document" catalog="system" title="Scan Documents" imagePadding="10"/>
+                                        <connections>
+                                            <action selector="scanDocumentBtnAction:" destination="BYZ-38-t0r" eventType="touchUpInside" id="mSX-4P-EIk"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="oM4-C9-8W9">
+                                        <rect key="frame" x="0.0" y="140" width="361" height="60"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" image="photo" catalog="system" title="Select Images" imagePadding="10"/>
+                                        <connections>
+                                            <action selector="selectImagesBtnActions:" destination="BYZ-38-t0r" eventType="touchUpInside" id="8Au-NO-XTW"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="200" id="tYq-QJ-rHS"/>
+                                </constraints>
+                            </stackView>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="dQb-50-SeE">
+                                <rect key="frame" x="16" y="448" width="377" height="150"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="150" id="jHz-Hf-VpX"/>
+                                </constraints>
+                                <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="ddO-5j-8hq">
+                                    <size key="itemSize" width="158" height="155"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                </collectionViewFlowLayout>
+                                <cells>
+                                    <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="cell" id="tVn-Fe-mgo" customClass="ImageCollectionViewCell" customModule="ImageScannertoTextPdf" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="-2.6666666666666665" width="158" height="155"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="yEo-ix-6aS">
+                                            <rect key="frame" x="0.0" y="0.0" width="158" height="155"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="tLD-Gx-EQx">
+                                                    <rect key="frame" x="2" y="2" width="154" height="151"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="145" id="KKv-Ge-kD6"/>
+                                                        <constraint firstAttribute="width" constant="145" id="Nje-GG-PgJ"/>
+                                                    </constraints>
+                                                </imageView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstAttribute="bottom" secondItem="tLD-Gx-EQx" secondAttribute="bottom" constant="2" id="3tA-Oa-1bK"/>
+                                                <constraint firstAttribute="trailing" secondItem="tLD-Gx-EQx" secondAttribute="trailing" constant="2" id="9XW-d0-Hgc"/>
+                                                <constraint firstItem="tLD-Gx-EQx" firstAttribute="leading" secondItem="yEo-ix-6aS" secondAttribute="leading" constant="2" id="INN-h7-bHg"/>
+                                                <constraint firstItem="tLD-Gx-EQx" firstAttribute="top" secondItem="yEo-ix-6aS" secondAttribute="top" constant="2" id="cRF-kt-ueD"/>
+                                            </constraints>
+                                        </collectionViewCellContentView>
+                                        <rect key="contentStretch" x="0.0" y="0.0" width="0.0" height="0.0"/>
+                                        <size key="customSize" width="158" height="155"/>
+                                        <connections>
+                                            <outlet property="imageview" destination="tLD-Gx-EQx" id="18z-Pm-L8C"/>
+                                        </connections>
+                                    </collectionViewCell>
+                                </cells>
+                            </collectionView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="KLx-nt-MbG" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="5YL-Dj-QKI"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="IVO-Z9-8ez" secondAttribute="trailing" constant="16" id="9Eh-xn-qzd"/>
+                            <constraint firstItem="IVO-Z9-8ez" firstAttribute="top" secondItem="KLx-nt-MbG" secondAttribute="bottom" constant="55" id="Oe2-dT-FbN"/>
+                            <constraint firstItem="dQb-50-SeE" firstAttribute="trailing" secondItem="6Tk-OE-BBY" secondAttribute="trailing" id="VCo-ED-A6J"/>
+                            <constraint firstItem="dQb-50-SeE" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="huV-9R-kgT"/>
+                            <constraint firstItem="dQb-50-SeE" firstAttribute="top" secondItem="IVO-Z9-8ez" secondAttribute="bottom" constant="40" id="uhx-oL-x0X"/>
+                            <constraint firstItem="KLx-nt-MbG" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="5" id="xdT-NV-tJW"/>
+                            <constraint firstItem="IVO-Z9-8ez" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="yfE-Ob-hOo"/>
+                        </constraints>
+                    </view>
+                    <tabBarItem key="tabBarItem" title="Home" image="house.fill" catalog="system" id="EgN-ni-3Pd"/>
+                    <connections>
+                        <outlet property="ScanDocumentBtn" destination="BJQ-bd-Mp0" id="0bM-gf-Euu"/>
+                        <outlet property="SelectImagesBtn" destination="oM4-C9-8W9" id="lwv-YI-ruZ"/>
+                        <outlet property="collectionview" destination="dQb-50-SeE" id="FKa-Pj-ET5"/>
+                        <outlet property="sideMenuBtn" destination="KLx-nt-MbG" id="1dw-Ys-uid"/>
+                        <outlet property="takePhotosBtn" destination="aSa-Wu-xgS" id="hpk-ZQ-XdS"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-173.2824427480916" y="834.50704225352115"/>
+        </scene>
+        <!--Files-->
+        <scene sceneID="Hl0-YG-4Nf">
+            <objects>
+                <viewController storyboardIdentifier="FilesViewController" id="iyL-fl-mlA" customClass="FilesViewController" customModule="ImageScannertoTextPdf" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="dab-Tg-sgZ">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="L2X-BK-moD"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                    <tabBarItem key="tabBarItem" title="Files" image="document.on.document.fill" catalog="system" id="z3M-Sx-rze"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="PiP-YG-2Dh" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1190" y="835"/>
+        </scene>
+        <!--Menu View Controller-->
+        <scene sceneID="Vfz-K5-4dW">
+            <objects>
+                <viewController storyboardIdentifier="MenuViewController" id="pF0-sn-gO0" customClass="MenuViewController" customModule="ImageScannertoTextPdf" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="44b-vO-sps">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="Lw3-XA-uab"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="euS-bD-aWX"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Ct7-gp-Jkh" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3092.3664122137402" y="-4.2253521126760569"/>
+        </scene>
+        <!--Side Menu Navigation Controller-->
+        <scene sceneID="kt3-Id-cmm">
+            <objects>
+                <navigationController storyboardIdentifier="SideMenuNavigationController" automaticallyAdjustsScrollViewInsets="NO" id="l4F-lF-Nf6" customClass="SideMenuNavigationController" customModule="SideMenu" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="TWv-F6-KJZ">
+                        <rect key="frame" x="0.0" y="118" width="393" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <userDefinedRuntimeAttributes>
+                        <userDefinedRuntimeAttribute type="boolean" keyPath="leftSide" value="YES"/>
+                    </userDefinedRuntimeAttributes>
+                    <connections>
+                        <segue destination="pF0-sn-gO0" kind="relationship" relationship="rootViewController" id="sQV-e3-CAD"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="O72-aH-6Kt" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2165.6488549618321" y="-4.2253521126760569"/>
+        </scene>
+        <!--Tab Bar Controller-->
+        <scene sceneID="oWf-MD-wnM">
+            <objects>
+                <tabBarController automaticallyAdjustsScrollViewInsets="NO" id="5gg-2p-rRv" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <tabBar key="tabBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="ff3-nj-EwV">
+                        <autoresizingMask key="autoresizingMask"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    </tabBar>
+                    <connections>
+                        <segue destination="BYZ-38-t0r" kind="relationship" relationship="viewControllers" id="BKf-01-eep"/>
+                        <segue destination="iyL-fl-mlA" kind="relationship" relationship="viewControllers" id="oua-Hn-L2Y"/>
+                    </connections>
+                </tabBarController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="IT3-nI-DAu" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="552" y="-43"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="camera" catalog="system" width="128" height="93"/>
+        <image name="document" catalog="system" width="115" height="128"/>
+        <image name="document.on.document.fill" catalog="system" width="112" height="128"/>
+        <image name="house.fill" catalog="system" width="128" height="104"/>
+        <image name="line.3.horizontal" catalog="system" width="128" height="65"/>
+        <image name="photo" catalog="system" width="128" height="93"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemCyanColor">
+            <color red="0.19607843137254902" green="0.67843137254901964" blue="0.90196078431372551" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemIndigoColor">
+            <color red="0.34509803921568627" green="0.33725490196078434" blue="0.83921568627450982" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

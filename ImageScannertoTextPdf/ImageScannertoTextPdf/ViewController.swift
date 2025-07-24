@@ -1,0 +1,130 @@
+//
+//  ViewController.swift
+//  ImageScannertoTextPdf
+//
+//  Created by haroon on 24/07/2025.
+//
+
+import UIKit
+import SideMenu
+import PhotosUI
+
+class ViewController: UIViewController, SideMenuNavigationControllerDelegate, UINavigationControllerDelegate,UICollectionViewDelegate,UICollectionViewDataSource , PHPickerViewControllerDelegate {
+
+    var sideMenu : SideMenuNavigationController?
+    
+    @IBOutlet weak var sideMenuBtn: UIButton!
+    @IBOutlet weak var takePhotosBtn: UIButton!
+    @IBOutlet weak var ScanDocumentBtn: UIButton!
+    @IBOutlet weak var SelectImagesBtn: UIButton!
+    @IBOutlet weak var collectionview: UICollectionView!
+    
+    var selectedImages : [UIImage] = []
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        // Do any additional setup after loading the view.
+        title = "Home"
+        takePhotosBtn.tintColor = .systemCyan
+        ScanDocumentBtn.tintColor = .systemIndigo
+        
+        let menu = self.storyboard?.instantiateViewController(withIdentifier: "SideMenuNavigationController") as! SideMenuNavigationController
+        
+        menu.delegate = self
+        
+        sideMenu = menu
+        sideMenu?.leftSide = true
+        
+        SideMenuManager.default.leftMenuNavigationController = menu
+        SideMenuManager.default.addPanGestureToPresent(toView: self.view)
+        SideMenuManager.default.addScreenEdgePanGesturesToPresent(toView: self.view,forMenu: .left)
+        
+        
+        //collection view
+        collectionview.delegate = self
+        collectionview.dataSource = self
+    }
+    
+    
+    @IBAction func sideMenuBtnAction(_ sender: UIButton) {
+        present(sideMenu!, animated: true)
+    }
+    
+    func sideMenuDidAppear(menu: SideMenuNavigationController, animated: Bool) {
+//        sideMenuBtn.isHidden = true
+        
+        UIView.transition(with: sideMenuBtn, duration: 0.3,options: .transitionCrossDissolve, animations: {
+            self.sideMenuBtn.setImage(UIImage(systemName: "xmark.circle.fill"), for: .normal)
+        })
+        
+    }
+    
+    func sideMenuDidDisappear(menu: SideMenuNavigationController, animated: Bool) {
+//        sideMenuBtn.isHidden = false
+        
+        UIView.transition(with: sideMenuBtn, duration: 0.3, animations: {
+            self.sideMenuBtn.setImage(UIImage(systemName: "line.3.horizontal"), for: .normal)
+        })
+        
+    }
+    
+    
+    @IBAction func takePhotosBtnAction(_ sender: Any) {
+    }
+    
+    
+    @IBAction func scanDocumentBtnAction(_ sender: Any) {
+    }
+    
+    
+    
+    @IBAction func selectImagesBtnActions(_ sender: Any) {
+        var config = PHPickerConfiguration()
+        config.selectionLimit = 10
+        config.filter = .images
+    
+        let picker = PHPickerViewController(configuration: config)
+        picker.delegate = self
+        
+        present(picker,animated: true)
+    }
+    
+    func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
+        picker.dismiss(animated: true)
+        
+        for result in results {
+            
+            if result.itemProvider.canLoadObject(ofClass: UIImage.self){
+                
+                result.itemProvider.loadObject(ofClass: UIImage.self, completionHandler: {[weak self] reading , error in
+                        
+                    if let image = reading as? UIImage {
+                        DispatchQueue.main.async {
+                            self?.selectedImages.append(image)
+                            self?.collectionview.reloadData()
+                        }
+                    }
+                })
+            }
+        }
+    }
+    
+    
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        self.selectedImages.count
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "cell", for: indexPath) as! ImageCollectionViewCell
+        
+        cell.imageview.image = self.selectedImages[indexPath.row]
+        
+        return cell
+    }
+    
+//    func collectionView(_ collectionView: UICollectionView, layout
+//            collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+//            return CGSize(width: 160, height: 160)
+//        }
+}
+
