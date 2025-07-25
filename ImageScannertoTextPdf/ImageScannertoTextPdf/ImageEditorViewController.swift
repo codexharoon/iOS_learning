@@ -7,6 +7,7 @@
 
 import UIKit
 import CropViewController
+import Vision
 
 
 class ImageEditorViewController: UIViewController, CropViewControllerDelegate {
@@ -38,10 +39,12 @@ class ImageEditorViewController: UIViewController, CropViewControllerDelegate {
     
     
     @IBAction func rotateBtnAction(_ sender: Any) {
+        rotateImage()
     }
     
     
     @IBAction func ExtractTextBtnAction(_ sender: Any) {
+        extractTextFromImage()
     }
     
     
@@ -54,10 +57,41 @@ class ImageEditorViewController: UIViewController, CropViewControllerDelegate {
         
         cropVC.delegate = self
         
+        // hide rotate buttons
+        cropVC.rotateButtonsHidden = true
+        cropVC.rotateClockwiseButtonHidden = true
+        
+        present(cropVC,animated: true)
+    }
+    
+    
+    // rotate
+    
+    func rotateImage(){
+        guard let image = ImageToEdit else {return}
+        
+        let cropVC = CropViewController(image: image)
+        cropVC.delegate = self
+        
+        // Disable cropping box
+        cropVC.aspectRatioLockEnabled = true
+        cropVC.resetAspectRatioEnabled = false
+        cropVC.aspectRatioPickerButtonHidden = true
+        
+        // Hide crop box
+        cropVC.cropView.cropBoxResizeEnabled = false
+        cropVC.toolbar.clampButtonHidden = true
+        cropVC.toolbar.resetButtonHidden = true
+        cropVC.cropView.gridOverlayView.isHidden = true
+        cropVC.cropView.gridOverlayHidden = true
+        
         present(cropVC,animated: true)
     }
     
     func cropViewController(_ cropViewController: CropViewController, didCropToImage image: UIImage, withRect cropRect: CGRect, angle: Int) {
+        
+        self.ImageToEdit = image
+        self.selectedImage.image = image
         
         cropViewController.dismiss(animated: true)
         
@@ -75,5 +109,21 @@ class ImageEditorViewController: UIViewController, CropViewControllerDelegate {
     func cropViewController(_ cropViewController: CropViewController, didFinishCancelled cancelled: Bool) {
         cropViewController.dismiss(animated: true)
     }
+    
+    
+    
+    // text extraction
+    
+    func extractTextFromImage(){
+        guard let image = ImageToEdit else {return}
+        
+        let extractTextVC = self.storyboard?.instantiateViewController(withIdentifier: "ExtractTextViewController") as! ExtractTextViewController
+        
+        extractTextVC.imageToExtractText = image
+        
+        self.navigationController?.pushViewController(extractTextVC, animated: true)
+    }
+    
+    
 
 }

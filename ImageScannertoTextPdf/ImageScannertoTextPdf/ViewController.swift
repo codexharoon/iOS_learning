@@ -17,6 +17,7 @@ class ViewController: UIViewController, SideMenuNavigationControllerDelegate, UI
     @IBOutlet weak var takePhotosBtn: UIButton!
     @IBOutlet weak var ScanDocumentBtn: UIButton!
     @IBOutlet weak var SelectImagesBtn: UIButton!
+    @IBOutlet weak var imageInfoLabel: UILabel!
     @IBOutlet weak var collectionview: UICollectionView!
     
     var selectedImages : [UIImage] = []
@@ -38,6 +39,11 @@ class ViewController: UIViewController, SideMenuNavigationControllerDelegate, UI
         SideMenuManager.default.leftMenuNavigationController = menu
         SideMenuManager.default.addPanGestureToPresent(toView: self.view)
         SideMenuManager.default.addScreenEdgePanGesturesToPresent(toView: self.view,forMenu: .left)
+        
+        
+        // image info label
+        
+        imageInfoLabel.isHidden = true
         
         
         //collection view
@@ -106,6 +112,7 @@ class ViewController: UIViewController, SideMenuNavigationControllerDelegate, UI
                         DispatchQueue.main.async {
                             self?.selectedImages.append(image)
                             self?.collectionview.reloadData()
+                            self?.imageInfoLabel.isHidden = self?.selectedImages.isEmpty ?? true
                         }
                     }
                 })
