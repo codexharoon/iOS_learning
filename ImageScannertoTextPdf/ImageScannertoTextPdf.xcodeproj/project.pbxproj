@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		BE2955CB2E320FE1008924A3 /* SideMenu in Frameworks */ = {isa = PBXBuildFile; productRef = BE2955CA2E320FE1008924A3 /* SideMenu */; };
+		BE2955DB2E33534B008924A3 /* CropViewController in Frameworks */ = {isa = PBXBuildFile; productRef = BE2955DA2E33534B008924A3 /* CropViewController */; };
+		BE2955DD2E33534B008924A3 /* TOCropViewController in Frameworks */ = {isa = PBXBuildFile; productRef = BE2955DC2E33534B008924A3 /* TOCropViewController */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -41,6 +43,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				BE2955CB2E320FE1008924A3 /* SideMenu in Frameworks */,
+				BE2955DD2E33534B008924A3 /* TOCropViewController in Frameworks */,
+				BE2955DB2E33534B008924A3 /* CropViewController in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -84,6 +88,8 @@
 			name = ImageScannertoTextPdf;
 			packageProductDependencies = (
 				BE2955CA2E320FE1008924A3 /* SideMenu */,
+				BE2955DA2E33534B008924A3 /* CropViewController */,
+				BE2955DC2E33534B008924A3 /* TOCropViewController */,
 			);
 			productName = ImageScannertoTextPdf;
 			productReference = BE2955AE2E32057A008924A3 /* ImageScannertoTextPdf.app */;
@@ -115,6 +121,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				BE2955C92E320FE1008924A3 /* XCRemoteSwiftPackageReference "SideMenu" */,
+				BE2955D92E33534B008924A3 /* XCRemoteSwiftPackageReference "TOCropViewController" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = BE2955AF2E32057A008924A3 /* Products */;
@@ -352,6 +359,14 @@
 				minimumVersion = 6.5.0;
 			};
 		};
+		BE2955D92E33534B008924A3 /* XCRemoteSwiftPackageReference "TOCropViewController" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/TimOliver/TOCropViewController.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.7.4;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -359,6 +374,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = BE2955C92E320FE1008924A3 /* XCRemoteSwiftPackageReference "SideMenu" */;
 			productName = SideMenu;
+		};
+		BE2955DA2E33534B008924A3 /* CropViewController */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BE2955D92E33534B008924A3 /* XCRemoteSwiftPackageReference "TOCropViewController" */;
+			productName = CropViewController;
+		};
+		BE2955DC2E33534B008924A3 /* TOCropViewController */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BE2955D92E33534B008924A3 /* XCRemoteSwiftPackageReference "TOCropViewController" */;
+			productName = TOCropViewController;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

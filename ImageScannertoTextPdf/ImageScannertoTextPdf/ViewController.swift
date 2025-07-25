@@ -43,6 +43,10 @@ class ViewController: UIViewController, SideMenuNavigationControllerDelegate, UI
         //collection view
         collectionview.delegate = self
         collectionview.dataSource = self
+        
+        
+        // croped image
+        NotificationCenter.default.addObserver(self, selector: #selector(handleCroppedImage), name: .ImageCropped, object: nil)
     }
     
     
@@ -117,14 +121,45 @@ class ViewController: UIViewController, SideMenuNavigationControllerDelegate, UI
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "cell", for: indexPath) as! ImageCollectionViewCell
         
-        cell.imageview.image = self.selectedImages[indexPath.row]
+        cell.imageview.image = self.selectedImages[indexPath.item]
         
         return cell
     }
     
-//    func collectionView(_ collectionView: UICollectionView, layout
-//            collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
-//            return CGSize(width: 160, height: 160)
-//        }
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        let image = self.selectedImages[indexPath.item]
+        
+        let imageEditorVC = self.storyboard?.instantiateViewController(withIdentifier: "ImageEditorViewController") as! ImageEditorViewController
+        
+        imageEditorVC.ImageToEdit = image
+        imageEditorVC.imageIndex = indexPath.item
+        
+        self.navigationController?.pushViewController(imageEditorVC, animated: true)
+    }
+    
+    
+    
+    
+    // cropped image
+    
+    @objc
+    func handleCroppedImage(notification: Notification ){
+        let userInfo = notification.userInfo as! [String: Any]
+        
+        let index = userInfo["imageIndex"] as! Int
+        let image = userInfo["image"] as! UIImage
+        
+        DispatchQueue.main.async {
+            self.selectedImages[index] = image
+            self.collectionview.reloadData()
+        }
+    }
+    
+    
+    
+    
+    deinit{
+        NotificationCenter.default.removeObserver(self)
+    }
 }
 

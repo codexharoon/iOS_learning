@@ -9,7 +9,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--Home-->
+        <!--View Controller-->
         <scene sceneID="tne-QT-ifu">
             <objects>
                 <viewController storyboardIdentifier="ViewController" id="BYZ-38-t0r" customClass="ViewController" customModule="ImageScannertoTextPdf" customModuleProvider="target" sceneMemberID="viewController">
@@ -18,7 +18,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="KLx-nt-MbG">
-                                <rect key="frame" x="16" y="123" width="51" height="30"/>
+                                <rect key="frame" x="16" y="224" width="51" height="30"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="30" id="mBh-Hc-NZa"/>
                                 </constraints>
@@ -29,7 +29,7 @@
                                 </connections>
                             </button>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="IVO-Z9-8ez">
-                                <rect key="frame" x="16" y="208" width="361" height="200"/>
+                                <rect key="frame" x="16" y="309" width="361" height="200"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="aSa-Wu-xgS">
                                         <rect key="frame" x="0.0" y="0.0" width="361" height="60"/>
@@ -63,7 +63,7 @@
                                 </constraints>
                             </stackView>
                             <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="dQb-50-SeE">
-                                <rect key="frame" x="16" y="448" width="377" height="150"/>
+                                <rect key="frame" x="16" y="549" width="377" height="150"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="150" id="jHz-Hf-VpX"/>
@@ -119,7 +119,7 @@
                             <constraint firstItem="IVO-Z9-8ez" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="yfE-Ob-hOo"/>
                         </constraints>
                     </view>
-                    <tabBarItem key="tabBarItem" title="Home" image="house.fill" catalog="system" id="EgN-ni-3Pd"/>
+                    <navigationItem key="navigationItem" id="9Xf-q8-kOM"/>
                     <connections>
                         <outlet property="ScanDocumentBtn" destination="BJQ-bd-Mp0" id="0bM-gf-Euu"/>
                         <outlet property="SelectImagesBtn" destination="oM4-C9-8W9" id="lwv-YI-ruZ"/>
@@ -130,7 +130,78 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-173.2824427480916" y="834.50704225352115"/>
+            <point key="canvasLocation" x="753.43511450381675" y="834.50704225352115"/>
+        </scene>
+        <!--Image Editor View Controller-->
+        <scene sceneID="6xr-th-1pu">
+            <objects>
+                <viewController storyboardIdentifier="ImageEditorViewController" id="H0g-pz-cg6" customClass="ImageEditorViewController" customModule="ImageScannertoTextPdf" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="vZV-mO-MOt">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="21C-X9-Iry">
+                                <rect key="frame" x="16" y="584" width="361" height="200"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Fic-WC-EuT">
+                                        <rect key="frame" x="0.0" y="0.0" width="361" height="60"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" image="crop" catalog="system" title="Crop Image" imagePadding="10"/>
+                                        <connections>
+                                            <action selector="cropBtnAction:" destination="H0g-pz-cg6" eventType="touchUpInside" id="GFc-TQ-pWF"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" id="xWA-jk-edN">
+                                        <rect key="frame" x="0.0" y="70" width="361" height="60"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <color key="tintColor" systemColor="systemIndigoColor"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" image="rotate.right" catalog="system" title="Rotate Image" imagePadding="10"/>
+                                        <connections>
+                                            <action selector="rotateBtnAction:" destination="H0g-pz-cg6" eventType="touchUpInside" id="Dkg-eW-tY5"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" id="oKZ-HQ-nW7">
+                                        <rect key="frame" x="0.0" y="140" width="361" height="60"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <color key="tintColor" systemColor="systemCyanColor"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" image="text.page.badge.magnifyingglass" catalog="system" title="Extract Text" imagePadding="10"/>
+                                        <connections>
+                                            <action selector="ExtractTextBtnAction:" destination="H0g-pz-cg6" eventType="touchUpInside" id="OmW-fK-kVm"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="B4r-vd-Muj">
+                                <rect key="frame" x="16" y="118" width="361" height="250"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="250" id="VK3-xN-BP8"/>
+                                </constraints>
+                            </imageView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Rp8-RW-7wF"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Rp8-RW-7wF" firstAttribute="trailing" secondItem="21C-X9-Iry" secondAttribute="trailing" constant="16" id="4Zr-Gh-TUD"/>
+                            <constraint firstItem="Rp8-RW-7wF" firstAttribute="trailing" secondItem="B4r-vd-Muj" secondAttribute="trailing" constant="16" id="4cg-EC-xDt"/>
+                            <constraint firstItem="21C-X9-Iry" firstAttribute="top" secondItem="B4r-vd-Muj" secondAttribute="bottom" constant="216" id="7zG-KT-Zjd"/>
+                            <constraint firstItem="21C-X9-Iry" firstAttribute="bottom" secondItem="Rp8-RW-7wF" secondAttribute="bottom" id="ERb-90-dEP"/>
+                            <constraint firstItem="B4r-vd-Muj" firstAttribute="top" secondItem="Rp8-RW-7wF" secondAttribute="top" id="Pe4-Xo-Aeb"/>
+                            <constraint firstItem="21C-X9-Iry" firstAttribute="leading" secondItem="Rp8-RW-7wF" secondAttribute="leading" constant="16" id="YEh-Ns-ur5"/>
+                            <constraint firstItem="B4r-vd-Muj" firstAttribute="leading" secondItem="Rp8-RW-7wF" secondAttribute="leading" constant="16" id="x0h-Lz-Vel"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="cropBtn" destination="Fic-WC-EuT" id="dmX-Gg-llS"/>
+                        <outlet property="extractTextBtn" destination="oKZ-HQ-nW7" id="9FO-iy-J2z"/>
+                        <outlet property="rotateBtn" destination="xWA-jk-edN" id="Aly-dD-gHJ"/>
+                        <outlet property="selectedImage" destination="B4r-vd-Muj" id="jsm-wI-wQy"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="eT8-hx-kgo" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-173.2824427480916" y="1627.4647887323945"/>
         </scene>
         <!--Files-->
         <scene sceneID="Hl0-YG-4Nf">
@@ -146,7 +217,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="PiP-YG-2Dh" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1190" y="835"/>
+            <point key="canvasLocation" x="2115.2671755725191" y="834.50704225352115"/>
         </scene>
         <!--Menu View Controller-->
         <scene sceneID="Vfz-K5-4dW">
@@ -195,7 +266,7 @@
                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     </tabBar>
                     <connections>
-                        <segue destination="BYZ-38-t0r" kind="relationship" relationship="viewControllers" id="BKf-01-eep"/>
+                        <segue destination="Hnz-7S-5Bl" kind="relationship" relationship="viewControllers" id="BKf-01-eep"/>
                         <segue destination="iyL-fl-mlA" kind="relationship" relationship="viewControllers" id="oua-Hn-L2Y"/>
                     </connections>
                 </tabBarController>
@@ -203,14 +274,36 @@
             </objects>
             <point key="canvasLocation" x="552" y="-43"/>
         </scene>
+        <!--Home-->
+        <scene sceneID="Jpb-F8-Z1c">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="Hnz-7S-5Bl" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Home" image="house.fill" catalog="system" id="EgN-ni-3Pd"/>
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="M0e-Um-umO">
+                        <rect key="frame" x="0.0" y="118" width="393" height="101"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="BYZ-38-t0r" kind="relationship" relationship="rootViewController" id="q8n-x4-QyQ"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="rQJ-MG-dYw" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-173.2824427480916" y="834.50704225352115"/>
+        </scene>
     </scenes>
     <resources>
         <image name="camera" catalog="system" width="128" height="93"/>
+        <image name="crop" catalog="system" width="128" height="116"/>
         <image name="document" catalog="system" width="115" height="128"/>
         <image name="document.on.document.fill" catalog="system" width="112" height="128"/>
         <image name="house.fill" catalog="system" width="128" height="104"/>
         <image name="line.3.horizontal" catalog="system" width="128" height="65"/>
         <image name="photo" catalog="system" width="128" height="93"/>
+        <image name="rotate.right" catalog="system" width="117" height="128"/>
+        <image name="text.page.badge.magnifyingglass" catalog="system" width="106" height="128"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
