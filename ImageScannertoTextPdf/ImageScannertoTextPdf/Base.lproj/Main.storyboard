@@ -293,18 +293,112 @@
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="rt1-FM-n3L">
                                 <rect key="frame" x="16" y="178" width="361" height="547"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="filecell" rowHeight="100" id="OYB-rh-2is" customClass="FilesTableViewCell" customModule="ImageScannertoTextPdf" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="50" width="361" height="100"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="OYB-rh-2is" id="FNQ-0x-6i1">
+                                            <rect key="frame" x="0.0" y="0.0" width="361" height="100"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ctO-34-DTK">
+                                                    <rect key="frame" x="57" y="21" width="150" height="54"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="50" id="n17-BD-4bX"/>
+                                                        <constraint firstAttribute="width" constant="150" id="zCt-rT-hNr"/>
+                                                    </constraints>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="doc.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="1V0-eN-OOy">
+                                                    <rect key="frame" x="5" y="25.333333333333336" width="50" height="49.666666666666664"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="50" id="RyI-eg-Enu"/>
+                                                        <constraint firstAttribute="height" constant="50" id="TJz-Pu-huY"/>
+                                                    </constraints>
+                                                </imageView>
+                                                <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="9E4-fl-uCu">
+                                                    <rect key="frame" x="209" y="30" width="152" height="30"/>
+                                                    <subviews>
+                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="7oi-gP-soe">
+                                                            <rect key="frame" x="0.0" y="0.0" width="50.666666666666664" height="30"/>
+                                                            <state key="normal" title="Button"/>
+                                                            <buttonConfiguration key="configuration" style="plain" image="doc.text.viewfinder" catalog="system"/>
+                                                            <connections>
+                                                                <action selector="openFileBtnAction:" destination="OYB-rh-2is" eventType="touchUpInside" id="Yt0-Hg-pny"/>
+                                                            </connections>
+                                                        </button>
+                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Arx-1A-vle">
+                                                            <rect key="frame" x="50.666666666666686" y="0.0" width="50.666666666666657" height="30"/>
+                                                            <state key="normal" title="Button"/>
+                                                            <buttonConfiguration key="configuration" style="plain" image="square.and.arrow.up" catalog="system"/>
+                                                            <connections>
+                                                                <action selector="shareFileBtnAction:" destination="OYB-rh-2is" eventType="touchUpInside" id="I0b-Mk-UMA"/>
+                                                            </connections>
+                                                        </button>
+                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cSU-hI-RPl">
+                                                            <rect key="frame" x="101.33333333333331" y="0.0" width="50.666666666666657" height="30"/>
+                                                            <state key="normal" title="Button"/>
+                                                            <buttonConfiguration key="configuration" style="plain" image="trash" catalog="system"/>
+                                                            <connections>
+                                                                <action selector="deleteFileBtnAction:" destination="OYB-rh-2is" eventType="touchUpInside" id="0bQ-jY-lYw"/>
+                                                            </connections>
+                                                        </button>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="30" id="gsX-Cb-Tpb"/>
+                                                    </constraints>
+                                                </stackView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="1V0-eN-OOy" firstAttribute="top" secondItem="FNQ-0x-6i1" secondAttribute="top" constant="25" id="00C-34-qIv"/>
+                                                <constraint firstItem="9E4-fl-uCu" firstAttribute="leading" secondItem="ctO-34-DTK" secondAttribute="trailing" constant="2" id="I4Q-60-LCS"/>
+                                                <constraint firstAttribute="trailing" secondItem="9E4-fl-uCu" secondAttribute="trailing" id="SsQ-oI-Xza"/>
+                                                <constraint firstAttribute="bottom" secondItem="ctO-34-DTK" secondAttribute="bottom" constant="25" id="dU6-I3-xkm"/>
+                                                <constraint firstAttribute="bottom" secondItem="1V0-eN-OOy" secondAttribute="bottom" constant="25" id="eUj-cj-aPc"/>
+                                                <constraint firstItem="9E4-fl-uCu" firstAttribute="top" secondItem="FNQ-0x-6i1" secondAttribute="top" constant="30" id="hgT-6M-kuV"/>
+                                                <constraint firstItem="1V0-eN-OOy" firstAttribute="leading" secondItem="FNQ-0x-6i1" secondAttribute="leading" constant="5" id="nwg-e8-yxc"/>
+                                                <constraint firstItem="ctO-34-DTK" firstAttribute="leading" secondItem="1V0-eN-OOy" secondAttribute="trailing" constant="2" id="sNa-2p-LKg"/>
+                                                <constraint firstItem="ctO-34-DTK" firstAttribute="top" secondItem="FNQ-0x-6i1" secondAttribute="top" constant="21" id="tnb-c4-98b"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="DeleteFileBtn" destination="cSU-hI-RPl" id="APe-xW-mM8"/>
+                                            <outlet property="docImage" destination="1V0-eN-OOy" id="oTZ-Y4-cW7"/>
+                                            <outlet property="docName" destination="ctO-34-DTK" id="zjM-mB-vcc"/>
+                                            <outlet property="openFileBtn" destination="7oi-gP-soe" id="2CG-Ch-zMr"/>
+                                            <outlet property="shareFileBtn" destination="Arx-1A-vle" id="fn6-x8-qmH"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
                             </tableView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your Files" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Sdm-ed-5zF">
+                                <rect key="frame" x="16" y="128" width="361" height="40"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="40" id="YLG-M2-UYv"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="30"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="L2X-BK-moD"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="rt1-FM-n3L" firstAttribute="leading" secondItem="L2X-BK-moD" secondAttribute="leading" constant="16" id="6wz-U0-ia7"/>
+                            <constraint firstItem="L2X-BK-moD" firstAttribute="trailing" secondItem="Sdm-ed-5zF" secondAttribute="trailing" constant="16" id="GUe-rZ-9MX"/>
+                            <constraint firstItem="Sdm-ed-5zF" firstAttribute="leading" secondItem="L2X-BK-moD" secondAttribute="leading" constant="16" id="GfM-vN-bzv"/>
+                            <constraint firstItem="Sdm-ed-5zF" firstAttribute="top" secondItem="L2X-BK-moD" secondAttribute="top" constant="10" id="ITR-CM-uVt"/>
                             <constraint firstItem="L2X-BK-moD" firstAttribute="trailing" secondItem="rt1-FM-n3L" secondAttribute="trailing" constant="16" id="lYq-TA-vOk"/>
                             <constraint firstItem="L2X-BK-moD" firstAttribute="bottom" secondItem="rt1-FM-n3L" secondAttribute="bottom" constant="10" id="urw-mW-YgV"/>
                             <constraint firstItem="rt1-FM-n3L" firstAttribute="top" secondItem="L2X-BK-moD" secondAttribute="top" constant="60" id="wB1-Pe-erq"/>
                         </constraints>
                     </view>
                     <tabBarItem key="tabBarItem" title="Files" image="document.on.document.fill" catalog="system" id="z3M-Sx-rze"/>
+                    <connections>
+                        <outlet property="filesTableView" destination="rt1-FM-n3L" id="2rh-LS-uYc"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="PiP-YG-2Dh" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -388,13 +482,17 @@
     <resources>
         <image name="camera" catalog="system" width="128" height="93"/>
         <image name="crop" catalog="system" width="128" height="116"/>
+        <image name="doc.fill" catalog="system" width="115" height="128"/>
+        <image name="doc.text.viewfinder" catalog="system" width="128" height="115"/>
         <image name="document" catalog="system" width="115" height="128"/>
         <image name="document.on.document.fill" catalog="system" width="112" height="128"/>
         <image name="house.fill" catalog="system" width="128" height="104"/>
         <image name="line.3.horizontal" catalog="system" width="128" height="65"/>
         <image name="photo" catalog="system" width="128" height="93"/>
         <image name="rotate.right" catalog="system" width="117" height="128"/>
+        <image name="square.and.arrow.up" catalog="system" width="110" height="128"/>
         <image name="text.page.badge.magnifyingglass" catalog="system" width="106" height="128"/>
+        <image name="trash" catalog="system" width="117" height="128"/>
         <systemColor name="labelColor">
             <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
