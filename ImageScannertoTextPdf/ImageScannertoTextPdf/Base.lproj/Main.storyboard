@@ -143,7 +143,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="753.43511450381675" y="834.50704225352115"/>
+            <point key="canvasLocation" x="-495" y="835"/>
         </scene>
         <!--Image Editor View Controller-->
         <scene sceneID="6xr-th-1pu">
@@ -216,7 +216,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="eT8-hx-kgo" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-173.2824427480916" y="1627.4647887323945"/>
+            <point key="canvasLocation" x="-495" y="1587"/>
         </scene>
         <!--Extract Text View Controller-->
         <scene sceneID="rWx-bz-O4G">
@@ -280,7 +280,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="sUZ-Y6-OY6" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="806.87022900763361" y="1618.3098591549297"/>
+            <point key="canvasLocation" x="376" y="1587"/>
         </scene>
         <!--Files-->
         <scene sceneID="Hl0-YG-4Nf">
@@ -289,8 +289,20 @@
                     <view key="view" contentMode="scaleToFill" id="dab-Tg-sgZ">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="rt1-FM-n3L">
+                                <rect key="frame" x="16" y="178" width="361" height="547"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </tableView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="L2X-BK-moD"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="rt1-FM-n3L" firstAttribute="leading" secondItem="L2X-BK-moD" secondAttribute="leading" constant="16" id="6wz-U0-ia7"/>
+                            <constraint firstItem="L2X-BK-moD" firstAttribute="trailing" secondItem="rt1-FM-n3L" secondAttribute="trailing" constant="16" id="lYq-TA-vOk"/>
+                            <constraint firstItem="L2X-BK-moD" firstAttribute="bottom" secondItem="rt1-FM-n3L" secondAttribute="bottom" constant="10" id="urw-mW-YgV"/>
+                            <constraint firstItem="rt1-FM-n3L" firstAttribute="top" secondItem="L2X-BK-moD" secondAttribute="top" constant="60" id="wB1-Pe-erq"/>
+                        </constraints>
                     </view>
                     <tabBarItem key="tabBarItem" title="Files" image="document.on.document.fill" catalog="system" id="z3M-Sx-rze"/>
                 </viewController>
@@ -370,7 +382,7 @@
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="rQJ-MG-dYw" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-173.2824427480916" y="834.50704225352115"/>
+            <point key="canvasLocation" x="-1695" y="835"/>
         </scene>
     </scenes>
     <resources>

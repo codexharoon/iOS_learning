@@ -33,13 +33,61 @@ class ExtractTextViewController: UIViewController {
         activityIndicator?.style = .large
         activityIndicator?.center = view.center
         activityIndicator?.hidesWhenStopped = true
+        activityIndicator?.color = .gray
+        
         self.view.addSubview(activityIndicator)
+        self.view.bringSubviewToFront(activityIndicator)
         
         extractTextFromImage()
     }
     
     
     @IBAction func saveFileBtnAction(_ sender: Any) {
+        guard let text = extractedText.text else {return}
+        
+        if text.isEmpty {
+            let alert = UIAlertController(title: "Failed", message: "No text to save!", preferredStyle: .alert)
+            
+            alert.addAction(UIAlertAction(title: "OK", style: .default))
+            
+            present(alert,animated: true)
+            
+            return
+        }
+        
+        let fileManager = FileManager.default
+        let docDir = fileManager.urls(for: .documentDirectory, in: .userDomainMask).first!
+        
+        let fileName = "\(text.prefix(10))_\(Date().timeIntervalSince1970).txt"
+        let fileUrl = docDir.appendingPathComponent(fileName)
+        
+        let data = text.data(using: .utf8)
+        
+        do{
+            try data?.write(to: fileUrl)
+            
+            print("file saved to \(fileUrl.path)")
+            
+            let alert = UIAlertController(title: "Success", message: "Your file has been saved!", preferredStyle:   .alert)
+            
+            alert.addAction(UIAlertAction(title: "OK", style: .default,handler: {
+                _ in
+                
+                self.navigationController?.popToRootViewController(animated: true)
+            }))
+            
+            present(alert,animated: true)
+        }
+        catch let error {
+            print(error.localizedDescription)
+            
+            let alert = UIAlertController(title: "Failed", message: "An Error occured while saving your file!", preferredStyle:   .alert)
+            
+            alert.addAction(UIAlertAction(title: "OK", style: .default))
+            
+            present(alert,animated: true)
+        }
+        
     }
     
     
