@@ -7,19 +7,22 @@
 
 import UIKit
 
-class FilesTableViewCell: UITableViewCell {
+protocol FilesTableViewCellDelegate:AnyObject {
+    func didTapOpen(at cell : FilesTableViewCell)
+    func didTapShare(at cell : FilesTableViewCell)
+    func didTapDelete(at cell : FilesTableViewCell)
+}
 
+class FilesTableViewCell: UITableViewCell {
+    var delegate : FilesTableViewCellDelegate?
     
     @IBOutlet weak var docImage: UIImageView!
     
     @IBOutlet weak var docName: UILabel!
     
-    
     @IBOutlet weak var openFileBtn: UIButton!
     
-    
     @IBOutlet weak var shareFileBtn: UIButton!
-    
     
     @IBOutlet weak var DeleteFileBtn: UIButton!
     
@@ -36,14 +39,17 @@ class FilesTableViewCell: UITableViewCell {
     
     
     @IBAction func openFileBtnAction(_ sender: Any) {
+        self.delegate?.didTapOpen(at: self)
     }
     
     
     @IBAction func shareFileBtnAction(_ sender: Any) {
+        self.delegate?.didTapShare(at: self)
     }
     
     
     @IBAction func deleteFileBtnAction(_ sender: Any) {
+        self.delegate?.didTapDelete(at: self)
     }
     
 }

@@ -7,11 +7,18 @@
 
 import UIKit
 
-class FilesViewController: UIViewController , UITableViewDelegate, UITableViewDataSource {
+class FilesViewController: UIViewController , UITableViewDelegate, UITableViewDataSource, FilesTableViewCellDelegate, UIDocumentInteractionControllerDelegate {
     
     @IBOutlet weak var filesTableView: UITableView!
     
     var files : [URL] = []
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        
+        loadFiles()
+        filesTableView.reloadData()
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -26,6 +33,7 @@ class FilesViewController: UIViewController , UITableViewDelegate, UITableViewDa
         loadFiles()
     }
     
+    // get all files
     
     func loadFiles(){
         let fileManager = FileManager.default
@@ -46,6 +54,8 @@ class FilesViewController: UIViewController , UITableViewDelegate, UITableViewDa
         }
     }
     
+    // table view
+    
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return files.count
@@ -62,8 +72,74 @@ class FilesViewController: UIViewController , UITableViewDelegate, UITableViewDa
         
         cell.docName.text = "\(fileUrl.lastPathComponent.prefix(10))...\(fileUrl.pathExtension)"
         
+        cell.delegate = self
         
         return cell
+    }
+    
+    //open file
+    
+    func didTapOpen(at cell : FilesTableViewCell){
+        guard let indexPath = self.filesTableView.indexPath(for: cell) else {return}
+        
+        let fileUrl = files[indexPath.row]
+        
+        let vc = UIDocumentInteractionController(url: fileUrl)
+        vc.delegate = self
+        
+        vc.presentPreview(animated: true)
+    }
+    
+    func documentInteractionControllerViewControllerForPreview(_ controller: UIDocumentInteractionController) -> UIViewController {
+        return self
+    }
+    
+    // share file
+    
+    func didTapShare(at cell : FilesTableViewCell){
+        guard let indexPath = self.filesTableView.indexPath(for: cell) else {return}
+        
+        let fileUrl = files[indexPath.row]
+        
+        let activityVC = UIActivityViewController(activityItems: [fileUrl], applicationActivities: nil)
+        
+        activityVC.popoverPresentationController?.sourceView = cell
+        
+        present(activityVC,animated: true)
+    }
+    
+    // delete file
+    
+    func didTapDelete(at cell : FilesTableViewCell){
+        guard let indexPath = self.filesTableView.indexPath(for: cell) else {return}
+        
+        let fileUrl = files[indexPath.row]
+        
+        do{
+            try FileManager.default.removeItem(at: fileUrl)
+            
+            files.remove(at: indexPath.row)
+            
+            DispatchQueue.main.async{
+                self.filesTableView.reloadData()
+            }
+            
+            let alert = UIAlertController(title: "Success", message: "Your file has been deleted!", preferredStyle: .alert)
+            
+            alert.addAction(UIAlertAction(title: "OK", style: .default))
+            
+            present(alert,animated: true)
+        }
+        catch let error {
+            print(error.localizedDescription)
+            
+            let alert = UIAlertController(title: "Failed", message: "Failed to delete file", preferredStyle: .alert)
+            
+            alert.addAction(UIAlertAction(title: "OK", style: .default))
+            
+            present(alert,animated: true)
+        }
+        
     }
 
 }
