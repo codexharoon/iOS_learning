@@ -186,6 +186,35 @@ class ViewController: UIViewController, SideMenuNavigationControllerDelegate, UI
     
     
     @IBAction func savePdfBtnACtion(_ sender: Any) {
+        
+        self.createPdf(from: self.selectedImages,completion: {_ in})
+        
+        let alert = UIAlertController(title: "Saved", message: "PDF file has been saved!", preferredStyle: .alert)
+        
+        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        
+        present(alert,animated: true)
+    }
+    
+    
+    func createPdf(from images : [UIImage], completion : @escaping (URL?) -> Void){
+        let fileManager = FileManager.default
+        guard let docDir = fileManager.urls(for: .documentDirectory, in: .userDomainMask).first else {return}
+        
+        let filename = "ScannedPdf_\(Date().timeIntervalSince1970).pdf"
+        let pdfUrl = docDir.appendingPathComponent(filename)
+        
+        UIGraphicsBeginPDFContextToFile(pdfUrl.path, .zero, nil)
+        
+        for image in self.selectedImages {
+            UIGraphicsBeginPDFPageWithInfo(CGRect(origin: .zero, size: image.size), nil)
+            
+            image.draw(in: CGRect(origin: .zero, size: image.size))
+        }
+        
+        UIGraphicsEndPDFContext()
+        
+        completion(pdfUrl)
     }
     
     

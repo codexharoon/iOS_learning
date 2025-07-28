@@ -3,6 +3,7 @@
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
+        <capability name="Image references" minToolsVersion="12.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="collection view cell content view" minToolsVersion="11.0"/>
@@ -44,7 +45,9 @@
                                         <rect key="frame" x="0.0" y="70" width="361" height="60"/>
                                         <color key="tintColor" systemColor="systemIndigoColor"/>
                                         <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="filled" image="document" catalog="system" title="Scan Documents" imagePadding="10"/>
+                                        <buttonConfiguration key="configuration" style="filled" title="Scan Documents" imagePadding="10">
+                                            <imageReference key="image" image="document" catalog="system" symbolScale="default" renderingMode="original"/>
+                                        </buttonConfiguration>
                                         <connections>
                                             <action selector="scanDocumentBtnAction:" destination="BYZ-38-t0r" eventType="touchUpInside" id="mSX-4P-EIk"/>
                                         </connections>
@@ -115,10 +118,10 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="8aL-22-kWi">
-                                <rect key="frame" x="16" y="685" width="361" height="40"/>
+                                <rect key="frame" x="16" y="665" width="361" height="50"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="fMY-tl-0l6">
-                                        <rect key="frame" x="0.0" y="0.0" width="175.66666666666666" height="40"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="175.66666666666666" height="50"/>
                                         <color key="tintColor" systemColor="systemTealColor"/>
                                         <state key="normal" title="Button"/>
                                         <buttonConfiguration key="configuration" style="filled" title="Save (.txt)"/>
@@ -127,7 +130,7 @@
                                         </connections>
                                     </button>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="2TS-pT-Cbq">
-                                        <rect key="frame" x="185.66666666666663" y="0.0" width="175.33333333333337" height="40"/>
+                                        <rect key="frame" x="185.66666666666663" y="0.0" width="175.33333333333337" height="50"/>
                                         <color key="tintColor" systemColor="systemPinkColor"/>
                                         <state key="normal" title="Button"/>
                                         <buttonConfiguration key="configuration" style="filled" title="Save (.pdf)"/>
@@ -137,26 +140,26 @@
                                     </button>
                                 </subviews>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="40" id="nj0-av-AG7"/>
+                                    <constraint firstAttribute="height" constant="50" id="sFs-QM-GDn"/>
                                 </constraints>
                             </stackView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="8aL-22-kWi" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="0Y2-Pn-yli"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="Yox-mQ-8kz" secondAttribute="trailing" constant="16" id="4Ls-GT-yWo"/>
                             <constraint firstItem="KLx-nt-MbG" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="4da-Vv-6RH"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="IVO-Z9-8ez" secondAttribute="trailing" constant="16" id="8RL-kb-Fgj"/>
                             <constraint firstItem="Yox-mQ-8kz" firstAttribute="top" secondItem="IVO-Z9-8ez" secondAttribute="bottom" constant="8" id="DTP-oB-h6k"/>
-                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="8aL-22-kWi" secondAttribute="bottom" constant="10" id="FGf-wD-LHx"/>
                             <constraint firstItem="Yox-mQ-8kz" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="GIP-IJ-kUE"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="8aL-22-kWi" secondAttribute="bottom" constant="20" id="GN2-Gh-YA0"/>
+                            <constraint firstItem="8aL-22-kWi" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="MbB-cl-Xtx"/>
                             <constraint firstItem="dQb-50-SeE" firstAttribute="top" secondItem="Yox-mQ-8kz" secondAttribute="bottom" constant="8" id="OSo-aI-uJE"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="8aL-22-kWi" secondAttribute="trailing" constant="16" id="guE-B6-QEf"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="dQb-50-SeE" secondAttribute="trailing" constant="16" id="j9a-99-Lev"/>
                             <constraint firstItem="IVO-Z9-8ez" firstAttribute="top" secondItem="KLx-nt-MbG" secondAttribute="bottom" constant="10" id="jG9-PG-khG"/>
                             <constraint firstItem="dQb-50-SeE" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="kt6-ha-a3X"/>
                             <constraint firstItem="KLx-nt-MbG" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="5" id="mfb-pB-UvT"/>
-                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="8aL-22-kWi" secondAttribute="trailing" constant="16" id="rh6-UY-1sB"/>
                             <constraint firstItem="IVO-Z9-8ez" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="tPc-GS-1lj"/>
                         </constraints>
                     </view>
