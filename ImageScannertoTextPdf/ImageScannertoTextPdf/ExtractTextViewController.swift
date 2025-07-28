@@ -10,7 +10,9 @@ import Vision
 
 class ExtractTextViewController: UIViewController {
     
-    var imageToExtractText : UIImage?
+//    var imageToExtractText : UIImage?
+    
+    var imagesToExtractText : [UIImage] = []
     
     @IBOutlet weak var titleLabel: UILabel!
     
@@ -38,7 +40,7 @@ class ExtractTextViewController: UIViewController {
         self.view.addSubview(activityIndicator)
         self.view.bringSubviewToFront(activityIndicator)
         
-        extractTextFromImage()
+        extractTextFromImages()
     }
     
     
@@ -58,7 +60,7 @@ class ExtractTextViewController: UIViewController {
         let fileManager = FileManager.default
         let docDir = fileManager.urls(for: .documentDirectory, in: .userDomainMask).first!
         
-        let fileName = "\(text.prefix(10))_\(Date().timeIntervalSince1970).txt"
+        let fileName = "\(text.trimmingCharacters(in: .whitespacesAndNewlines).prefix(10))_\(Date().timeIntervalSince1970).txt"
         let fileUrl = docDir.appendingPathComponent(fileName)
         
         let data = text.data(using: .utf8)
@@ -91,28 +93,62 @@ class ExtractTextViewController: UIViewController {
     }
     
     
-    func extractTextFromImage(){
-        guard let image = imageToExtractText else {
-            return
-        }
-        
+//    func extractTextFromImage(){
+//        guard let image = imageToExtractText else {
+//            return
+//        }
+//        
+//        self.activityIndicator.startAnimating()
+//        
+//        extractText(from: image, completion: {text in
+//            
+//            DispatchQueue.main.async {
+//                self.extractedText.text = text ?? ""
+//                
+//                self.activityIndicator.stopAnimating()
+//                
+//                self.titleLabel.isHidden = false
+//                self.extractedText.isHidden = false
+//                self.saveFileBtn.isHidden = false
+//                self.view.isUserInteractionEnabled = true
+//            }
+//                
+//        })
+//
+//    }
+    
+    
+    func extractTextFromImages(){
         self.activityIndicator.startAnimating()
         
-        extractText(from: image, completion: {text in
+        let dispatchGroup = DispatchGroup()
+        
+        var allTexts : [String] = []
+        
+        for image in self.imagesToExtractText {
             
-            DispatchQueue.main.async {
-                self.extractedText.text = text ?? ""
+            dispatchGroup.enter()
+            
+            extractText(from: image, completion: {text in
+                if let text = text {
+                    allTexts.append(text)
+                }
                 
-                self.activityIndicator.stopAnimating()
-                
-                self.titleLabel.isHidden = false
-                self.extractedText.isHidden = false
-                self.saveFileBtn.isHidden = false
-                self.view.isUserInteractionEnabled = true
-            }
-                
-        })
-
+                dispatchGroup.leave()
+            })
+            
+        }
+        
+        dispatchGroup.notify(queue: .main,){
+            self.activityIndicator.stopAnimating()
+            
+            self.titleLabel.isHidden = false
+            self.extractedText.isHidden = false
+            self.saveFileBtn.isHidden = false
+            self.view.isUserInteractionEnabled = true
+            
+            self.extractedText.text = allTexts.joined(separator: "\n\n ---Next Image--- \n\n")
+        }
     }
     
     

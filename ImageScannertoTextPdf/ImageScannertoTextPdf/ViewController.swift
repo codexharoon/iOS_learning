@@ -19,6 +19,8 @@ class ViewController: UIViewController, SideMenuNavigationControllerDelegate, UI
     @IBOutlet weak var SelectImagesBtn: UIButton!
     @IBOutlet weak var imageInfoLabel: UILabel!
     @IBOutlet weak var collectionview: UICollectionView!
+    @IBOutlet weak var saveTxtBtn: UIButton!
+    @IBOutlet weak var savePdfBtn: UIButton!
     
     var selectedImages : [UIImage] = []
     
@@ -26,8 +28,6 @@ class ViewController: UIViewController, SideMenuNavigationControllerDelegate, UI
         super.viewDidLoad()
         // Do any additional setup after loading the view.
         title = "Home"
-        takePhotosBtn.tintColor = .systemCyan
-        ScanDocumentBtn.tintColor = .systemIndigo
         
         let menu = self.storyboard?.instantiateViewController(withIdentifier: "SideMenuNavigationController") as! SideMenuNavigationController
         
@@ -53,6 +53,11 @@ class ViewController: UIViewController, SideMenuNavigationControllerDelegate, UI
         
         // croped image
         NotificationCenter.default.addObserver(self, selector: #selector(handleCroppedImage), name: .ImageCropped, object: nil)
+        
+        
+        // save txt and pdf btns
+        self.saveTxtBtn.isEnabled = false
+        self.savePdfBtn.isEnabled = false
     }
     
     
@@ -112,7 +117,10 @@ class ViewController: UIViewController, SideMenuNavigationControllerDelegate, UI
                         DispatchQueue.main.async {
                             self?.selectedImages.append(image)
                             self?.collectionview.reloadData()
+                            
                             self?.imageInfoLabel.isHidden = self?.selectedImages.isEmpty ?? true
+                            self?.saveTxtBtn.isEnabled = self?.selectedImages.isEmpty ?? true ? false : true
+                            self?.savePdfBtn.isEnabled = self?.selectedImages.isEmpty ?? true ? false : true
                         }
                     }
                 })
@@ -163,6 +171,22 @@ class ViewController: UIViewController, SideMenuNavigationControllerDelegate, UI
     }
     
     
+    // save txt file
+    
+    
+    @IBAction func saveTxtBtnACtion(_ sender: Any) {
+        let extractTextVC = self.storyboard?.instantiateViewController(withIdentifier: "ExtractTextViewController") as! ExtractTextViewController
+        
+        extractTextVC.imagesToExtractText = self.selectedImages
+        
+        navigationController?.pushViewController(extractTextVC, animated: true)
+    }
+    
+    // save pdf file
+    
+    
+    @IBAction func savePdfBtnACtion(_ sender: Any) {
+    }
     
     
     deinit{

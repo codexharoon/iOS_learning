@@ -77,6 +77,10 @@ class FilesViewController: UIViewController , UITableViewDelegate, UITableViewDa
         return cell
     }
     
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
+    }
+    
     //open file
     
     func didTapOpen(at cell : FilesTableViewCell){

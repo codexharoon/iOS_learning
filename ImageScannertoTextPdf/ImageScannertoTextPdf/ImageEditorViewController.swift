@@ -119,7 +119,7 @@ class ImageEditorViewController: UIViewController, CropViewControllerDelegate {
         
         let extractTextVC = self.storyboard?.instantiateViewController(withIdentifier: "ExtractTextViewController") as! ExtractTextViewController
         
-        extractTextVC.imageToExtractText = image
+        extractTextVC.imagesToExtractText = [image]
         
         self.navigationController?.pushViewController(extractTextVC, animated: true)
     }
