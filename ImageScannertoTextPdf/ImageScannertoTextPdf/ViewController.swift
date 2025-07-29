@@ -8,8 +8,10 @@
 import UIKit
 import SideMenu
 import PhotosUI
+import Vision
+import VisionKit
 
-class ViewController: UIViewController, SideMenuNavigationControllerDelegate, UINavigationControllerDelegate,UICollectionViewDelegate,UICollectionViewDataSource , PHPickerViewControllerDelegate, UIImagePickerControllerDelegate {
+class ViewController: UIViewController, SideMenuNavigationControllerDelegate, UINavigationControllerDelegate,UICollectionViewDelegate,UICollectionViewDataSource , PHPickerViewControllerDelegate, UIImagePickerControllerDelegate,VNDocumentCameraViewControllerDelegate {
 
     var sideMenu : SideMenuNavigationController?
     
@@ -119,6 +121,41 @@ class ViewController: UIViewController, SideMenuNavigationControllerDelegate, UI
     // scan document btn
     
     @IBAction func scanDocumentBtnAction(_ sender: Any) {
+        guard VNDocumentCameraViewController.isSupported else {
+            print("Document sacanning not supported")
+            return
+        }
+        
+        let docCamVC = VNDocumentCameraViewController()
+        docCamVC.delegate = self
+        
+        present(docCamVC,animated: true)
+    }
+    
+    func documentCameraViewController(_ controller: VNDocumentCameraViewController, didFinishWith scan: VNDocumentCameraScan) {
+        controller.dismiss(animated: true)
+        
+        for i in 0..<scan.pageCount{
+            let image = scan.imageOfPage(at: i)
+            
+            DispatchQueue.main.async {
+                self.selectedImages.append(image)
+                self.collectionview.reloadData()
+                
+                self.imageInfoLabel.isHidden = self.selectedImages.isEmpty
+                self.saveTxtBtn.isEnabled = self.selectedImages.isEmpty ? false : true
+                self.savePdfBtn.isEnabled = self.selectedImages.isEmpty ? false : true
+            }
+        }
+    }
+    
+    func documentCameraViewControllerDidCancel(_ controller: VNDocumentCameraViewController) {
+        controller.dismiss(animated: true)
+    }
+    
+    func documentCameraViewController(_ controller: VNDocumentCameraViewController, didFailWithError error: any Error) {
+        print(error.localizedDescription)
+        controller.dismiss(animated: true)
     }
     
     
