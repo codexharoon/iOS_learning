@@ -9,7 +9,7 @@ import UIKit
 import SideMenu
 import PhotosUI
 
-class ViewController: UIViewController, SideMenuNavigationControllerDelegate, UINavigationControllerDelegate,UICollectionViewDelegate,UICollectionViewDataSource , PHPickerViewControllerDelegate {
+class ViewController: UIViewController, SideMenuNavigationControllerDelegate, UINavigationControllerDelegate,UICollectionViewDelegate,UICollectionViewDataSource , PHPickerViewControllerDelegate, UIImagePickerControllerDelegate {
 
     var sideMenu : SideMenuNavigationController?
     
@@ -83,15 +83,46 @@ class ViewController: UIViewController, SideMenuNavigationControllerDelegate, UI
         
     }
     
+    // take photos btn
     
     @IBAction func takePhotosBtnAction(_ sender: Any) {
+        let imagePicker = UIImagePickerController()
+        
+        imagePicker.sourceType = .camera
+        imagePicker.delegate = self
+        imagePicker.allowsEditing = false
+        
+        present(imagePicker,animated: true)
     }
     
+    func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
+        picker.dismiss(animated: true)
+    
+        if let ogImage = info[.originalImage] as? UIImage {
+            
+            DispatchQueue.main.async {
+                self.selectedImages.append(ogImage)
+                self.collectionview.reloadData()
+                
+                self.imageInfoLabel.isHidden = self.selectedImages.isEmpty
+                self.saveTxtBtn.isEnabled = self.selectedImages.isEmpty ? false : true
+                self.savePdfBtn.isEnabled = self.selectedImages.isEmpty ? false : true
+            }
+        }
+    }
+    
+    func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
+        picker.dismiss(animated: true)
+    }
+    
+    
+    // scan document btn
     
     @IBAction func scanDocumentBtnAction(_ sender: Any) {
     }
     
     
+    // select multiple images from gallery btn
     
     @IBAction func selectImagesBtnActions(_ sender: Any) {
         var config = PHPickerConfiguration()
@@ -128,6 +159,8 @@ class ViewController: UIViewController, SideMenuNavigationControllerDelegate, UI
         }
     }
     
+    
+    // image collection view
     
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         self.selectedImages.count

@@ -68,7 +68,7 @@ class FilesViewController: UIViewController , UITableViewDelegate, UITableViewDa
         let fileUrl = files[indexPath.row]
         
         cell.docImage.image = UIImage(systemName: "doc.fill")
-        cell.docImage.tintColor = fileUrl.pathExtension == "txt" ? UIColor.blue : UIColor.red
+        cell.docImage.tintColor = fileUrl.pathExtension == "txt" ? UIColor.systemCyan : UIColor.systemRed
         
         cell.docName.text = "\(fileUrl.lastPathComponent.prefix(10))...\(fileUrl.pathExtension)"
         
