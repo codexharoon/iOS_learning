@@ -52,6 +52,8 @@ class ViewController: UIViewController, SideMenuNavigationControllerDelegate, UI
         collectionview.delegate = self
         collectionview.dataSource = self
         
+        collectionview.showsHorizontalScrollIndicator = false
+        
         
         // croped image
         NotificationCenter.default.addObserver(self, selector: #selector(handleCroppedImage), name: .ImageCropped, object: nil)
@@ -207,6 +209,7 @@ class ViewController: UIViewController, SideMenuNavigationControllerDelegate, UI
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "cell", for: indexPath) as! ImageCollectionViewCell
         
         cell.imageview.image = self.selectedImages[indexPath.item]
+        cell.imageview.layer.cornerRadius = 8
         
         return cell
     }

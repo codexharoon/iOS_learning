@@ -30,6 +30,7 @@ class ImageEditorViewController: UIViewController, CropViewControllerDelegate {
         // Do any additional setup after loading the view.
         
         selectedImage.image = ImageToEdit
+        selectedImage.layer.cornerRadius = 10
     }
     
     

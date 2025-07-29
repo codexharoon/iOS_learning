@@ -41,6 +41,9 @@ class ExtractTextViewController: UIViewController {
         self.view.bringSubviewToFront(activityIndicator)
         
         extractTextFromImages()
+        
+        extractedText.backgroundColor = UIColor.systemYellow.withAlphaComponent(0.3)
+        extractedText.layer.cornerRadius = 10
     }
     
     
@@ -59,8 +62,10 @@ class ExtractTextViewController: UIViewController {
         
         let fileManager = FileManager.default
         let docDir = fileManager.urls(for: .documentDirectory, in: .userDomainMask).first!
-
-        let fileName = "\(text.trimmingCharacters(in: .whitespacesAndNewlines).prefix(10))_\(Date().timeIntervalSince1970).txt"
+        
+        let safeText = text.trimmingCharacters(in: .whitespacesAndNewlines).components(separatedBy: .alphanumerics.inverted).joined().prefix(10)
+        
+        let fileName = "\(safeText)_\(Date().timeIntervalSince1970).txt"
         let fileUrl = docDir.appendingPathComponent(fileName)
         
         let data = text.data(using: .utf8)
