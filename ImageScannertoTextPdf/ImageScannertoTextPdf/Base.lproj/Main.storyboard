@@ -2,6 +2,7 @@
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="5gg-2p-rRv">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
+        <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
         <capability name="Image references" minToolsVersion="12.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
@@ -23,6 +24,7 @@
                                 <constraints>
                                     <constraint firstAttribute="height" constant="30" id="2Ua-Ng-isH"/>
                                 </constraints>
+                                <color key="tintColor" systemColor="systemMintColor"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" image="line.3.horizontal" catalog="system"/>
                                 <connections>
@@ -36,7 +38,9 @@
                                         <rect key="frame" x="0.0" y="0.0" width="361" height="60"/>
                                         <color key="tintColor" systemColor="systemCyanColor"/>
                                         <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="filled" image="camera" catalog="system" title="Take Photos" imagePadding="10"/>
+                                        <buttonConfiguration key="configuration" style="filled" image="camera" catalog="system" title="Take Photos" imagePadding="10">
+                                            <color key="baseBackgroundColor" systemColor="systemCyanColor"/>
+                                        </buttonConfiguration>
                                         <connections>
                                             <action selector="takePhotosBtnAction:" destination="BYZ-38-t0r" eventType="touchUpInside" id="4WQ-2I-t0f"/>
                                         </connections>
@@ -46,7 +50,8 @@
                                         <color key="tintColor" systemColor="systemIndigoColor"/>
                                         <state key="normal" title="Button"/>
                                         <buttonConfiguration key="configuration" style="filled" title="Scan Documents" imagePadding="10">
-                                            <imageReference key="image" image="document" catalog="system" symbolScale="default" renderingMode="original"/>
+                                            <imageReference key="image" image="doc.text.magnifyingglass" catalog="system" symbolScale="default"/>
+                                            <color key="baseBackgroundColor" systemColor="systemIndigoColor"/>
                                         </buttonConfiguration>
                                         <connections>
                                             <action selector="scanDocumentBtnAction:" destination="BYZ-38-t0r" eventType="touchUpInside" id="mSX-4P-EIk"/>
@@ -54,8 +59,11 @@
                                     </button>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="oM4-C9-8W9">
                                         <rect key="frame" x="0.0" y="140" width="361" height="60"/>
+                                        <color key="tintColor" systemColor="systemMintColor"/>
                                         <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="filled" image="photo" catalog="system" title="Select Images" imagePadding="10"/>
+                                        <buttonConfiguration key="configuration" style="filled" image="photo" catalog="system" title="Select Images" imagePadding="10">
+                                            <color key="baseBackgroundColor" systemColor="systemMintColor"/>
+                                        </buttonConfiguration>
                                         <connections>
                                             <action selector="selectImagesBtnActions:" destination="BYZ-38-t0r" eventType="touchUpInside" id="8Au-NO-XTW"/>
                                         </connections>
@@ -124,7 +132,9 @@
                                         <rect key="frame" x="0.0" y="0.0" width="175.66666666666666" height="50"/>
                                         <color key="tintColor" systemColor="systemTealColor"/>
                                         <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="filled" title="Save (.txt)"/>
+                                        <buttonConfiguration key="configuration" style="filled" title="Save (.txt)">
+                                            <color key="baseBackgroundColor" systemColor="systemTealColor"/>
+                                        </buttonConfiguration>
                                         <connections>
                                             <action selector="saveTxtBtnACtion:" destination="BYZ-38-t0r" eventType="touchUpInside" id="4EZ-cT-YhI"/>
                                         </connections>
@@ -133,7 +143,9 @@
                                         <rect key="frame" x="185.66666666666663" y="0.0" width="175.33333333333337" height="50"/>
                                         <color key="tintColor" systemColor="systemPinkColor"/>
                                         <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="filled" title="Save (.pdf)"/>
+                                        <buttonConfiguration key="configuration" style="filled" title="Save (.pdf)">
+                                            <color key="baseBackgroundColor" systemColor="systemPinkColor"/>
+                                        </buttonConfiguration>
                                         <connections>
                                             <action selector="savePdfBtnACtion:" destination="BYZ-38-t0r" eventType="touchUpInside" id="E1U-rM-oHB"/>
                                         </connections>
@@ -192,8 +204,11 @@
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Fic-WC-EuT">
                                         <rect key="frame" x="0.0" y="0.0" width="361" height="60"/>
+                                        <color key="tintColor" systemColor="systemMintColor"/>
                                         <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="filled" image="crop" catalog="system" title="Crop Image" imagePadding="10"/>
+                                        <buttonConfiguration key="configuration" style="filled" image="crop" catalog="system" title="Crop Image" imagePadding="10">
+                                            <color key="baseBackgroundColor" systemColor="systemMintColor"/>
+                                        </buttonConfiguration>
                                         <connections>
                                             <action selector="cropBtnAction:" destination="H0g-pz-cg6" eventType="touchUpInside" id="GFc-TQ-pWF"/>
                                         </connections>
@@ -203,7 +218,9 @@
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         <color key="tintColor" systemColor="systemIndigoColor"/>
                                         <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="filled" image="rotate.right" catalog="system" title="Rotate Image" imagePadding="10"/>
+                                        <buttonConfiguration key="configuration" style="filled" image="rotate.right" catalog="system" title="Rotate Image" imagePadding="10">
+                                            <color key="baseBackgroundColor" systemColor="systemIndigoColor"/>
+                                        </buttonConfiguration>
                                         <connections>
                                             <action selector="rotateBtnAction:" destination="H0g-pz-cg6" eventType="touchUpInside" id="Dkg-eW-tY5"/>
                                         </connections>
@@ -213,7 +230,9 @@
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         <color key="tintColor" systemColor="systemCyanColor"/>
                                         <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="filled" image="text.page.badge.magnifyingglass" catalog="system" title="Extract Text" imagePadding="10"/>
+                                        <buttonConfiguration key="configuration" style="filled" image="text.page.badge.magnifyingglass" catalog="system" title="Extract Text" imagePadding="10">
+                                            <color key="baseBackgroundColor" systemColor="systemCyanColor"/>
+                                        </buttonConfiguration>
                                         <connections>
                                             <action selector="ExtractTextBtnAction:" destination="H0g-pz-cg6" eventType="touchUpInside" id="OmW-fK-kVm"/>
                                         </connections>
@@ -265,8 +284,11 @@
                                 <constraints>
                                     <constraint firstAttribute="height" constant="40" id="Lmv-4O-UQg"/>
                                 </constraints>
+                                <color key="tintColor" systemColor="systemMintColor"/>
                                 <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="filled" title="Save File (.txt)"/>
+                                <buttonConfiguration key="configuration" style="filled" title="Save File (.txt)">
+                                    <color key="baseBackgroundColor" systemColor="systemMintColor"/>
+                                </buttonConfiguration>
                                 <connections>
                                     <action selector="saveFileBtnAction:" destination="EUW-67-1LM" eventType="touchUpInside" id="TZ5-fp-WsN"/>
                                 </connections>
@@ -277,7 +299,7 @@
                                     <constraint firstAttribute="height" constant="30" id="QHe-pv-PYT"/>
                                 </constraints>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
-                                <nil key="textColor"/>
+                                <color key="textColor" systemColor="systemMintColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="TRz-hf-CMo">
@@ -336,7 +358,7 @@
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ctO-34-DTK">
-                                                    <rect key="frame" x="57" y="21" width="150" height="50"/>
+                                                    <rect key="frame" x="57" y="21" width="150" height="54"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="50" id="n17-BD-4bX"/>
                                                         <constraint firstAttribute="width" constant="150" id="zCt-rT-hNr"/>
@@ -357,6 +379,7 @@
                                                     <subviews>
                                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="7oi-gP-soe">
                                                             <rect key="frame" x="0.0" y="0.0" width="50.666666666666664" height="30"/>
+                                                            <color key="tintColor" systemColor="systemMintColor"/>
                                                             <state key="normal" title="Button"/>
                                                             <buttonConfiguration key="configuration" style="plain" image="doc.text.viewfinder" catalog="system"/>
                                                             <connections>
@@ -365,6 +388,7 @@
                                                         </button>
                                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Arx-1A-vle">
                                                             <rect key="frame" x="50.666666666666686" y="0.0" width="50.666666666666657" height="30"/>
+                                                            <color key="tintColor" systemColor="systemMintColor"/>
                                                             <state key="normal" title="Button"/>
                                                             <buttonConfiguration key="configuration" style="plain" image="square.and.arrow.up" catalog="system"/>
                                                             <connections>
@@ -373,6 +397,7 @@
                                                         </button>
                                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cSU-hI-RPl">
                                                             <rect key="frame" x="101.33333333333331" y="0.0" width="50.666666666666657" height="30"/>
+                                                            <color key="tintColor" systemColor="systemMintColor"/>
                                                             <state key="normal" title="Button"/>
                                                             <buttonConfiguration key="configuration" style="plain" image="trash" catalog="system"/>
                                                             <connections>
@@ -390,7 +415,6 @@
                                                 <constraint firstItem="9E4-fl-uCu" firstAttribute="leading" secondItem="ctO-34-DTK" secondAttribute="trailing" constant="2" id="I4Q-60-LCS"/>
                                                 <constraint firstAttribute="trailing" secondItem="9E4-fl-uCu" secondAttribute="trailing" id="SsQ-oI-Xza"/>
                                                 <constraint firstAttribute="bottom" secondItem="ctO-34-DTK" secondAttribute="bottom" constant="25" id="dU6-I3-xkm"/>
-                                                <constraint firstAttribute="bottom" secondItem="1V0-eN-OOy" secondAttribute="bottom" constant="25" id="eUj-cj-aPc"/>
                                                 <constraint firstItem="9E4-fl-uCu" firstAttribute="top" secondItem="FNQ-0x-6i1" secondAttribute="top" constant="30" id="hgT-6M-kuV"/>
                                                 <constraint firstItem="1V0-eN-OOy" firstAttribute="leading" secondItem="FNQ-0x-6i1" secondAttribute="leading" constant="5" id="nwg-e8-yxc"/>
                                                 <constraint firstItem="ctO-34-DTK" firstAttribute="leading" secondItem="1V0-eN-OOy" secondAttribute="trailing" constant="2" id="sNa-2p-LKg"/>
@@ -413,7 +437,7 @@
                                     <constraint firstAttribute="height" constant="40" id="YLG-M2-UYv"/>
                                 </constraints>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="30"/>
-                                <nil key="textColor"/>
+                                <color key="textColor" systemColor="systemMintColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                         </subviews>
@@ -429,7 +453,7 @@
                             <constraint firstItem="rt1-FM-n3L" firstAttribute="top" secondItem="L2X-BK-moD" secondAttribute="top" constant="60" id="wB1-Pe-erq"/>
                         </constraints>
                     </view>
-                    <tabBarItem key="tabBarItem" title="Files" image="document.on.document.fill" catalog="system" id="z3M-Sx-rze"/>
+                    <tabBarItem key="tabBarItem" title="Files" image="doc.text.fill" catalog="system" id="z3M-Sx-rze"/>
                     <connections>
                         <outlet property="filesTableView" destination="rt1-FM-n3L" id="2rh-LS-uYc"/>
                     </connections>
@@ -438,15 +462,55 @@
             </objects>
             <point key="canvasLocation" x="2115.2671755725191" y="834.50704225352115"/>
         </scene>
-        <!--Menu View Controller-->
+        <!--Image Scanner-->
         <scene sceneID="Vfz-K5-4dW">
             <objects>
-                <viewController storyboardIdentifier="MenuViewController" id="pF0-sn-gO0" customClass="MenuViewController" customModule="ImageScannertoTextPdf" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="MenuViewController" title="Image Scanner" id="pF0-sn-gO0" customClass="MenuViewController" customModule="ImageScannertoTextPdf" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="44b-vO-sps">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="text.below.photo.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="bzb-xF-LUR">
+                                <rect key="frame" x="16" y="180.66666666666666" width="361" height="127.99999999999997"/>
+                                <color key="tintColor" systemColor="systemMintColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="125" id="6RU-jL-z5c"/>
+                                </constraints>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="IMAGE SCANNER" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KnW-Yd-uNp">
+                                <rect key="frame" x="16" y="327" width="361" height="40"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="40" id="GtF-gQ-0dz"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                <color key="textColor" systemColor="systemMintColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Jyi-vz-xje">
+                                <rect key="frame" x="16" y="714" width="361" height="40"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="40" id="RRW-I0-ZQD"/>
+                                </constraints>
+                                <color key="tintColor" systemColor="systemMintColor"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" image="star" catalog="system" title="Rate Our App" imagePadding="10">
+                                    <color key="baseBackgroundColor" systemColor="systemMintColor"/>
+                                </buttonConfiguration>
+                            </button>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="Lw3-XA-uab"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="bzb-xF-LUR" firstAttribute="leading" secondItem="Lw3-XA-uab" secondAttribute="leading" constant="16" id="3Vf-dA-KtC"/>
+                            <constraint firstItem="KnW-Yd-uNp" firstAttribute="top" secondItem="bzb-xF-LUR" secondAttribute="bottom" constant="20" id="9fA-Wu-O9T"/>
+                            <constraint firstItem="Lw3-XA-uab" firstAttribute="bottom" secondItem="Jyi-vz-xje" secondAttribute="bottom" constant="30" id="9nG-f8-9Y2"/>
+                            <constraint firstItem="Jyi-vz-xje" firstAttribute="leading" secondItem="Lw3-XA-uab" secondAttribute="leading" constant="16" id="P1r-lx-UmR"/>
+                            <constraint firstItem="Lw3-XA-uab" firstAttribute="trailing" secondItem="Jyi-vz-xje" secondAttribute="trailing" constant="16" id="VfG-ZY-vd9"/>
+                            <constraint firstItem="bzb-xF-LUR" firstAttribute="top" secondItem="Lw3-XA-uab" secondAttribute="top" constant="20" id="bVj-G3-dEd"/>
+                            <constraint firstItem="KnW-Yd-uNp" firstAttribute="leading" secondItem="Lw3-XA-uab" secondAttribute="leading" constant="16" id="bVy-sd-gEV"/>
+                            <constraint firstItem="Lw3-XA-uab" firstAttribute="trailing" secondItem="KnW-Yd-uNp" secondAttribute="trailing" constant="16" id="o6h-be-2cq"/>
+                            <constraint firstItem="Lw3-XA-uab" firstAttribute="trailing" secondItem="bzb-xF-LUR" secondAttribute="trailing" constant="16" id="pda-zv-97E"/>
+                        </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="euS-bD-aWX"/>
                 </viewController>
@@ -484,6 +548,7 @@
                         <rect key="frame" x="0.0" y="0.0" width="1000" height="1000"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <color key="selectedImageTintColor" systemColor="systemMintColor"/>
                     </tabBar>
                     <connections>
                         <segue destination="Hnz-7S-5Bl" kind="relationship" relationship="viewControllers" id="BKf-01-eep"/>
@@ -503,6 +568,14 @@
                     <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="M0e-Um-umO">
                         <rect key="frame" x="0.0" y="118" width="393" height="101"/>
                         <autoresizingMask key="autoresizingMask"/>
+                        <color key="tintColor" systemColor="systemMintColor"/>
+                        <color key="barTintColor" systemColor="systemMintColor"/>
+                        <textAttributes key="titleTextAttributes">
+                            <color key="textColor" systemColor="systemMintColor"/>
+                        </textAttributes>
+                        <textAttributes key="largeTitleTextAttributes">
+                            <color key="textColor" systemColor="systemMintColor"/>
+                        </textAttributes>
                     </navigationBar>
                     <nil name="viewControllers"/>
                     <connections>
@@ -518,14 +591,16 @@
         <image name="camera" catalog="system" width="128" height="93"/>
         <image name="crop" catalog="system" width="128" height="116"/>
         <image name="doc.fill" catalog="system" width="115" height="128"/>
+        <image name="doc.text.fill" catalog="system" width="115" height="128"/>
+        <image name="doc.text.magnifyingglass" catalog="system" width="106" height="128"/>
         <image name="doc.text.viewfinder" catalog="system" width="128" height="115"/>
-        <image name="document" catalog="system" width="115" height="128"/>
-        <image name="document.on.document.fill" catalog="system" width="112" height="128"/>
         <image name="house.fill" catalog="system" width="128" height="104"/>
         <image name="line.3.horizontal" catalog="system" width="128" height="65"/>
         <image name="photo" catalog="system" width="128" height="93"/>
         <image name="rotate.right" catalog="system" width="117" height="128"/>
         <image name="square.and.arrow.up" catalog="system" width="110" height="128"/>
+        <image name="star" catalog="system" width="128" height="116"/>
+        <image name="text.below.photo.fill" catalog="system" width="117" height="128"/>
         <image name="text.page.badge.magnifyingglass" catalog="system" width="106" height="128"/>
         <image name="trash" catalog="system" width="117" height="128"/>
         <systemColor name="labelColor">
@@ -542,6 +617,9 @@
         </systemColor>
         <systemColor name="systemIndigoColor">
             <color red="0.34509803921568627" green="0.33725490196078434" blue="0.83921568627450982" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemMintColor">
+            <color red="0.0" green="0.7803921568627451" blue="0.74509803921568629" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
         <systemColor name="systemPinkColor">
             <color red="1" green="0.17647058823529413" blue="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>

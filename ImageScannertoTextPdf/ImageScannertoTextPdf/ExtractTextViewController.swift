@@ -59,7 +59,7 @@ class ExtractTextViewController: UIViewController {
         
         let fileManager = FileManager.default
         let docDir = fileManager.urls(for: .documentDirectory, in: .userDomainMask).first!
-        
+
         let fileName = "\(text.trimmingCharacters(in: .whitespacesAndNewlines).prefix(10))_\(Date().timeIntervalSince1970).txt"
         let fileUrl = docDir.appendingPathComponent(fileName)
         
