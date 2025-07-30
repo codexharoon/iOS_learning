@@ -280,13 +280,13 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="g4q-zf-ple">
-                                <rect key="frame" x="32" y="724" width="329" height="40"/>
+                                <rect key="frame" x="16" y="714" width="361" height="50"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="40" id="Lmv-4O-UQg"/>
+                                    <constraint firstAttribute="height" constant="50" id="yhm-nD-06E"/>
                                 </constraints>
                                 <color key="tintColor" systemColor="systemMintColor"/>
                                 <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="filled" title="Save File (.txt)">
+                                <buttonConfiguration key="configuration" style="filled" image="doc.append" catalog="system" title="Save File (.txt)" imagePadding="10">
                                     <color key="baseBackgroundColor" systemColor="systemMintColor"/>
                                 </buttonConfiguration>
                                 <connections>
@@ -294,19 +294,19 @@
                                 </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Extracted Text from image" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="eaf-iA-oQC">
-                                <rect key="frame" x="32" y="123" width="329" height="30"/>
+                                <rect key="frame" x="16" y="118" width="361" height="40"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="30" id="QHe-pv-PYT"/>
+                                    <constraint firstAttribute="height" constant="40" id="Wgl-af-fna"/>
                                 </constraints>
-                                <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
                                 <color key="textColor" systemColor="systemMintColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="TRz-hf-CMo">
-                                <rect key="frame" x="32" y="173" width="329" height="350"/>
+                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" keyboardDismissMode="onDrag" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="TRz-hf-CMo">
+                                <rect key="frame" x="16" y="163" width="361" height="350"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="350" id="2vJ-uJ-HTT"/>
+                                    <constraint firstAttribute="height" constant="350" id="Y4Z-EH-IWi"/>
                                 </constraints>
                                 <string key="text">Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Nam liber te conscient to factor tum poen legum odioque civiuda.</string>
                                 <color key="textColor" systemColor="labelColor"/>
@@ -317,15 +317,15 @@
                         <viewLayoutGuide key="safeArea" id="Kvf-8U-c90"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="g4q-zf-ple" firstAttribute="leading" secondItem="Kvf-8U-c90" secondAttribute="leading" constant="32" id="5j9-rj-ZfX"/>
-                            <constraint firstItem="eaf-iA-oQC" firstAttribute="leading" secondItem="Kvf-8U-c90" secondAttribute="leading" constant="32" id="AEF-dV-sDU"/>
-                            <constraint firstItem="Kvf-8U-c90" firstAttribute="bottom" secondItem="g4q-zf-ple" secondAttribute="bottom" constant="20" id="Fec-Ui-cMr"/>
-                            <constraint firstItem="Kvf-8U-c90" firstAttribute="trailing" secondItem="eaf-iA-oQC" secondAttribute="trailing" constant="32" id="JyI-Zj-UDP"/>
-                            <constraint firstItem="Kvf-8U-c90" firstAttribute="trailing" secondItem="g4q-zf-ple" secondAttribute="trailing" constant="32" id="Vwz-0f-zf7"/>
-                            <constraint firstItem="Kvf-8U-c90" firstAttribute="trailing" secondItem="TRz-hf-CMo" secondAttribute="trailing" constant="32" id="Zo6-is-PyH"/>
-                            <constraint firstItem="eaf-iA-oQC" firstAttribute="top" secondItem="Kvf-8U-c90" secondAttribute="top" constant="5" id="fTc-TR-RNU"/>
-                            <constraint firstItem="TRz-hf-CMo" firstAttribute="leading" secondItem="Kvf-8U-c90" secondAttribute="leading" constant="32" id="giR-GL-Uvx"/>
-                            <constraint firstItem="TRz-hf-CMo" firstAttribute="top" secondItem="eaf-iA-oQC" secondAttribute="bottom" constant="20" id="mZy-jT-8S3"/>
+                            <constraint firstItem="TRz-hf-CMo" firstAttribute="top" secondItem="eaf-iA-oQC" secondAttribute="bottom" constant="5" id="E7e-ZU-b4E"/>
+                            <constraint firstItem="Kvf-8U-c90" firstAttribute="trailing" secondItem="g4q-zf-ple" secondAttribute="trailing" constant="16" id="MLH-bK-zch"/>
+                            <constraint firstItem="eaf-iA-oQC" firstAttribute="leading" secondItem="Kvf-8U-c90" secondAttribute="leading" constant="16" id="Wei-tz-oQc"/>
+                            <constraint firstItem="TRz-hf-CMo" firstAttribute="leading" secondItem="Kvf-8U-c90" secondAttribute="leading" constant="16" id="Wgq-MR-mGs"/>
+                            <constraint firstItem="Kvf-8U-c90" firstAttribute="trailing" secondItem="eaf-iA-oQC" secondAttribute="trailing" constant="16" id="abW-Yt-Fsh"/>
+                            <constraint firstItem="g4q-zf-ple" firstAttribute="leading" secondItem="Kvf-8U-c90" secondAttribute="leading" constant="16" id="dxt-c1-cDT"/>
+                            <constraint firstItem="Kvf-8U-c90" firstAttribute="bottom" secondItem="g4q-zf-ple" secondAttribute="bottom" constant="20" id="hyD-3L-U0s"/>
+                            <constraint firstItem="Kvf-8U-c90" firstAttribute="trailing" secondItem="TRz-hf-CMo" secondAttribute="trailing" constant="16" id="io1-n7-QPI"/>
+                            <constraint firstItem="eaf-iA-oQC" firstAttribute="top" secondItem="Kvf-8U-c90" secondAttribute="top" id="u09-mj-rvO"/>
                         </constraints>
                     </view>
                     <connections>
@@ -590,6 +590,7 @@
     <resources>
         <image name="camera" catalog="system" width="128" height="93"/>
         <image name="crop" catalog="system" width="128" height="116"/>
+        <image name="doc.append" catalog="system" width="115" height="128"/>
         <image name="doc.fill" catalog="system" width="115" height="128"/>
         <image name="doc.text.fill" catalog="system" width="115" height="128"/>
         <image name="doc.text.magnifyingglass" catalog="system" width="106" height="128"/>
