@@ -22,6 +22,23 @@ class ExtractTextViewController: UIViewController {
     
     var activityIndicator : UIActivityIndicatorView!
     
+    @IBOutlet weak var scrollview: UIScrollView!
+    
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        
+        NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillShow), name: UIResponder.keyboardWillShowNotification, object: nil)
+        
+        NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillHide), name: UIResponder.keyboardWillHideNotification, object: nil)
+    }
+    
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        
+        NotificationCenter.default.removeObserver(self)
+    }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
@@ -29,6 +46,8 @@ class ExtractTextViewController: UIViewController {
         titleLabel.isHidden = true
         extractedText.isHidden = true
         saveFileBtn.isHidden = true
+        
+        // activity indicator
         
         activityIndicator = UIActivityIndicatorView()
         
@@ -40,12 +59,33 @@ class ExtractTextViewController: UIViewController {
         self.view.addSubview(activityIndicator)
         self.view.bringSubviewToFront(activityIndicator)
         
+        // main func
+        
         extractTextFromImages()
+        
+        // text view
         
         extractedText.backgroundColor = UIColor.systemYellow.withAlphaComponent(0.3)
         extractedText.layer.cornerRadius = 10
+        
+        // for keyboard dismiss
+        let tap = UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard))
+        view.addGestureRecognizer(tap)
+        
+        let toolbar = UIToolbar()
+        toolbar.sizeToFit()
+        
+        let flexiblespace = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
+        
+        let doneBtn = UIBarButtonItem(barButtonSystemItem: .done, target: self, action: #selector(dismissKeyboard))
+        
+        toolbar.items = [flexiblespace, doneBtn]
+        
+        extractedText.inputAccessoryView = toolbar
     }
     
+    
+    // save txt file
     
     @IBAction func saveFileBtnAction(_ sender: Any) {
         guard let text = extractedText.text else {return}
@@ -196,5 +236,31 @@ class ExtractTextViewController: UIViewController {
         }
         
     }
+    
+    
+    
+    // keyboard
+    
+    @objc
+    func dismissKeyboard(){
+        view.endEditing(true)
+    }
+    
+    @objc
+    func keyboardWillShow(notification : Notification){
+        guard let keyboardFrame = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else {return}
+        
+        let keyboardHeight = keyboardFrame.size.height
+        
+        self.scrollview.contentInset.bottom = keyboardHeight + 20
+        self.scrollview.verticalScrollIndicatorInsets.bottom = keyboardHeight + 20
+    }
+    
+    @objc
+    func keyboardWillHide(notification : Notification){
+        self.scrollview.contentInset.bottom = 0
+        self.scrollview.verticalScrollIndicatorInsets.bottom = 0
+    }
+    
     
 }

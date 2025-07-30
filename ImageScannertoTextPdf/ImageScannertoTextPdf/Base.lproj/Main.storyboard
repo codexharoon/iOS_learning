@@ -279,64 +279,98 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="g4q-zf-ple">
-                                <rect key="frame" x="16" y="714" width="361" height="50"/>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ZOh-bw-0k3">
+                                <rect key="frame" x="0.0" y="118" width="393" height="666"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="6Z5-fJ-yPA">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="666"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Extracted Text from image" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="eaf-iA-oQC">
+                                                <rect key="frame" x="16" y="0.0" width="361" height="40"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="40" id="Jh0-PZ-Sbf"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                                                <color key="textColor" systemColor="systemMintColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="TRz-hf-CMo">
+                                                <rect key="frame" x="16" y="45" width="361" height="350"/>
+                                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="350" id="IIK-Qu-tVR"/>
+                                                </constraints>
+                                                <string key="text">Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Nam liber te conscient to factor tum poen legum odioque civiuda.</string>
+                                                <color key="textColor" systemColor="labelColor"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                            </textView>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="g4q-zf-ple">
+                                                <rect key="frame" x="16" y="596" width="361" height="50"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="50" id="Ryt-qN-hqz"/>
+                                                </constraints>
+                                                <color key="tintColor" systemColor="systemMintColor"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="filled" image="doc.append" catalog="system" title="Save File (.txt)" imagePadding="10">
+                                                    <color key="baseBackgroundColor" systemColor="systemMintColor"/>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="saveFileBtnAction:" destination="EUW-67-1LM" eventType="touchUpInside" id="TZ5-fp-WsN"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="trailing" secondItem="g4q-zf-ple" secondAttribute="trailing" constant="16" id="0YB-Gu-4pA"/>
+                                            <constraint firstItem="TRz-hf-CMo" firstAttribute="leading" secondItem="6Z5-fJ-yPA" secondAttribute="leading" constant="16" id="5mt-Ir-Mr2"/>
+                                            <constraint firstAttribute="trailing" secondItem="TRz-hf-CMo" secondAttribute="trailing" constant="16" id="EOV-lA-vRF"/>
+                                            <constraint firstItem="TRz-hf-CMo" firstAttribute="top" secondItem="eaf-iA-oQC" secondAttribute="bottom" constant="5" id="FAf-VF-HB0"/>
+                                            <constraint firstItem="g4q-zf-ple" firstAttribute="leading" secondItem="6Z5-fJ-yPA" secondAttribute="leading" constant="16" id="ILu-LT-UtF"/>
+                                            <constraint firstAttribute="bottom" secondItem="g4q-zf-ple" secondAttribute="bottom" constant="20" id="J2D-Xu-LxU"/>
+                                            <constraint firstItem="eaf-iA-oQC" firstAttribute="leading" secondItem="6Z5-fJ-yPA" secondAttribute="leading" constant="16" id="VgK-Py-ZT1"/>
+                                            <constraint firstItem="eaf-iA-oQC" firstAttribute="top" secondItem="6Z5-fJ-yPA" secondAttribute="top" id="sgK-P9-EIj"/>
+                                            <constraint firstAttribute="trailing" secondItem="eaf-iA-oQC" secondAttribute="trailing" constant="16" id="zXF-Es-JqO"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="50" id="yhm-nD-06E"/>
+                                    <constraint firstItem="6Z5-fJ-yPA" firstAttribute="width" secondItem="ZOh-bw-0k3" secondAttribute="width" id="BFq-fZ-SSA"/>
+                                    <constraint firstItem="6Z5-fJ-yPA" firstAttribute="leading" secondItem="0Fk-c9-qMf" secondAttribute="leading" id="EEU-gL-el7"/>
+                                    <constraint firstItem="0Fk-c9-qMf" firstAttribute="bottom" secondItem="6Z5-fJ-yPA" secondAttribute="bottom" id="Ghh-vw-xSC"/>
+                                    <constraint firstItem="6Z5-fJ-yPA" firstAttribute="top" secondItem="ZOh-bw-0k3" secondAttribute="top" id="IvR-rQ-dL8"/>
+                                    <constraint firstItem="6Z5-fJ-yPA" firstAttribute="width" secondItem="ZOh-bw-0k3" secondAttribute="width" id="SVb-Ay-9ZO"/>
+                                    <constraint firstAttribute="trailing" secondItem="6Z5-fJ-yPA" secondAttribute="trailing" id="Soe-cO-qSk"/>
+                                    <constraint firstAttribute="bottom" secondItem="6Z5-fJ-yPA" secondAttribute="bottom" id="a6L-YE-dff"/>
+                                    <constraint firstItem="6Z5-fJ-yPA" firstAttribute="top" secondItem="0Fk-c9-qMf" secondAttribute="top" id="dsN-JO-2pS"/>
+                                    <constraint firstItem="6Z5-fJ-yPA" firstAttribute="trailing" secondItem="0Fk-c9-qMf" secondAttribute="trailing" id="lNg-zQ-Rj3"/>
+                                    <constraint firstItem="6Z5-fJ-yPA" firstAttribute="width" secondItem="ZOh-bw-0k3" secondAttribute="width" id="rYc-kB-sJI"/>
+                                    <constraint firstItem="6Z5-fJ-yPA" firstAttribute="leading" secondItem="ZOh-bw-0k3" secondAttribute="leading" id="s1Z-P2-PEk"/>
                                 </constraints>
-                                <color key="tintColor" systemColor="systemMintColor"/>
-                                <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="filled" image="doc.append" catalog="system" title="Save File (.txt)" imagePadding="10">
-                                    <color key="baseBackgroundColor" systemColor="systemMintColor"/>
-                                </buttonConfiguration>
-                                <connections>
-                                    <action selector="saveFileBtnAction:" destination="EUW-67-1LM" eventType="touchUpInside" id="TZ5-fp-WsN"/>
-                                </connections>
-                            </button>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Extracted Text from image" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="eaf-iA-oQC">
-                                <rect key="frame" x="16" y="118" width="361" height="40"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="40" id="Wgl-af-fna"/>
-                                </constraints>
-                                <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
-                                <color key="textColor" systemColor="systemMintColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" keyboardDismissMode="onDrag" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="TRz-hf-CMo">
-                                <rect key="frame" x="16" y="163" width="361" height="350"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="350" id="Y4Z-EH-IWi"/>
-                                </constraints>
-                                <string key="text">Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Nam liber te conscient to factor tum poen legum odioque civiuda.</string>
-                                <color key="textColor" systemColor="labelColor"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
-                            </textView>
+                                <viewLayoutGuide key="contentLayoutGuide" id="d1g-jC-mtk"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="0Fk-c9-qMf"/>
+                            </scrollView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="Kvf-8U-c90"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="TRz-hf-CMo" firstAttribute="top" secondItem="eaf-iA-oQC" secondAttribute="bottom" constant="5" id="E7e-ZU-b4E"/>
-                            <constraint firstItem="Kvf-8U-c90" firstAttribute="trailing" secondItem="g4q-zf-ple" secondAttribute="trailing" constant="16" id="MLH-bK-zch"/>
-                            <constraint firstItem="eaf-iA-oQC" firstAttribute="leading" secondItem="Kvf-8U-c90" secondAttribute="leading" constant="16" id="Wei-tz-oQc"/>
-                            <constraint firstItem="TRz-hf-CMo" firstAttribute="leading" secondItem="Kvf-8U-c90" secondAttribute="leading" constant="16" id="Wgq-MR-mGs"/>
-                            <constraint firstItem="Kvf-8U-c90" firstAttribute="trailing" secondItem="eaf-iA-oQC" secondAttribute="trailing" constant="16" id="abW-Yt-Fsh"/>
-                            <constraint firstItem="g4q-zf-ple" firstAttribute="leading" secondItem="Kvf-8U-c90" secondAttribute="leading" constant="16" id="dxt-c1-cDT"/>
-                            <constraint firstItem="Kvf-8U-c90" firstAttribute="bottom" secondItem="g4q-zf-ple" secondAttribute="bottom" constant="20" id="hyD-3L-U0s"/>
-                            <constraint firstItem="Kvf-8U-c90" firstAttribute="trailing" secondItem="TRz-hf-CMo" secondAttribute="trailing" constant="16" id="io1-n7-QPI"/>
-                            <constraint firstItem="eaf-iA-oQC" firstAttribute="top" secondItem="Kvf-8U-c90" secondAttribute="top" id="u09-mj-rvO"/>
+                            <constraint firstItem="ZOh-bw-0k3" firstAttribute="bottom" secondItem="Kvf-8U-c90" secondAttribute="bottom" id="EPQ-OI-THV"/>
+                            <constraint firstItem="ZOh-bw-0k3" firstAttribute="trailing" secondItem="Kvf-8U-c90" secondAttribute="trailing" id="G0V-Ex-tJE"/>
+                            <constraint firstItem="6Z5-fJ-yPA" firstAttribute="width" secondItem="1If-5M-pd0" secondAttribute="width" id="ajL-ZL-zTn"/>
+                            <constraint firstItem="ZOh-bw-0k3" firstAttribute="top" secondItem="Kvf-8U-c90" secondAttribute="top" id="o9l-LT-RyM"/>
+                            <constraint firstItem="ZOh-bw-0k3" firstAttribute="leading" secondItem="Kvf-8U-c90" secondAttribute="leading" id="zac-5N-vwW"/>
                         </constraints>
                     </view>
                     <connections>
                         <outlet property="extractedText" destination="TRz-hf-CMo" id="v8b-We-YGC"/>
                         <outlet property="saveFileBtn" destination="g4q-zf-ple" id="WrS-8T-dAw"/>
+                        <outlet property="scrollview" destination="ZOh-bw-0k3" id="ZJo-Xz-qqP"/>
                         <outlet property="titleLabel" destination="eaf-iA-oQC" id="Bj1-Vp-0wh"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="sUZ-Y6-OY6" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="376" y="1587"/>
+            <point key="canvasLocation" x="374.80916030534348" y="1586.6197183098593"/>
         </scene>
         <!--Files-->
         <scene sceneID="Hl0-YG-4Nf">
@@ -569,7 +603,6 @@
                         <rect key="frame" x="0.0" y="118" width="393" height="101"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <color key="tintColor" systemColor="systemMintColor"/>
-                        <color key="barTintColor" systemColor="systemMintColor"/>
                         <textAttributes key="titleTextAttributes">
                             <color key="textColor" systemColor="systemMintColor"/>
                         </textAttributes>
