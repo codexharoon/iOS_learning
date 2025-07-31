@@ -132,7 +132,7 @@
                                         <rect key="frame" x="0.0" y="0.0" width="175.66666666666666" height="50"/>
                                         <color key="tintColor" systemColor="systemTealColor"/>
                                         <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="filled" title="Save (.txt)">
+                                        <buttonConfiguration key="configuration" style="filled" title="Extract Text">
                                             <color key="baseBackgroundColor" systemColor="systemTealColor"/>
                                         </buttonConfiguration>
                                         <connections>
