@@ -20,6 +20,9 @@ class ExtractTextViewController: UIViewController {
     
     @IBOutlet weak var saveFileBtn: UIButton!
     
+    
+    @IBOutlet weak var saveFilePdfBtn: UIButton!
+    
     var activityIndicator : UIActivityIndicatorView!
     
     @IBOutlet weak var scrollview: UIScrollView!
@@ -46,6 +49,7 @@ class ExtractTextViewController: UIViewController {
         titleLabel.isHidden = true
         extractedText.isHidden = true
         saveFileBtn.isHidden = true
+        saveFilePdfBtn.isHidden = true
         
         // activity indicator
         
@@ -75,11 +79,11 @@ class ExtractTextViewController: UIViewController {
         let toolbar = UIToolbar()
         toolbar.sizeToFit()
         
-        let flexiblespace = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
+        let flexibleSpace = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
         
         let doneBtn = UIBarButtonItem(barButtonSystemItem: .done, target: self, action: #selector(dismissKeyboard))
         
-        toolbar.items = [flexiblespace, doneBtn]
+        toolbar.items = [flexibleSpace, doneBtn]
         
         extractedText.inputAccessoryView = toolbar
     }
@@ -190,6 +194,7 @@ class ExtractTextViewController: UIViewController {
             self.titleLabel.isHidden = false
             self.extractedText.isHidden = false
             self.saveFileBtn.isHidden = false
+            self.saveFilePdfBtn.isHidden = false
             self.view.isUserInteractionEnabled = true
             
             self.extractedText.text = allTexts.joined(separator: "\n\n ---Next Image--- \n\n")
@@ -237,6 +242,90 @@ class ExtractTextViewController: UIViewController {
         
     }
     
+    
+    // save text as pdf
+    
+    
+    @IBAction func saveFilePdfBtnAction(_ sender: UIButton) {
+        guard let text = extractedText.text else {return}
+        
+        if text.isEmpty {
+            let alert = UIAlertController(title: "Failed", message: "No text to save!", preferredStyle: .alert)
+            
+            alert.addAction(UIAlertAction(title: "OK", style: .default))
+            
+            present(alert,animated: true)
+            
+            return
+        }
+        
+        let safeName = text.trimmingCharacters(in: .whitespacesAndNewlines).components(separatedBy: .alphanumerics.inverted).joined().prefix(10)
+        
+        let fileName = "\(safeName)_\(Date().timeIntervalSince1970).pdf"
+        
+        let pdfUrl : URL? = saveTextAsPdf(text: text, fileName: fileName)
+        
+        if let _ = pdfUrl {
+            let alert = UIAlertController(title: "Success", message: "Your file has been saved!", preferredStyle:   .alert)
+            
+            alert.addAction(UIAlertAction(title: "OK", style: .default,handler: {
+                _ in
+                
+                self.navigationController?.popToRootViewController(animated: true)
+            }))
+            
+            present(alert,animated: true)
+        }
+        else {
+            let alert = UIAlertController(title: "Failed", message: "An Error occured while saving your file!", preferredStyle:   .alert)
+            
+            alert.addAction(UIAlertAction(title: "OK", style: .default))
+            
+            present(alert,animated: true)
+        }
+    
+    }
+    
+    
+    func saveTextAsPdf(text : String, fileName : String) -> URL?{
+        let fileManager = FileManager.default
+        let docDir = fileManager.urls(for: .documentDirectory, in: .userDomainMask).first!
+        
+        let pdfUrl = docDir.appendingPathComponent(fileName)
+        
+        let pageSize = CGSize(width : 595.2, height: 841.8) // A4 size
+        
+        let format = UIGraphicsPDFRendererFormat()
+        let renderer = UIGraphicsPDFRenderer(bounds: CGRect(origin: .zero, size: pageSize), format: format)
+        
+        do{
+            try renderer.writePDF(to: pdfUrl, withActions: {context in
+            
+                context.beginPage()
+                
+                let paragraphStyle = NSMutableParagraphStyle()
+                
+                paragraphStyle.lineBreakMode = .byWordWrapping
+                paragraphStyle.alignment = .left
+                
+                let attributes : [NSAttributedString.Key : Any] = [
+                    .paragraphStyle : paragraphStyle,
+                    .font           : UIFont.systemFont(ofSize: 14),
+                ]
+                
+                let textRect = CGRect(x: 20, y: 20, width: pageSize.width - 40, height: pageSize.height - 40)
+                
+                
+                text.draw(in: textRect, withAttributes: attributes)
+            })
+            
+            return pdfUrl
+        }
+        catch let error {
+            print(error.localizedDescription)
+            return nil
+        }
+    }
     
     
     // keyboard

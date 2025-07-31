@@ -305,30 +305,46 @@
                                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                                 <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                                             </textView>
-                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="g4q-zf-ple">
-                                                <rect key="frame" x="16" y="596" width="361" height="50"/>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="Byn-kJ-ucr">
+                                                <rect key="frame" x="16" y="526" width="361" height="120"/>
+                                                <subviews>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="g4q-zf-ple">
+                                                        <rect key="frame" x="0.0" y="0.0" width="361" height="55"/>
+                                                        <color key="tintColor" systemColor="systemMintColor"/>
+                                                        <state key="normal" title="Button"/>
+                                                        <buttonConfiguration key="configuration" style="filled" image="doc.append" catalog="system" title="Save File (.txt)" imagePadding="10">
+                                                            <color key="baseBackgroundColor" systemColor="systemMintColor"/>
+                                                        </buttonConfiguration>
+                                                        <connections>
+                                                            <action selector="saveFileBtnAction:" destination="EUW-67-1LM" eventType="touchUpInside" id="TZ5-fp-WsN"/>
+                                                        </connections>
+                                                    </button>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DDj-x6-YSj">
+                                                        <rect key="frame" x="0.0" y="65" width="361" height="55"/>
+                                                        <color key="tintColor" systemColor="systemPinkColor"/>
+                                                        <state key="normal" title="Button"/>
+                                                        <buttonConfiguration key="configuration" style="filled" image="doc" catalog="system" title="Save File (.pdf)" imagePadding="10">
+                                                            <color key="baseBackgroundColor" systemColor="systemPinkColor"/>
+                                                        </buttonConfiguration>
+                                                        <connections>
+                                                            <action selector="saveFilePdfBtnAction:" destination="EUW-67-1LM" eventType="touchUpInside" id="3dN-iA-lMF"/>
+                                                        </connections>
+                                                    </button>
+                                                </subviews>
                                                 <constraints>
-                                                    <constraint firstAttribute="height" constant="50" id="Ryt-qN-hqz"/>
+                                                    <constraint firstAttribute="height" constant="120" id="d5E-js-gDX"/>
                                                 </constraints>
-                                                <color key="tintColor" systemColor="systemMintColor"/>
-                                                <state key="normal" title="Button"/>
-                                                <buttonConfiguration key="configuration" style="filled" image="doc.append" catalog="system" title="Save File (.txt)" imagePadding="10">
-                                                    <color key="baseBackgroundColor" systemColor="systemMintColor"/>
-                                                </buttonConfiguration>
-                                                <connections>
-                                                    <action selector="saveFileBtnAction:" destination="EUW-67-1LM" eventType="touchUpInside" id="TZ5-fp-WsN"/>
-                                                </connections>
-                                            </button>
+                                            </stackView>
                                         </subviews>
                                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                         <constraints>
-                                            <constraint firstAttribute="trailing" secondItem="g4q-zf-ple" secondAttribute="trailing" constant="16" id="0YB-Gu-4pA"/>
                                             <constraint firstItem="TRz-hf-CMo" firstAttribute="leading" secondItem="6Z5-fJ-yPA" secondAttribute="leading" constant="16" id="5mt-Ir-Mr2"/>
                                             <constraint firstAttribute="trailing" secondItem="TRz-hf-CMo" secondAttribute="trailing" constant="16" id="EOV-lA-vRF"/>
                                             <constraint firstItem="TRz-hf-CMo" firstAttribute="top" secondItem="eaf-iA-oQC" secondAttribute="bottom" constant="5" id="FAf-VF-HB0"/>
-                                            <constraint firstItem="g4q-zf-ple" firstAttribute="leading" secondItem="6Z5-fJ-yPA" secondAttribute="leading" constant="16" id="ILu-LT-UtF"/>
-                                            <constraint firstAttribute="bottom" secondItem="g4q-zf-ple" secondAttribute="bottom" constant="20" id="J2D-Xu-LxU"/>
+                                            <constraint firstAttribute="bottom" secondItem="Byn-kJ-ucr" secondAttribute="bottom" constant="20" id="Qr9-FO-eYA"/>
                                             <constraint firstItem="eaf-iA-oQC" firstAttribute="leading" secondItem="6Z5-fJ-yPA" secondAttribute="leading" constant="16" id="VgK-Py-ZT1"/>
+                                            <constraint firstAttribute="trailing" secondItem="Byn-kJ-ucr" secondAttribute="trailing" constant="16" id="mrZ-vF-U0c"/>
+                                            <constraint firstItem="Byn-kJ-ucr" firstAttribute="leading" secondItem="6Z5-fJ-yPA" secondAttribute="leading" constant="16" id="rBS-0w-zFL"/>
                                             <constraint firstItem="eaf-iA-oQC" firstAttribute="top" secondItem="6Z5-fJ-yPA" secondAttribute="top" id="sgK-P9-EIj"/>
                                             <constraint firstAttribute="trailing" secondItem="eaf-iA-oQC" secondAttribute="trailing" constant="16" id="zXF-Es-JqO"/>
                                         </constraints>
@@ -364,6 +380,7 @@
                     <connections>
                         <outlet property="extractedText" destination="TRz-hf-CMo" id="v8b-We-YGC"/>
                         <outlet property="saveFileBtn" destination="g4q-zf-ple" id="WrS-8T-dAw"/>
+                        <outlet property="saveFilePdfBtn" destination="DDj-x6-YSj" id="TMO-DY-dEk"/>
                         <outlet property="scrollview" destination="ZOh-bw-0k3" id="ZJo-Xz-qqP"/>
                         <outlet property="titleLabel" destination="eaf-iA-oQC" id="Bj1-Vp-0wh"/>
                     </connections>
@@ -623,6 +640,7 @@
     <resources>
         <image name="camera" catalog="system" width="128" height="93"/>
         <image name="crop" catalog="system" width="128" height="116"/>
+        <image name="doc" catalog="system" width="115" height="128"/>
         <image name="doc.append" catalog="system" width="115" height="128"/>
         <image name="doc.fill" catalog="system" width="115" height="128"/>
         <image name="doc.text.fill" catalog="system" width="115" height="128"/>
