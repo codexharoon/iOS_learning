@@ -119,30 +119,40 @@ class FilesViewController: UIViewController , UITableViewDelegate, UITableViewDa
         
         let fileUrl = files[indexPath.row]
         
-        do{
-            try FileManager.default.removeItem(at: fileUrl)
+        let alert = UIAlertController(title: "Delete", message: "Are you sure you want to delete this file?", preferredStyle: .alert)
+        
+        alert.addAction(UIAlertAction(title: "Delete", style: .destructive, handler: {_ in
             
-            files.remove(at: indexPath.row)
-            
-            DispatchQueue.main.async{
-                self.filesTableView.reloadData()
+            do{
+                try FileManager.default.removeItem(at: fileUrl)
+                
+                self.files.remove(at: indexPath.row)
+                
+                DispatchQueue.main.async{
+                    self.filesTableView.reloadData()
+                }
+                
+                let alert = UIAlertController(title: "Success", message: "Your file has been deleted!", preferredStyle: .alert)
+                
+                alert.addAction(UIAlertAction(title: "OK", style: .default))
+                
+                self.present(alert,animated: true)
+            }
+            catch let error {
+                print(error.localizedDescription)
+                
+                let alert = UIAlertController(title: "Failed", message: "Failed to delete file", preferredStyle: .alert)
+                
+                alert.addAction(UIAlertAction(title: "OK", style: .default))
+                
+                self.present(alert,animated: true)
             }
             
-            let alert = UIAlertController(title: "Success", message: "Your file has been deleted!", preferredStyle: .alert)
-            
-            alert.addAction(UIAlertAction(title: "OK", style: .default))
-            
-            present(alert,animated: true)
-        }
-        catch let error {
-            print(error.localizedDescription)
-            
-            let alert = UIAlertController(title: "Failed", message: "Failed to delete file", preferredStyle: .alert)
-            
-            alert.addAction(UIAlertAction(title: "OK", style: .default))
-            
-            present(alert,animated: true)
-        }
+        }))
+        
+        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+        
+        present(alert,animated: true)
         
     }
 
