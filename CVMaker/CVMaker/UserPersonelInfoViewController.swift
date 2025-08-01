@@ -24,7 +24,7 @@ class UserPersonelInfoViewController: UIViewController,UIImagePickerControllerDe
     
     @IBOutlet weak var phoneTextField: UITextField!
     
-    @IBOutlet weak var professionTextField: UILabel!
+    @IBOutlet weak var professionTextFiled: UITextField!
     
     @IBOutlet weak var nextBtn: UIButton!
     
@@ -102,6 +102,10 @@ class UserPersonelInfoViewController: UIViewController,UIImagePickerControllerDe
     
     @IBAction func nextBtnAction(_ sender: Any) {
         savePersonalInfo()
+        
+        let educationInfoVC = self.storyboard?.instantiateViewController(withIdentifier: "EducationalInfoViewController") as! EducationalInfoViewController
+        
+        self.navigationController?.pushViewController(educationInfoVC, animated: true)
     }
     
     
@@ -149,7 +153,7 @@ class UserPersonelInfoViewController: UIViewController,UIImagePickerControllerDe
                 self.fullNameTextFiled.text = info.fullName
                 self.emailTextField.text = info.email
                 self.phoneTextField.text = info.phone
-                self.professionTextField.text = info.profession
+                self.professionTextFiled.text = info.profession
                 
                 if let imageData = info.profileImageData {
                     self.profileImageView.image = UIImage(data: imageData)
@@ -181,7 +185,7 @@ class UserPersonelInfoViewController: UIViewController,UIImagePickerControllerDe
             fullName : self.fullNameTextFiled.text ?? "",
             email : self.emailTextField.text ?? "",
             phone : self.phoneTextField.text ?? "",
-            profession : self.professionTextField.text ?? "",
+            profession : self.professionTextFiled.text ?? "",
             profileImageData: imageData
         )
         
