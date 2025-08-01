@@ -7,11 +7,176 @@
 
 import UIKit
 
-class UserPersonelInfoViewController: UIViewController {
-
+class UserPersonelInfoViewController: UIViewController,UIImagePickerControllerDelegate, UINavigationControllerDelegate {
+    
+    @IBOutlet weak var scrollView: UIScrollView!
+    
+    @IBOutlet weak var previewBtn: UIButton!
+    
+    @IBOutlet weak var profileImageView: UIImageView!
+    @IBOutlet weak var removeProfileImageBtn: UIButton!
+    var isProfileImageRemoved : Bool = false
+    var defaultImage : UIImage?
+    
+    @IBOutlet weak var fullNameTextFiled: UITextField!
+    
+    @IBOutlet weak var emailTextField: UITextField!
+    
+    @IBOutlet weak var phoneTextField: UITextField!
+    
+    @IBOutlet weak var professionTextField: UILabel!
+    
+    @IBOutlet weak var nextBtn: UIButton!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
+        
+        // profile image
+        defaultImage = UIImage(systemName: "person.crop.circle.badge.plus")
+        
+        profileImageView.layer.cornerRadius = profileImageView.frame.height / 2
+        let selectImageTap = UITapGestureRecognizer(target: self, action: #selector(selectImage))
+        self.profileImageView.isUserInteractionEnabled = true
+        self.profileImageView.addGestureRecognizer(selectImageTap)
+        
+        // load data from user defaults
+        loadPersonalnfo()
+        
+        // for keyboard
+        NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillShow), name: UIResponder.keyboardWillShowNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillHide), name: UIResponder.keyboardWillHideNotification, object: nil)
+        
+        let dismissKeyboardTap = UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard))
+        self.view.addGestureRecognizer(dismissKeyboardTap)
+
+    }
+    
+    
+    @IBAction func previewBtnAction(_ sender: UIButton) {
+    }
+    
+    
+    @IBAction func removeProfileImageBtnAction(_ sender: Any) {
+        //person.crop.circle.badge.plus
+        
+        DispatchQueue.main.async {
+            self.isProfileImageRemoved = true
+            self.profileImageView.image = self.defaultImage
+            self.removeProfileImageBtn.isHidden = true
+        }
+    }
+    
+    
+    @IBAction func nextBtnAction(_ sender: Any) {
+        savePersonalInfo()
+    }
+    
+    
+    // select image
+    
+    @objc func selectImage(){
+        let picker = UIImagePickerController()
+        picker.delegate = self
+        picker.sourceType = .photoLibrary
+        picker.allowsEditing = true
+        picker.isEditing = true
+        
+        self.present(picker,animated: true)
+    }
+    
+    func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
+        picker.dismiss(animated: true)
+        
+        if let image = info[.editedImage] as? UIImage{
+            DispatchQueue.main.async {
+                self.profileImageView.image = image
+                self.removeProfileImageBtn.isHidden = false
+            }
+        }
+        else if let ogImage = info[.originalImage] as? UIImage {
+            DispatchQueue.main.async {
+                self.profileImageView.image = ogImage
+                self.removeProfileImageBtn.isHidden = false
+            }
+        }
+    }
+    
+    func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
+        picker.dismiss(animated: true)
+    }
+    
+    
+    // load personal info
+    
+    func loadPersonalnfo(){
+        if let data = UserDefaults.standard.data(forKey: UserDefaultsKeys.personalInfo),
+           let info = try? JSONDecoder().decode(PersonalInfo.self,from: data) {
+            
+            DispatchQueue.main.async{
+                self.fullNameTextFiled.text = info.fullName
+                self.emailTextField.text = info.email
+                self.phoneTextField.text = info.phone
+                self.professionTextField.text = info.profession
+                
+                if let imageData = info.profileImageData {
+                    self.profileImageView.image = UIImage(data: imageData)
+                    self.removeProfileImageBtn.isHidden = false
+                }
+                else{
+                    self.removeProfileImageBtn.isHidden = true
+                }
+            }
+            
+            print(info)
+        }
+    }
+    
+    
+    // save personal info
+    
+    func savePersonalInfo(){
+        let imageData : Data?
+        
+        if isProfileImageRemoved {
+            imageData = nil
+        }
+        else {
+            imageData = self.profileImageView.image?.jpegData(compressionQuality: 0.8)
+        }
+        
+        let info = PersonalInfo(
+            fullName : self.fullNameTextFiled.text ?? "",
+            email : self.emailTextField.text ?? "",
+            phone : self.phoneTextField.text ?? "",
+            profession : self.professionTextField.text ?? "",
+            profileImageData: imageData
+        )
+        
+        print(info)
+        
+        if let data = try? JSONEncoder().encode(info){
+            UserDefaults.standard.set(data, forKey: UserDefaultsKeys.personalInfo)
+        }
+    }
+    
+    
+    // for keyboard
+    
+    @objc func dismissKeyboard(){
+        view.endEditing(true)
+    }
+    
+    @objc func keyboardWillShow(_ notification: Notification) {
+        if let keyboardFrame = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect {
+            let bottomInset = keyboardFrame.height - view.safeAreaInsets.bottom
+            scrollView.contentInset.bottom = bottomInset
+            scrollView.verticalScrollIndicatorInsets.bottom = bottomInset
+        }
+    }
+
+    @objc func keyboardWillHide(_ notification: Notification) {
+        scrollView.contentInset.bottom = 0
     }
 
 }

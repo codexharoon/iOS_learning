@@ -66,7 +66,7 @@
                                                 <nil key="textColor"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
-                                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="66V-27-8s1">
+                                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="ex: John Smith" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="66V-27-8s1">
                                                 <rect key="frame" x="18" y="269" width="359" height="40"/>
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="40" id="KUL-J2-56h"/>
@@ -74,7 +74,7 @@
                                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                                 <textInputTraits key="textInputTraits"/>
                                             </textField>
-                                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="VvX-Lr-xsv">
+                                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="ex: my.email@gmail.com" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="VvX-Lr-xsv">
                                                 <rect key="frame" x="18" y="341" width="359" height="40"/>
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="40" id="kdn-aZ-qw9"/>
@@ -82,7 +82,7 @@
                                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                                 <textInputTraits key="textInputTraits"/>
                                             </textField>
-                                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="8Vh-HP-TeH">
+                                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="ex: +92 300 5003000" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="8Vh-HP-TeH">
                                                 <rect key="frame" x="18" y="418" width="359" height="40"/>
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="40" id="6gQ-lC-j4W"/>
@@ -90,7 +90,7 @@
                                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                                 <textInputTraits key="textInputTraits"/>
                                             </textField>
-                                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="uNr-yF-cIQ">
+                                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="ex: Developer" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="uNr-yF-cIQ">
                                                 <rect key="frame" x="18" y="490" width="359" height="40"/>
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="40" id="Pep-Rr-uBo"/>
@@ -105,6 +105,9 @@
                                                 </constraints>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="filled" image="arrowshape.turn.up.right" catalog="system" imagePlacement="trailing" title="Next" imagePadding="5"/>
+                                                <connections>
+                                                    <action selector="nextBtnAction:" destination="ZJv-gV-cRr" eventType="touchUpInside" id="ZIL-Co-CIl"/>
+                                                </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="meL-m0-FJZ">
                                                 <rect key="frame" x="249" y="126" width="128" height="30"/>
@@ -113,6 +116,9 @@
                                                 </constraints>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="filled" image="eye" catalog="system" title="Preview" imagePadding="10"/>
+                                                <connections>
+                                                    <action selector="previewBtnAction:" destination="ZJv-gV-cRr" eventType="touchUpInside" id="5fX-Ns-T7t"/>
+                                                </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="4Ev-LK-bJR">
                                                 <rect key="frame" x="124" y="172" width="48" height="30"/>
@@ -124,6 +130,9 @@
                                                 <buttonConfiguration key="configuration" style="filled" image="trash" catalog="system">
                                                     <color key="baseBackgroundColor" systemColor="systemPinkColor"/>
                                                 </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="removeProfileImageBtnAction:" destination="ZJv-gV-cRr" eventType="touchUpInside" id="P9q-HR-Ypq"/>
+                                                </connections>
                                             </button>
                                         </subviews>
                                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -179,6 +188,17 @@
                             <constraint firstItem="Tsp-cB-Ydr" firstAttribute="width" secondItem="m4m-Ot-odz" secondAttribute="width" id="QOg-Ps-O0q"/>
                         </constraints>
                     </view>
+                    <connections>
+                        <outlet property="emailTextField" destination="VvX-Lr-xsv" id="d7h-c0-Zgk"/>
+                        <outlet property="fullNameTextFiled" destination="66V-27-8s1" id="eh3-i3-QTC"/>
+                        <outlet property="nextBtn" destination="mPs-EL-xCR" id="dzJ-uq-S43"/>
+                        <outlet property="phoneTextField" destination="8Vh-HP-TeH" id="6Ic-5E-TbX"/>
+                        <outlet property="previewBtn" destination="meL-m0-FJZ" id="MFn-er-1KT"/>
+                        <outlet property="professionTextField" destination="fst-Z4-VC1" id="S03-Cr-rRX"/>
+                        <outlet property="profileImageView" destination="xvx-xD-793" id="pDK-2J-IlZ"/>
+                        <outlet property="removeProfileImageBtn" destination="4Ev-LK-bJR" id="VgQ-Rd-4RN"/>
+                        <outlet property="scrollView" destination="aO5-xD-4Hs" id="SGR-gA-OYz"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="erK-rh-ahA" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
