@@ -185,6 +185,10 @@
                         <viewLayoutGuide key="safeArea" id="Guv-jC-ozI"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
+                            <constraint firstItem="Guv-jC-ozI" firstAttribute="trailing" secondItem="Tsp-cB-Ydr" secondAttribute="trailing" id="9dz-9u-8i8"/>
+                            <constraint firstItem="Guv-jC-ozI" firstAttribute="top" secondItem="Tsp-cB-Ydr" secondAttribute="top" constant="118" id="A6S-Hp-sjL"/>
+                            <constraint firstItem="Tsp-cB-Ydr" firstAttribute="leading" secondItem="Guv-jC-ozI" secondAttribute="leading" id="B1p-RS-bAj"/>
+                            <constraint firstItem="Tsp-cB-Ydr" firstAttribute="bottom" secondItem="Guv-jC-ozI" secondAttribute="bottom" constant="68" id="FDb-n0-D4s"/>
                             <constraint firstItem="Tsp-cB-Ydr" firstAttribute="width" secondItem="m4m-Ot-odz" secondAttribute="width" id="QOg-Ps-O0q"/>
                         </constraints>
                     </view>

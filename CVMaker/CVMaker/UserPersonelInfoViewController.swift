@@ -32,6 +32,10 @@ class UserPersonelInfoViewController: UIViewController,UIImagePickerControllerDe
         super.viewDidLoad()
         // Do any additional setup after loading the view.
         
+        // discard button
+        let discardBtn = UIBarButtonItem(title: "Discard", style: .plain, target: self, action: #selector(discardBtnAction))
+        self.navigationItem.leftBarButtonItem = discardBtn
+        
         // profile image
         defaultImage = UIImage(systemName: "person.crop.circle.badge.plus")
         
@@ -39,6 +43,8 @@ class UserPersonelInfoViewController: UIViewController,UIImagePickerControllerDe
         let selectImageTap = UITapGestureRecognizer(target: self, action: #selector(selectImage))
         self.profileImageView.isUserInteractionEnabled = true
         self.profileImageView.addGestureRecognizer(selectImageTap)
+        
+        self.removeProfileImageBtn.isHidden = true
         
         // load data from user defaults
         loadPersonalnfo()
@@ -52,10 +58,36 @@ class UserPersonelInfoViewController: UIViewController,UIImagePickerControllerDe
 
     }
     
+    // discard userdefault data when go back to home
+    
+    @objc func discardBtnAction(){
+        // discard alert
+        let alert = UIAlertController(title: "Discard Data?", message: "Going back will discard all your entered data. Are you sure?", preferredStyle: .alert)
+        
+        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+        
+        alert.addAction(UIAlertAction(title: "Discard", style: .destructive, handler: {_ in
+            
+//            UserDefaults.standard.removePersistentDomain(forName: Bundle.main.bundleIdentifier!)
+//            
+//            UserDefaults.standard.synchronize()
+            
+            self.navigationController?.popToRootViewController(animated: true)
+        
+        }))
+        
+        self.present(alert,animated: true)
+    }
+    
+    
+    
+    // preview button
     
     @IBAction func previewBtnAction(_ sender: UIButton) {
     }
     
+    
+    // remove profile image button
     
     @IBAction func removeProfileImageBtnAction(_ sender: Any) {
         //person.crop.circle.badge.plus
@@ -73,7 +105,7 @@ class UserPersonelInfoViewController: UIViewController,UIImagePickerControllerDe
     }
     
     
-    // select image
+    // select profile image
     
     @objc func selectImage(){
         let picker = UIImagePickerController()
