@@ -139,12 +139,22 @@ class EducationalInfoViewController: UIViewController,EducationalInfoTableViewCe
     func deleteEducationalInfo(at cell: EducationalInfoTableViewCell) {
         guard let indexPath = self.tableView.indexPath(for: cell) else {return}
         
-        self.educations.remove(at: indexPath.row)
+        let alert = UIAlertController(title: "Alert", message: "Are you sure you want to delete this Education?", preferredStyle: .alert)
         
-        DispatchQueue.main.async {
-            self.tableView.reloadData()
-            self.saveEducationalInfo()
-        }
+        alert.addAction(UIAlertAction(title: "Delete", style: .destructive, handler: {_ in
+        
+            self.educations.remove(at: indexPath.row)
+            
+            DispatchQueue.main.async {
+                self.tableView.reloadData()
+                self.saveEducationalInfo()
+            }
+            
+        }))
+        
+        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+    
+        self.present(alert,animated: true)
     }
     
     

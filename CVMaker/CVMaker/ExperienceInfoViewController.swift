@@ -156,13 +156,21 @@ class ExperienceInfoViewController: UIViewController,ExperienceInfoTableViewCell
     func deleteExperienceInfo(at cell: ExperienceInfoTableViewCell) {
         guard let indexPath = tableView.indexPath(for: cell) else {return}
         
-        DispatchQueue.main.async {
-            self.experiences.remove(at: indexPath.row)
-            self.tableView.reloadData()
-            self.saveExperienceInfo()
-        }
+        let alert = UIAlertController(title: "Alert", message: "Are you sure you want to delete this experience?", preferredStyle: .alert)
         
+        alert.addAction(UIAlertAction(title: "Delete", style: .destructive, handler: {_ in
         
+            DispatchQueue.main.async {
+                self.experiences.remove(at: indexPath.row)
+                self.tableView.reloadData()
+                self.saveExperienceInfo()
+            }
+            
+        }))
+        
+        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+    
+        self.present(alert,animated: true)
     }
     
     
