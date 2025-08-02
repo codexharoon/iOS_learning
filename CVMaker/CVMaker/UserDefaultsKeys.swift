@@ -9,4 +9,5 @@ import Foundation
 
 struct UserDefaultsKeys{
     static let personalInfo = "personalInfo"
+    static let educationalInfo = "educationalInfo"
 }
