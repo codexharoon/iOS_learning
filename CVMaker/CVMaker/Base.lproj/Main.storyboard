@@ -628,7 +628,7 @@
                                                 <rect key="frame" x="16" y="527" width="361" height="139"/>
                                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                 <prototypes>
-                                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="expcell" rowHeight="180" id="JJp-3j-X1n">
+                                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="expcell" rowHeight="180" id="JJp-3j-X1n" customClass="ExperienceInfoTableViewCell" customModule="CVMaker" customModuleProvider="target">
                                                         <rect key="frame" x="0.0" y="50" width="361" height="180"/>
                                                         <autoresizingMask key="autoresizingMask"/>
                                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="JJp-3j-X1n" id="Pgm-EN-5w8">
@@ -697,6 +697,9 @@
                                                                     <color key="tintColor" systemColor="systemRedColor"/>
                                                                     <state key="normal" title="Button"/>
                                                                     <buttonConfiguration key="configuration" style="plain" image="trash" catalog="system"/>
+                                                                    <connections>
+                                                                        <action selector="deleteBtnAction:" destination="JJp-3j-X1n" eventType="touchUpInside" id="7yI-9L-gp0"/>
+                                                                    </connections>
                                                                 </button>
                                                             </subviews>
                                                             <constraints>
@@ -720,6 +723,15 @@
                                                                 <constraint firstAttribute="trailing" secondItem="k0z-y0-SsU" secondAttribute="trailing" constant="16" id="zJE-1e-3Ow"/>
                                                             </constraints>
                                                         </tableViewCellContentView>
+                                                        <connections>
+                                                            <outlet property="DescriptionLabel" destination="k0z-y0-SsU" id="Ggk-zx-83G"/>
+                                                            <outlet property="cityLabel" destination="6GN-eT-GTD" id="Fe7-2H-Wng"/>
+                                                            <outlet property="companyNameLabel" destination="9Fn-pq-o1c" id="pOr-mL-efy"/>
+                                                            <outlet property="deleteBtn" destination="Jld-hV-tHE" id="0Q1-7b-aNb"/>
+                                                            <outlet property="endPeriodLabel" destination="bjg-CA-NUw" id="ays-me-fYD"/>
+                                                            <outlet property="jobTitleLabel" destination="wb3-zj-NGH" id="J7D-uq-bpg"/>
+                                                            <outlet property="startPeriodLabel" destination="rjD-Fc-YhX" id="jDF-nT-78h"/>
+                                                        </connections>
                                                     </tableViewCell>
                                                 </prototypes>
                                             </tableView>

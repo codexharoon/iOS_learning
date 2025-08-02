@@ -7,9 +7,9 @@
 
 import UIKit
 
-class ExperienceInfoViewController: UIViewController {
-    
-    
+class ExperienceInfoViewController: UIViewController,ExperienceInfoTableViewCellDelegate {
+
+
     @IBOutlet weak var compNameTextField: UITextField!
     
     @IBOutlet weak var jobTitleTextField: UITextField!
@@ -32,6 +32,15 @@ class ExperienceInfoViewController: UIViewController {
         super.viewDidLoad()
         title = "Experience Info"
         // Do any additional setup after loading the view.
+    }
+    
+    
+    
+    // table view
+    
+    
+    func deleteExperienceInfo(at cell: ExperienceInfoTableViewCell) {
+        let indexPath = tableView.indexPath(for: cell)
     }
 
 }
