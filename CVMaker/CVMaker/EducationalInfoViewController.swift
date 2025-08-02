@@ -85,6 +85,10 @@ class EducationalInfoViewController: UIViewController,EducationalInfoTableViewCe
     
     @IBAction func nextBtnAction(_ sender: Any) {
 //        saveEducationalInfo()
+        
+        let eduInfoVC = self.storyboard?.instantiateViewController(withIdentifier: "ExperienceInfoViewController") as! ExperienceInfoViewController
+        
+        self.navigationController?.pushViewController(eduInfoVC, animated: true)
     }
     
     
