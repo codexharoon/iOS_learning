@@ -31,3 +31,19 @@ struct Education : Codable {
 struct EducationalInfo : Codable {
     var educations : [Education]
 }
+
+
+// user cv experience info
+
+struct Experience : Codable {
+    var companyName : String
+    var jobTitle : String
+    var city : String
+    var description : String
+    var startPeriod : String
+    var endPeriod : String
+}
+
+struct ExperienceInfo : Codable {
+    var experiences : [Experience]
+}

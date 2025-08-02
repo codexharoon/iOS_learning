@@ -52,7 +52,7 @@ class EducationalInfoViewController: UIViewController,EducationalInfoTableViewCe
               let year = yearTextField.text , !year.isEmpty
         else {
             
-            let alert = UIAlertController(title: "Failed", message: "Please fill all deatils correctly", preferredStyle: .alert)
+            let alert = UIAlertController(title: "Failed", message: "Please fill all details correctly", preferredStyle: .alert)
             
             alert.addAction(UIAlertAction(title: "OK", style: .cancel, handler: nil))
             

@@ -610,6 +610,7 @@
                                                 <buttonConfiguration key="configuration" style="filled" title="Add"/>
                                                 <connections>
                                                     <action selector="addBtnAction:" destination="5We-4K-SCo" eventType="touchUpInside" id="fFe-2c-SP7"/>
+                                                    <action selector="addBtnAction:" destination="tb1-vz-Ye3" eventType="touchUpInside" id="x6N-ae-1y9"/>
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="xzX-fC-Vnc">
@@ -621,6 +622,7 @@
                                                 <buttonConfiguration key="configuration" style="filled" image="arrowshape.turn.up.right" catalog="system" imagePlacement="trailing" title="Next" imagePadding="5"/>
                                                 <connections>
                                                     <action selector="nextBtnAction:" destination="ZJv-gV-cRr" eventType="touchUpInside" id="Kqw-qu-uuH"/>
+                                                    <action selector="nextBtnAction:" destination="tb1-vz-Ye3" eventType="touchUpInside" id="Rvo-9R-3bJ"/>
                                                     <action selector="nextBtnAction:" destination="5We-4K-SCo" eventType="touchUpInside" id="gVC-h2-RvB"/>
                                                 </connections>
                                             </button>
