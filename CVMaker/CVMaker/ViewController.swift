@@ -10,6 +10,8 @@ import UIKit
 class ViewController: UIViewController {
 
     
+    @IBOutlet weak var floatingBtnView: UIView!
+    
     @IBOutlet weak var floatingBtn: UIButton!
     
     override func viewDidLoad() {
@@ -17,13 +19,18 @@ class ViewController: UIViewController {
         // Do any additional setup after loading the view.
         
         // floating action btn
+        
         floatingBtn.layer.cornerRadius = floatingBtn.frame.height / 2
-        floatingBtn.layer.shadowColor = UIColor.black.cgColor
-        floatingBtn.layer.shadowOpacity = 0.25
-        floatingBtn.layer.shadowRadius = 5
-        floatingBtn.layer.shadowOffset = CGSize(width: 0, height: 10)
+        floatingBtn.layer.masksToBounds = true
+        
+        floatingBtnView.layer.cornerRadius = floatingBtnView.frame.height / 2
+        floatingBtnView.layer.shadowColor = UIColor.black.cgColor
+        floatingBtnView.layer.shadowOpacity = 0.25
+        floatingBtnView.layer.shadowRadius = 5
+        floatingBtnView.layer.shadowOffset = CGSize(width: 0, height: 10)
         
     }
+
     
     
     @IBAction func floatingBtnAction(_ sender: UIButton) {
