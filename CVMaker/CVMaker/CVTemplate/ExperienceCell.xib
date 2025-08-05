@@ -17,56 +17,56 @@
                 <rect key="frame" x="0.0" y="0.0" width="300" height="200"/>
                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                 <subviews>
-                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="period" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fKs-dw-PWI">
-                        <rect key="frame" x="16.000000000000007" y="10" width="117.66666666666669" height="15"/>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="period" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fKs-dw-PWI">
+                        <rect key="frame" x="137.33333333333337" y="10" width="146.66666666666663" height="15"/>
                         <constraints>
-                            <constraint firstAttribute="height" constant="15" id="gBs-5I-loo"/>
+                            <constraint firstAttribute="height" constant="15" id="oPH-Bt-teO"/>
                         </constraints>
                         <fontDescription key="fontDescription" type="system" pointSize="17"/>
                         <color key="textColor" systemColor="secondaryLabelColor"/>
                         <nil key="highlightedColor"/>
                     </label>
                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="rOv-x9-HYc">
-                        <rect key="frame" x="183.66666666666666" y="10" width="116.33333333333334" height="120"/>
+                        <rect key="frame" x="15.999999999999993" y="10" width="111.33333333333331" height="125"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="company name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iRf-Fg-OpC">
-                                <rect key="frame" x="0.0" y="0.0" width="116.33333333333333" height="26.333333333333332"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <rect key="frame" x="0.0" y="0.0" width="111.33333333333333" height="27.666666666666668"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="job title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="BZ6-Jn-M5R">
-                                <rect key="frame" x="0.0" y="31.333333333333336" width="116.33333333333333" height="26.333333333333336"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <rect key="frame" x="0.0" y="32.666666666666664" width="111.33333333333333" height="27.333333333333336"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="city" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="u1N-dj-sPf">
-                                <rect key="frame" x="0.0" y="62.666666666666671" width="116.33333333333333" height="26"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <nil key="textColor"/>
+                                <rect key="frame" x="0.0" y="65" width="111.33333333333333" height="27.666666666666671"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                <color key="textColor" systemColor="secondaryLabelColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="description" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ti6-RE-6K3">
-                                <rect key="frame" x="0.0" y="93.666666666666671" width="116.33333333333333" height="26.333333333333329"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <nil key="textColor"/>
+                                <rect key="frame" x="0.0" y="97.666666666666671" width="111.33333333333333" height="27.333333333333329"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                <color key="textColor" systemColor="secondaryLabelColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                         </subviews>
                         <constraints>
-                            <constraint firstAttribute="height" constant="120" id="0f7-yN-vpJ"/>
+                            <constraint firstAttribute="height" constant="125" id="Ryk-fj-nqP"/>
                         </constraints>
                     </stackView>
                 </subviews>
             </view>
             <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
             <constraints>
-                <constraint firstItem="fKs-dw-PWI" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" constant="16" id="3S6-Om-4fk"/>
-                <constraint firstItem="fKs-dw-PWI" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" constant="10" id="7d0-MH-NvZ"/>
-                <constraint firstItem="rOv-x9-HYc" firstAttribute="leading" secondItem="fKs-dw-PWI" secondAttribute="trailing" constant="50" id="HAr-0o-S00"/>
-                <constraint firstItem="rOv-x9-HYc" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" constant="10" id="amV-Zu-Rjt"/>
-                <constraint firstAttribute="trailing" secondItem="rOv-x9-HYc" secondAttribute="trailing" id="xe0-Tc-pvW"/>
+                <constraint firstItem="fKs-dw-PWI" firstAttribute="leading" secondItem="rOv-x9-HYc" secondAttribute="trailing" constant="10" id="Ea7-eA-B4f"/>
+                <constraint firstItem="rOv-x9-HYc" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" constant="16" id="Eyw-hU-m4Q"/>
+                <constraint firstItem="rOv-x9-HYc" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" constant="10" id="FNS-5s-vcM"/>
+                <constraint firstItem="fKs-dw-PWI" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" constant="10" id="WH7-IN-pA2"/>
+                <constraint firstAttribute="trailing" secondItem="fKs-dw-PWI" secondAttribute="trailing" constant="16" id="uaN-qz-RYF"/>
             </constraints>
             <size key="customSize" width="300" height="200"/>
             <connections>

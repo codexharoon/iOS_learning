@@ -89,7 +89,7 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
         if collectionView == self.educationCollectionView{
-            return CGSize(width: collectionView.frame.width, height: 120)
+            return CGSize(width: collectionView.frame.width, height: 100)
         }
         else if collectionView == self.experienceCollectionView{
             return CGSize(width: collectionView.frame.width, height: 130)
@@ -100,7 +100,7 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
     }
     
     func updateEducationCollectionViewHeight(){
-        let itemHeight : CGFloat = 120
+        let itemHeight : CGFloat = 100
         let spacing : CGFloat = 10
         
         let totalItem = self.educations.count
