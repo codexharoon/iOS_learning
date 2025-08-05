@@ -11,19 +11,21 @@ class PreviewCvViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-
         // Do any additional setup after loading the view.
+        
+        if let CVTemplateView = Bundle.main.loadNibNamed("CVTemplateView", owner: nil, options: nil)?.first as? CVTemplateView {
+            
+            CVTemplateView.frame = view.frame
+            CVTemplateView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+            
+            CVTemplateView.loadPersonalInfo()
+            
+            CVTemplateView.setupCollectionView()
+            CVTemplateView.loadEducationalInfo()
+            
+            view.addSubview(CVTemplateView)
+        }
+        
     }
-    
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
-    }
-    */
 
 }
