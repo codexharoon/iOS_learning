@@ -235,6 +235,7 @@
                                                 <buttonConfiguration key="configuration" style="filled" image="eye" catalog="system" title="Preview" imagePadding="10"/>
                                                 <connections>
                                                     <action selector="previewBtnAction:" destination="ZJv-gV-cRr" eventType="touchUpInside" id="nD8-UW-cDb"/>
+                                                    <action selector="previewBtnAction:" destination="5We-4K-SCo" eventType="touchUpInside" id="usG-VF-3P8"/>
                                                 </connections>
                                             </button>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Field" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yGH-5D-CfO">

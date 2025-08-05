@@ -42,6 +42,15 @@ class EducationalInfoViewController: UIViewController,EducationalInfoTableViewCe
         self.view.addGestureRecognizer(dismissKeyboardTap)
     }
     
+    
+    // preview button
+    
+    @IBAction func previewBtnAction(_ sender: Any) {
+        let previewcvVC = self.storyboard?.instantiateViewController(withIdentifier: "PreviewCvViewController") as! PreviewCvViewController
+        
+        self.navigationController?.pushViewController(previewcvVC, animated: true)
+    }
+    
     // add edu button
     
     @IBAction func addBtnAction(_ sender: Any) {

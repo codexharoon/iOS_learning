@@ -24,7 +24,6 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
     
 
     @IBOutlet weak var educationCollectionView: UICollectionView!
-    @IBOutlet weak var collectionViewHeightConstraint: NSLayoutConstraint!
 
     var educations : [Education] = []
     

@@ -20,6 +20,7 @@
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="year" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lqm-wS-S29">
                         <rect key="frame" x="16" y="10" width="33" height="21"/>
                         <constraints>
+                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="15" id="17R-mp-L6a"/>
                             <constraint firstAttribute="height" constant="21" id="JR9-vg-pln"/>
                         </constraints>
                         <fontDescription key="fontDescription" type="system" pointSize="17"/>
@@ -27,22 +28,25 @@
                         <nil key="highlightedColor"/>
                     </label>
                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="Ilh-WV-MFX">
-                        <rect key="frame" x="94" y="10" width="95.666666666666686" height="100"/>
+                        <rect key="frame" x="99" y="10" width="96" height="81"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="University" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="LXg-HE-vNM">
-                                <rect key="frame" x="0.0" y="0.0" width="95.666666666666671" height="26.666666666666668"/>
-                                <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                                <rect key="frame" x="0.0" y="0.0" width="96" height="20.333333333333332"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="field" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="py5-n2-Dro">
-                                <rect key="frame" x="0.0" y="36.666666666666664" width="95.666666666666671" height="26.666666666666664"/>
+                                <rect key="frame" x="0.0" y="30.333333333333336" width="96" height="20.333333333333336"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="15" id="yoH-Gn-Mba"/>
+                                </constraints>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="grade" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="NHb-r4-JDT">
-                                <rect key="frame" x="0.0" y="73.333333333333329" width="95.666666666666671" height="26.666666666666671"/>
+                                <rect key="frame" x="0.0" y="60.666666666666664" width="96" height="20.333333333333336"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <color key="textColor" systemColor="secondaryLabelColor"/>
@@ -50,16 +54,16 @@
                             </label>
                         </subviews>
                         <constraints>
-                            <constraint firstAttribute="height" constant="100" id="6zV-Ka-Qrp"/>
+                            <constraint firstAttribute="height" constant="100" id="0MO-vn-YpX"/>
                         </constraints>
                     </stackView>
                 </subviews>
             </view>
             <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
             <constraints>
+                <constraint firstItem="Ilh-WV-MFX" firstAttribute="leading" secondItem="lqm-wS-S29" secondAttribute="trailing" constant="50" id="75Z-gy-fi9"/>
                 <constraint firstItem="lqm-wS-S29" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" constant="16" id="MNC-yE-e9m"/>
-                <constraint firstItem="Ilh-WV-MFX" firstAttribute="leading" secondItem="lqm-wS-S29" secondAttribute="trailing" constant="45" id="cjT-jw-yYy"/>
-                <constraint firstItem="Ilh-WV-MFX" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" constant="10" id="dTh-0i-4XG"/>
+                <constraint firstItem="Ilh-WV-MFX" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" constant="10" id="feF-Ox-AcC"/>
                 <constraint firstItem="lqm-wS-S29" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" constant="10" id="y60-QL-PHq"/>
             </constraints>
             <size key="customSize" width="300" height="200"/>
@@ -69,7 +73,7 @@
                 <outlet property="uniDataLabel" destination="LXg-HE-vNM" id="dCz-hJ-xNe"/>
                 <outlet property="yearDataLabel" destination="lqm-wS-S29" id="OFK-bn-3cH"/>
             </connections>
-            <point key="canvasLocation" x="136" y="42"/>
+            <point key="canvasLocation" x="135.87786259541986" y="41.549295774647888"/>
         </collectionViewCell>
     </objects>
     <resources>

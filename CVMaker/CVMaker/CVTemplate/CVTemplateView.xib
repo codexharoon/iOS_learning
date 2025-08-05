@@ -249,7 +249,6 @@
             <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
             <connections>
                 <outlet property="PersonalDataTitleLabel" destination="ww9-RD-Ww2" id="mmL-0b-vGG"/>
-                <outlet property="collectionViewHeightConstraint" destination="C8C-s7-f4M" id="a4S-tC-sDj"/>
                 <outlet property="cvProfilePic" destination="cmC-Ci-8Xj" id="n54-5y-Wf4"/>
                 <outlet property="educationCollectionView" destination="C8C-s7-f4M" id="YbO-JP-clK"/>
                 <outlet property="persoanlProfessionTitleLabel" destination="vtw-00-nuQ" id="47a-qW-DGo"/>
