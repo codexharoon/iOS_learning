@@ -20,8 +20,11 @@ class PreviewCvViewController: UIViewController {
             
             CVTemplateView.loadPersonalInfo()
             
-            CVTemplateView.setupCollectionView()
+            CVTemplateView.setupEducationCollectionView()
             CVTemplateView.loadEducationalInfo()
+            
+            CVTemplateView.setupExperienceCollectionView()
+            CVTemplateView.loadExperienceInfo()
             
             view.addSubview(CVTemplateView)
         }

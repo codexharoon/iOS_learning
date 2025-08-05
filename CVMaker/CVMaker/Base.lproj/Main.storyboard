@@ -552,6 +552,7 @@
                                                 <buttonConfiguration key="configuration" style="filled" image="eye" catalog="system" title="Preview" imagePadding="10"/>
                                                 <connections>
                                                     <action selector="previewBtnAction:" destination="ZJv-gV-cRr" eventType="touchUpInside" id="KoV-bP-j96"/>
+                                                    <action selector="previewCVBtnACtion:" destination="tb1-vz-Ye3" eventType="touchUpInside" id="V4y-Xb-9Vd"/>
                                                 </connections>
                                             </button>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Company Name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="x7p-uB-k8B">
@@ -673,7 +674,7 @@
                                                 </connections>
                                             </button>
                                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="kuw-gW-NT2">
-                                                <rect key="frame" x="16" y="547" width="361" height="433"/>
+                                                <rect key="frame" x="16" y="547" width="361" height="453"/>
                                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                 <prototypes>
                                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="expcell" rowHeight="180" id="dQj-eP-Y4k" customClass="ExperienceInfoTableViewCell" customModule="CVMaker" customModuleProvider="target">
@@ -791,6 +792,7 @@
                                         <constraints>
                                             <constraint firstItem="Cz2-a5-ZVJ" firstAttribute="top" secondItem="b8r-Wn-N51" secondAttribute="bottom" constant="8" id="048-52-WWe"/>
                                             <constraint firstAttribute="trailing" secondItem="sjE-Kt-9d6" secondAttribute="trailing" constant="16" id="0V7-gg-GJL"/>
+                                            <constraint firstAttribute="trailing" secondItem="kuw-gW-NT2" secondAttribute="trailing" constant="16" id="2Dl-FN-wVb"/>
                                             <constraint firstItem="Cz2-a5-ZVJ" firstAttribute="leading" secondItem="YCF-ls-oBv" secondAttribute="leading" constant="16" id="4fY-Zf-SWg"/>
                                             <constraint firstItem="tKm-qh-4kG" firstAttribute="top" secondItem="M2r-mB-kPQ" secondAttribute="bottom" constant="4" id="6AH-51-QBC"/>
                                             <constraint firstItem="x7p-uB-k8B" firstAttribute="top" secondItem="gD3-Eq-dHG" secondAttribute="bottom" constant="15" id="7Jb-62-JES"/>
@@ -799,18 +801,18 @@
                                             <constraint firstItem="M2r-mB-kPQ" firstAttribute="leading" secondItem="YCF-ls-oBv" secondAttribute="leading" constant="16" id="CA6-BU-QOC"/>
                                             <constraint firstAttribute="trailing" secondItem="b8r-Wn-N51" secondAttribute="trailing" constant="16" id="FSd-rm-CJa"/>
                                             <constraint firstItem="x7p-uB-k8B" firstAttribute="leading" secondItem="YCF-ls-oBv" secondAttribute="leading" constant="16" id="G6V-Tv-QGd"/>
-                                            <constraint firstAttribute="trailing" secondItem="kuw-gW-NT2" secondAttribute="trailing" constant="16" id="Hkj-Pf-fpL"/>
                                             <constraint firstAttribute="trailing" secondItem="M2r-mB-kPQ" secondAttribute="trailing" constant="16" id="Nr9-BG-3xR"/>
                                             <constraint firstAttribute="trailing" secondItem="x7p-uB-k8B" secondAttribute="trailing" constant="16" id="Oel-vW-isK"/>
+                                            <constraint firstItem="kuw-gW-NT2" firstAttribute="top" secondItem="sjE-Kt-9d6" secondAttribute="bottom" constant="20" id="PYH-1z-1NK"/>
                                             <constraint firstAttribute="trailing" secondItem="A4c-lc-vyX" secondAttribute="trailing" constant="48" id="QS8-OY-HPO"/>
                                             <constraint firstItem="ARJ-g1-Cno" firstAttribute="top" secondItem="3IM-4H-wm5" secondAttribute="bottom" constant="8" id="RDK-Jl-Iff"/>
                                             <constraint firstItem="gD3-Eq-dHG" firstAttribute="top" secondItem="YCF-ls-oBv" secondAttribute="top" constant="30" id="Rs5-2o-P7D"/>
+                                            <constraint firstItem="kuw-gW-NT2" firstAttribute="leading" secondItem="YCF-ls-oBv" secondAttribute="leading" constant="16" id="TZ7-mT-ZGX"/>
                                             <constraint firstItem="N75-g5-owX" firstAttribute="top" secondItem="Cz2-a5-ZVJ" secondAttribute="bottom" constant="4" id="Tnv-v3-34n"/>
                                             <constraint firstItem="N75-g5-owX" firstAttribute="leading" secondItem="YCF-ls-oBv" secondAttribute="leading" constant="18" id="Tr9-1E-gJL"/>
                                             <constraint firstItem="3IM-4H-wm5" firstAttribute="leading" secondItem="YCF-ls-oBv" secondAttribute="leading" constant="18" id="VI6-ec-mIx"/>
                                             <constraint firstAttribute="trailing" secondItem="ARJ-g1-Cno" secondAttribute="trailing" constant="16" id="XYZ-HK-jVR"/>
                                             <constraint firstItem="A4c-lc-vyX" firstAttribute="leading" secondItem="YCF-ls-oBv" secondAttribute="leading" constant="48" id="ZvG-LG-CWR"/>
-                                            <constraint firstItem="kuw-gW-NT2" firstAttribute="leading" secondItem="YCF-ls-oBv" secondAttribute="leading" constant="16" id="bMy-Ty-ysX"/>
                                             <constraint firstAttribute="trailing" secondItem="gD3-Eq-dHG" secondAttribute="trailing" constant="16" id="bSb-JX-uLX"/>
                                             <constraint firstItem="NZJ-ot-83b" firstAttribute="leading" secondItem="YCF-ls-oBv" secondAttribute="leading" constant="16" id="bYw-uT-rhE"/>
                                             <constraint firstItem="x7p-uB-k8B" firstAttribute="leading" secondItem="YCF-ls-oBv" secondAttribute="leading" constant="16" id="hea-4s-h0X"/>
@@ -818,14 +820,13 @@
                                             <constraint firstItem="b8r-Wn-N51" firstAttribute="top" secondItem="ARJ-g1-Cno" secondAttribute="bottom" constant="4" id="jxe-AF-klR"/>
                                             <constraint firstAttribute="trailing" secondItem="3IM-4H-wm5" secondAttribute="trailing" constant="16" id="lvG-3Y-dUC"/>
                                             <constraint firstAttribute="height" constant="1000" id="mAq-8H-Pxg"/>
-                                            <constraint firstAttribute="bottom" secondItem="kuw-gW-NT2" secondAttribute="bottom" constant="20" id="n5U-iG-bAX"/>
                                             <constraint firstAttribute="trailing" secondItem="N75-g5-owX" secondAttribute="trailing" constant="16" id="o5x-HD-nxB"/>
                                             <constraint firstItem="b8r-Wn-N51" firstAttribute="leading" secondItem="YCF-ls-oBv" secondAttribute="leading" constant="18" id="oo4-a1-dHd"/>
                                             <constraint firstItem="A4c-lc-vyX" firstAttribute="top" secondItem="NZJ-ot-83b" secondAttribute="bottom" constant="10" id="qOf-as-WAF"/>
                                             <constraint firstItem="3IM-4H-wm5" firstAttribute="top" secondItem="x7p-uB-k8B" secondAttribute="bottom" constant="4" id="qbm-cy-mTK"/>
-                                            <constraint firstItem="kuw-gW-NT2" firstAttribute="top" secondItem="sjE-Kt-9d6" secondAttribute="bottom" constant="20" id="qz6-ga-22J"/>
                                             <constraint firstAttribute="trailing" secondItem="x7p-uB-k8B" secondAttribute="trailing" constant="16" id="ur4-d3-QXM"/>
                                             <constraint firstItem="ARJ-g1-Cno" firstAttribute="leading" secondItem="YCF-ls-oBv" secondAttribute="leading" constant="16" id="v01-i7-WsW"/>
+                                            <constraint firstAttribute="bottom" secondItem="kuw-gW-NT2" secondAttribute="bottom" id="wm6-Lg-0XX"/>
                                             <constraint firstAttribute="trailing" secondItem="NZJ-ot-83b" secondAttribute="trailing" constant="16" id="xUz-Cc-weJ"/>
                                             <constraint firstItem="NZJ-ot-83b" firstAttribute="top" secondItem="tKm-qh-4kG" secondAttribute="bottom" constant="8" id="xbd-nR-bei"/>
                                             <constraint firstItem="tKm-qh-4kG" firstAttribute="leading" secondItem="YCF-ls-oBv" secondAttribute="leading" constant="18" id="yFZ-Pn-vXC"/>

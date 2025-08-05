@@ -21,7 +21,7 @@
                             <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                             <subviews>
                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="7tc-VM-ykB">
-                                    <rect key="frame" x="0.0" y="0.0" width="393" height="1000"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="393" height="1500"/>
                                     <subviews>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="CV" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zw1-z8-tFu">
                                             <rect key="frame" x="16.000000000000004" y="10" width="42.333333333333343" height="40"/>
@@ -191,10 +191,33 @@
                                                 <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
                                             </collectionViewFlowLayout>
                                         </collectionView>
+                                        <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" scrollEnabled="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="dUr-dg-bmk">
+                                            <rect key="frame" x="16" y="394" width="361" height="128"/>
+                                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="128" id="WrY-h5-5So"/>
+                                            </constraints>
+                                            <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="rZ0-Y7-AUg">
+                                                <size key="itemSize" width="128" height="128"/>
+                                                <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                                <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                                <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                            </collectionViewFlowLayout>
+                                        </collectionView>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Career" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GZo-C9-U5L">
                                             <rect key="frame" x="16" y="361" width="361" height="25"/>
                                             <constraints>
                                                 <constraint firstAttribute="height" constant="25" id="Scr-fv-BP8"/>
+                                            </constraints>
+                                            <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Skills" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="6O7-yR-SVa">
+                                            <rect key="frame" x="16" y="537" width="361" height="25"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="25" id="EHJ-iy-8as"/>
+                                                <constraint firstAttribute="height" constant="25" id="pM7-a7-ne5"/>
                                             </constraints>
                                             <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                             <nil key="textColor"/>
@@ -209,11 +232,12 @@
                                         <constraint firstItem="dWi-xm-0sF" firstAttribute="top" secondItem="l0D-03-joY" secondAttribute="bottom" constant="5" id="Ag1-9D-dl3"/>
                                         <constraint firstItem="ww9-RD-Ww2" firstAttribute="leading" secondItem="7tc-VM-ykB" secondAttribute="leading" constant="16" id="Dlx-vd-ACD"/>
                                         <constraint firstItem="dWi-xm-0sF" firstAttribute="leading" secondItem="7tc-VM-ykB" secondAttribute="leading" constant="16" id="Ech-DG-wGs"/>
-                                        <constraint firstAttribute="height" constant="1000" id="F1B-sk-d01"/>
+                                        <constraint firstAttribute="height" constant="1500" id="F1B-sk-d01"/>
                                         <constraint firstItem="GZo-C9-U5L" firstAttribute="top" secondItem="C8C-s7-f4M" secondAttribute="bottom" constant="15" id="F47-k1-8Mg"/>
                                         <constraint firstItem="ww9-RD-Ww2" firstAttribute="top" secondItem="zw1-z8-tFu" secondAttribute="bottom" constant="10" id="I6o-br-rM2"/>
                                         <constraint firstAttribute="trailing" secondItem="GZo-C9-U5L" secondAttribute="trailing" constant="16" id="JXb-B3-4Vs"/>
                                         <constraint firstAttribute="trailing" secondItem="cL6-Ij-TeK" secondAttribute="trailing" constant="16" id="M7N-5Y-NDE"/>
+                                        <constraint firstItem="6O7-yR-SVa" firstAttribute="top" secondItem="dUr-dg-bmk" secondAttribute="bottom" constant="15" id="Nps-TP-qE7"/>
                                         <constraint firstAttribute="trailing" secondItem="C8C-s7-f4M" secondAttribute="trailing" constant="16" id="ORk-dN-Twy"/>
                                         <constraint firstItem="5Q8-5d-Ypp" firstAttribute="top" secondItem="dWi-xm-0sF" secondAttribute="bottom" constant="15" id="PFQ-tx-6Ea"/>
                                         <constraint firstItem="l0D-03-joY" firstAttribute="leading" secondItem="7tc-VM-ykB" secondAttribute="leading" constant="16" id="Q9Q-BP-o0X"/>
@@ -221,13 +245,18 @@
                                         <constraint firstItem="cmC-Ci-8Xj" firstAttribute="leading" secondItem="ww9-RD-Ww2" secondAttribute="trailing" constant="10" id="U4J-V0-Tks"/>
                                         <constraint firstItem="h6f-JZ-IVY" firstAttribute="top" secondItem="cL6-Ij-TeK" secondAttribute="bottom" constant="5" id="Ue1-ns-Wjt"/>
                                         <constraint firstAttribute="trailing" secondItem="l0D-03-joY" secondAttribute="trailing" constant="16" id="Vn4-cC-um1"/>
+                                        <constraint firstAttribute="trailing" secondItem="dUr-dg-bmk" secondAttribute="trailing" constant="16" id="WaF-f0-cqQ"/>
                                         <constraint firstItem="cL6-Ij-TeK" firstAttribute="top" secondItem="ww9-RD-Ww2" secondAttribute="bottom" constant="10" id="YSI-Pi-6cA"/>
                                         <constraint firstItem="cmC-Ci-8Xj" firstAttribute="top" secondItem="7tc-VM-ykB" secondAttribute="top" constant="10" id="b2R-2h-TUo"/>
+                                        <constraint firstItem="dUr-dg-bmk" firstAttribute="leading" secondItem="7tc-VM-ykB" secondAttribute="leading" constant="16" id="cWy-BV-0y1"/>
                                         <constraint firstAttribute="trailing" secondItem="dWi-xm-0sF" secondAttribute="trailing" constant="16" id="dqu-C3-qGT"/>
                                         <constraint firstAttribute="trailing" secondItem="h6f-JZ-IVY" secondAttribute="trailing" constant="16" id="jk7-tC-PkC"/>
+                                        <constraint firstAttribute="trailing" secondItem="6O7-yR-SVa" secondAttribute="trailing" constant="16" id="m8Y-OY-qks"/>
                                         <constraint firstItem="C8C-s7-f4M" firstAttribute="top" secondItem="5Q8-5d-Ypp" secondAttribute="bottom" constant="8" symbolic="YES" id="md6-lW-AcB"/>
+                                        <constraint firstItem="dUr-dg-bmk" firstAttribute="top" secondItem="GZo-C9-U5L" secondAttribute="bottom" constant="8" id="nnR-ce-Wyr"/>
                                         <constraint firstItem="GZo-C9-U5L" firstAttribute="leading" secondItem="7tc-VM-ykB" secondAttribute="leading" constant="16" id="p89-3c-P8r"/>
                                         <constraint firstItem="h6f-JZ-IVY" firstAttribute="leading" secondItem="7tc-VM-ykB" secondAttribute="leading" constant="16" id="pHG-2b-FmX"/>
+                                        <constraint firstItem="6O7-yR-SVa" firstAttribute="leading" secondItem="7tc-VM-ykB" secondAttribute="leading" constant="16" id="pXw-WL-DC4"/>
                                         <constraint firstItem="5Q8-5d-Ypp" firstAttribute="leading" secondItem="7tc-VM-ykB" secondAttribute="leading" constant="16" id="tUe-hq-dE3"/>
                                         <constraint firstAttribute="trailing" secondItem="5Q8-5d-Ypp" secondAttribute="trailing" constant="16" id="u6l-rU-QyA"/>
                                         <constraint firstAttribute="trailing" secondItem="cmC-Ci-8Xj" secondAttribute="trailing" id="yjK-Gy-8ks"/>
@@ -269,6 +298,8 @@
                 <outlet property="cvProfilePic" destination="cmC-Ci-8Xj" id="n54-5y-Wf4"/>
                 <outlet property="educationCollectionView" destination="C8C-s7-f4M" id="YbO-JP-clK"/>
                 <outlet property="educationCollectionViewHeightConstraint" destination="mHZ-6L-1oN" id="yKh-Q1-oDs"/>
+                <outlet property="experienceCollectionView" destination="dUr-dg-bmk" id="mf5-FK-QXN"/>
+                <outlet property="experienceCollectionViewHeightConstraint" destination="WrY-h5-5So" id="oXF-YQ-Tg8"/>
                 <outlet property="persoanlProfessionTitleLabel" destination="vtw-00-nuQ" id="47a-qW-DGo"/>
                 <outlet property="personalEmailDataLabel" destination="ff3-eL-jYy" id="NGk-N6-s1h"/>
                 <outlet property="personalEmailTitleLabel" destination="HDc-ZE-bZN" id="zEt-ec-BCu"/>

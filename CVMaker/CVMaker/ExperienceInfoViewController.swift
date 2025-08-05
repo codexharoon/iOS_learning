@@ -50,6 +50,16 @@ class ExperienceInfoViewController: UIViewController,ExperienceInfoTableViewCell
     }
     
     
+    // preview button
+    
+    
+    @IBAction func previewCVBtnACtion(_ sender: Any) {
+        let previewcvVC = self.storyboard?.instantiateViewController(withIdentifier: "PreviewCvViewController") as! PreviewCvViewController
+        
+        self.navigationController?.pushViewController(previewcvVC, animated: true)
+    }
+    
+    
     // add experience button
     
     @IBAction func addBtnAction(_ sender: Any) {

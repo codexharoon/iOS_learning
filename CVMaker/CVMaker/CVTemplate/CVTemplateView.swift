@@ -24,12 +24,16 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
     
 
     @IBOutlet weak var educationCollectionView: UICollectionView!
-    
     @IBOutlet weak var educationCollectionViewHeightConstraint: NSLayoutConstraint!
-    
     var educations : [Education] = []
     
-    func setupCollectionView(){
+    
+    @IBOutlet weak var experienceCollectionView: UICollectionView!
+    @IBOutlet weak var experienceCollectionViewHeightConstraint: NSLayoutConstraint!
+    var experiences : [Experience] = []
+    
+    
+    func setupEducationCollectionView(){
         let nib = UINib(nibName: "EducationCell", bundle: nil)
         
         educationCollectionView.register(nib, forCellWithReuseIdentifier: "educell")
@@ -38,22 +42,88 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
     }
     
     
+    func setupExperienceCollectionView(){
+        let expNib = UINib(nibName: "ExperienceCell", bundle: nil)
+        
+        experienceCollectionView.register(expNib, forCellWithReuseIdentifier: "expcell")
+        experienceCollectionView.delegate = self
+        experienceCollectionView.dataSource = self
+    }
+    
+    
+    
+    
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return educations.count
+        if collectionView == self.educationCollectionView{
+            return self.educations.count
+        }
+        else if collectionView == self.experienceCollectionView{
+            return self.experiences.count
+        }
+        
+        return 0
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "educell", for: indexPath) as! EducationCell
+        if collectionView == self.educationCollectionView{
+            let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "educell", for: indexPath) as! EducationCell
+            
+            let edu = self.educations[indexPath.item]
+            
+            cell.setData(edu: edu)
+            
+            return cell
+        }
+        else if collectionView == self.experienceCollectionView{
+            let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "expcell", for: indexPath) as! ExperienceCell
+            
+            let exp = self.experiences[indexPath.item]
+            
+            cell.setData(exp: exp)
+            
+            return cell
+        }
         
-        let edu = self.educations[indexPath.item]
-        
-        cell.setData(edu: edu)
-        
-        return cell
+        return UICollectionViewCell()
     }
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
-        return CGSize(width: collectionView.frame.width, height: 120)
+        if collectionView == self.educationCollectionView{
+            return CGSize(width: collectionView.frame.width, height: 120)
+        }
+        else if collectionView == self.experienceCollectionView{
+            return CGSize(width: collectionView.frame.width, height: 130)
+        }
+        
+        return CGSize.zero
+        
+    }
+    
+    func updateEducationCollectionViewHeight(){
+        let itemHeight : CGFloat = 120
+        let spacing : CGFloat = 10
+        
+        let totalItem = self.educations.count
+        
+        let totalHeight = CGFloat(totalItem) * itemHeight + CGFloat(totalItem - 1) * spacing
+        
+        self.educationCollectionViewHeightConstraint.constant = totalHeight
+        
+        educationCollectionView.layoutIfNeeded()
+    }
+    
+    func updateExperienceCollectionViewHeight(){
+        let itemHeight : CGFloat = 130
+//        let itemHeight = self.experienceCollectionView.collectionViewLayout.collectionViewContentSize.height
+        let spacing : CGFloat = 10
+        
+        let totalItem = self.experiences.count
+        
+        let totalHeight = CGFloat(totalItem) * itemHeight + CGFloat(totalItem - 1) * spacing
+        
+        self.experienceCollectionViewHeightConstraint.constant = totalHeight
+        
+        self.experienceCollectionView.layoutIfNeeded()
     }
     
     /*
@@ -93,23 +163,28 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
             
             DispatchQueue.main.async {
                 self.educationCollectionView.reloadData()
-                self.updateCollectionViewHeight()
+                self.updateEducationCollectionViewHeight()
             }
         }
         
     }
     
-    func updateCollectionViewHeight(){
-        let itemHeight : CGFloat = 120
-        let spacing : CGFloat = 10
-        
-        let totalItem = self.educations.count
-        
-        let totalHeight = CGFloat(totalItem) * itemHeight + CGFloat(totalItem - 1) * spacing
-        
-        self.educationCollectionViewHeightConstraint.constant = totalHeight
-        
-        educationCollectionView.layoutIfNeeded()
+    
+    func loadExperienceInfo(){
+        if let data = UserDefaults.standard.data(forKey: UserDefaultsKeys.experienceInfo) ,
+           let experiences = try? JSONDecoder().decode([Experience].self, from: data){
+            
+            self.experiences = experiences
+            print("experiences : ",experiences)
+            
+            DispatchQueue.main.async {
+                self.experienceCollectionView.reloadData()
+                self.updateExperienceCollectionViewHeight()
+            }
+            
+        }
     }
+    
+    
 
 }
