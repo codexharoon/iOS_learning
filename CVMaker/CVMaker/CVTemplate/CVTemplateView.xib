@@ -178,10 +178,12 @@
                                                 <constraint firstAttribute="height" constant="15" id="f5Q-19-RLj"/>
                                             </constraints>
                                         </stackView>
-                                        <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" fixedFrame="YES" scrollEnabled="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="C8C-s7-f4M">
-                                            <rect key="frame" x="8" y="218" width="377" height="128"/>
-                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" scrollEnabled="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="C8C-s7-f4M">
+                                            <rect key="frame" x="16" y="218" width="361" height="128"/>
                                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="128" id="mHZ-6L-1oN"/>
+                                            </constraints>
                                             <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="IbG-vE-bhI">
                                                 <size key="itemSize" width="128" height="128"/>
                                                 <size key="headerReferenceSize" width="0.0" height="0.0"/>
@@ -189,17 +191,30 @@
                                                 <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
                                             </collectionViewFlowLayout>
                                         </collectionView>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Career" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GZo-C9-U5L">
+                                            <rect key="frame" x="16" y="361" width="361" height="25"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="25" id="Scr-fv-BP8"/>
+                                            </constraints>
+                                            <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
                                     </subviews>
                                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                     <constraints>
                                         <constraint firstItem="zw1-z8-tFu" firstAttribute="top" secondItem="7tc-VM-ykB" secondAttribute="top" constant="10" id="29h-9V-PGM"/>
                                         <constraint firstItem="l0D-03-joY" firstAttribute="top" secondItem="h6f-JZ-IVY" secondAttribute="bottom" constant="5" id="3VR-TK-u0m"/>
+                                        <constraint firstItem="C8C-s7-f4M" firstAttribute="leading" secondItem="7tc-VM-ykB" secondAttribute="leading" constant="16" id="7Px-BR-616"/>
                                         <constraint firstItem="dWi-xm-0sF" firstAttribute="top" secondItem="l0D-03-joY" secondAttribute="bottom" constant="5" id="Ag1-9D-dl3"/>
                                         <constraint firstItem="ww9-RD-Ww2" firstAttribute="leading" secondItem="7tc-VM-ykB" secondAttribute="leading" constant="16" id="Dlx-vd-ACD"/>
                                         <constraint firstItem="dWi-xm-0sF" firstAttribute="leading" secondItem="7tc-VM-ykB" secondAttribute="leading" constant="16" id="Ech-DG-wGs"/>
                                         <constraint firstAttribute="height" constant="1000" id="F1B-sk-d01"/>
+                                        <constraint firstItem="GZo-C9-U5L" firstAttribute="top" secondItem="C8C-s7-f4M" secondAttribute="bottom" constant="15" id="F47-k1-8Mg"/>
                                         <constraint firstItem="ww9-RD-Ww2" firstAttribute="top" secondItem="zw1-z8-tFu" secondAttribute="bottom" constant="10" id="I6o-br-rM2"/>
+                                        <constraint firstAttribute="trailing" secondItem="GZo-C9-U5L" secondAttribute="trailing" constant="16" id="JXb-B3-4Vs"/>
                                         <constraint firstAttribute="trailing" secondItem="cL6-Ij-TeK" secondAttribute="trailing" constant="16" id="M7N-5Y-NDE"/>
+                                        <constraint firstAttribute="trailing" secondItem="C8C-s7-f4M" secondAttribute="trailing" constant="16" id="ORk-dN-Twy"/>
                                         <constraint firstItem="5Q8-5d-Ypp" firstAttribute="top" secondItem="dWi-xm-0sF" secondAttribute="bottom" constant="15" id="PFQ-tx-6Ea"/>
                                         <constraint firstItem="l0D-03-joY" firstAttribute="leading" secondItem="7tc-VM-ykB" secondAttribute="leading" constant="16" id="Q9Q-BP-o0X"/>
                                         <constraint firstItem="cL6-Ij-TeK" firstAttribute="leading" secondItem="7tc-VM-ykB" secondAttribute="leading" constant="16" id="QvW-rG-flq"/>
@@ -210,6 +225,8 @@
                                         <constraint firstItem="cmC-Ci-8Xj" firstAttribute="top" secondItem="7tc-VM-ykB" secondAttribute="top" constant="10" id="b2R-2h-TUo"/>
                                         <constraint firstAttribute="trailing" secondItem="dWi-xm-0sF" secondAttribute="trailing" constant="16" id="dqu-C3-qGT"/>
                                         <constraint firstAttribute="trailing" secondItem="h6f-JZ-IVY" secondAttribute="trailing" constant="16" id="jk7-tC-PkC"/>
+                                        <constraint firstItem="C8C-s7-f4M" firstAttribute="top" secondItem="5Q8-5d-Ypp" secondAttribute="bottom" constant="8" symbolic="YES" id="md6-lW-AcB"/>
+                                        <constraint firstItem="GZo-C9-U5L" firstAttribute="leading" secondItem="7tc-VM-ykB" secondAttribute="leading" constant="16" id="p89-3c-P8r"/>
                                         <constraint firstItem="h6f-JZ-IVY" firstAttribute="leading" secondItem="7tc-VM-ykB" secondAttribute="leading" constant="16" id="pHG-2b-FmX"/>
                                         <constraint firstItem="5Q8-5d-Ypp" firstAttribute="leading" secondItem="7tc-VM-ykB" secondAttribute="leading" constant="16" id="tUe-hq-dE3"/>
                                         <constraint firstAttribute="trailing" secondItem="5Q8-5d-Ypp" secondAttribute="trailing" constant="16" id="u6l-rU-QyA"/>
@@ -251,6 +268,7 @@
                 <outlet property="PersonalDataTitleLabel" destination="ww9-RD-Ww2" id="mmL-0b-vGG"/>
                 <outlet property="cvProfilePic" destination="cmC-Ci-8Xj" id="n54-5y-Wf4"/>
                 <outlet property="educationCollectionView" destination="C8C-s7-f4M" id="YbO-JP-clK"/>
+                <outlet property="educationCollectionViewHeightConstraint" destination="mHZ-6L-1oN" id="yKh-Q1-oDs"/>
                 <outlet property="persoanlProfessionTitleLabel" destination="vtw-00-nuQ" id="47a-qW-DGo"/>
                 <outlet property="personalEmailDataLabel" destination="ff3-eL-jYy" id="NGk-N6-s1h"/>
                 <outlet property="personalEmailTitleLabel" destination="HDc-ZE-bZN" id="zEt-ec-BCu"/>

@@ -24,7 +24,9 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
     
 
     @IBOutlet weak var educationCollectionView: UICollectionView!
-
+    
+    @IBOutlet weak var educationCollectionViewHeightConstraint: NSLayoutConstraint!
+    
     var educations : [Education] = []
     
     func setupCollectionView(){
@@ -105,7 +107,8 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
         
         let totalHeight = CGFloat(totalItem) * itemHeight + CGFloat(totalItem - 1) * spacing
         
-        self.educationCollectionView.frame.size.height = totalHeight
+        self.educationCollectionViewHeightConstraint.constant = totalHeight
+        
         educationCollectionView.layoutIfNeeded()
     }
 
