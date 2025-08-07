@@ -7,7 +7,7 @@
 
 import UIKit
 
-class CVsViewController: UIViewController, UITableViewDelegate, UITableViewDataSource, CvsTableViewCellDelegate {
+class CVsViewController: UIViewController, UITableViewDelegate, UITableViewDataSource, CvsTableViewCellDelegate, UIDocumentInteractionControllerDelegate {
     
     @IBOutlet weak var cvsTableView: UITableView!
     var cvs : [URL] = []
@@ -60,7 +60,6 @@ class CVsViewController: UIViewController, UITableViewDelegate, UITableViewDataS
         
         cell.delegate = self
         
-        //        let filename = cv.
         cell.filename.text = cv.lastPathComponent
         cell.filename.numberOfLines = 2
         
@@ -77,10 +76,33 @@ class CVsViewController: UIViewController, UITableViewDelegate, UITableViewDataS
     
     
     // open cv btn action
-    func didTapOpenFileBtn(at cell : CvsTableViewCell){}
+    func didTapOpenFileBtn(at cell : CvsTableViewCell){
+        guard let indexPath = self.cvsTableView.indexPath(for: cell) else {return}
+        
+        let cvUrl = cvs[indexPath.row]
+        
+        let vc = UIDocumentInteractionController(url: cvUrl)
+        vc.delegate = self
+        
+        vc.presentPreview(animated: true)
+    }
+    
+    func documentInteractionControllerViewControllerForPreview(_ controller: UIDocumentInteractionController) -> UIViewController {
+        return self
+    }
     
     // share cv btn action
-    func didTapShareFileBtn(at cell : CvsTableViewCell){}
+    func didTapShareFileBtn(at cell : CvsTableViewCell){
+        guard let indexPath = self.cvsTableView.indexPath(for: cell) else {return}
+        
+        let cvUrl = cvs[indexPath.row]
+        
+        let activityVC = UIActivityViewController(activityItems: [cvUrl], applicationActivities: nil)
+        
+        activityVC.popoverPresentationController?.sourceView = cell
+        
+        self.present(activityVC,animated: true)
+    }
     
     // delete cv btn action
     func didTapDeleteFileBtn(at cell : CvsTableViewCell){

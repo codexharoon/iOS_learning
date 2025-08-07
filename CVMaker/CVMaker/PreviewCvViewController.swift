@@ -70,8 +70,26 @@ class PreviewCvViewController: UIViewController {
         do {
             try pdfData.write(to: pdfFilePath)
             print("✅ PDF Saved at: \(pdfFilePath)")
+            
+            let alert = UIAlertController(title: "Success", message: "Your CV has been saved!", preferredStyle: .alert)
+            
+            alert.addAction(UIAlertAction(title: "OK", style: .default,handler: {
+                _ in
+                
+                self.navigationController?.popToRootViewController(animated: true)
+                
+//                self.tabBarController?.selectedIndex = 1
+            }))
+            
+            present(alert,animated: true)
         } catch {
+            
             print("❌ Error saving PDF: \(error)")
+            let alert = UIAlertController(title: "Failed", message: "An Error occured while saving your CV!", preferredStyle: .alert)
+            
+            alert.addAction(UIAlertAction(title: "OK", style: .default))
+            
+            present(alert,animated: true)
         }
     }
 
