@@ -8,10 +8,14 @@
 import UIKit
 
 class PreviewCvViewController: UIViewController {
+    var cvTemplateView : CVTemplateView?
 
     override func viewDidLoad() {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
+        
+        let savePdfBtn = UIBarButtonItem(title: "Save (.pdf)", style: .done, target: self, action: #selector(savePdfBtnAction))
+        self.navigationItem.rightBarButtonItem = savePdfBtn
         
         if let CVTemplateView = Bundle.main.loadNibNamed("CVTemplateView", owner: nil, options: nil)?.first as? CVTemplateView {
             
@@ -26,9 +30,51 @@ class PreviewCvViewController: UIViewController {
             CVTemplateView.setupExperienceCollectionView()
             CVTemplateView.loadExperienceInfo()
             
+            self.cvTemplateView = CVTemplateView
+            
             view.addSubview(CVTemplateView)
         }
         
     }
+    
+    
+    @objc func savePdfBtnAction() {
+        
+        guard let cvTemplateView = self.cvTemplateView else {return}
+
+        cvTemplateView.frame = CGRect(x: 0, y: 0, width: 595, height: 1400)
+        cvTemplateView.layoutIfNeeded()
+        
+        self.renderPDF(from: cvTemplateView, fileName: "cv_\(Date().timeIntervalSince1970)")
+    }
+    
+    func renderPDF(from view: UIView, fileName: String) {
+        let pdfPageFrame = view.bounds
+        let pdfData = NSMutableData()
+
+        UIGraphicsBeginPDFContextToData(pdfData, pdfPageFrame, nil)
+        UIGraphicsBeginPDFPage()
+
+        guard let pdfContext = UIGraphicsGetCurrentContext() else {
+            print("❌ Failed to get PDF context")
+            return
+        }
+
+        view.layer.render(in: pdfContext)
+        UIGraphicsEndPDFContext()
+
+        // Save to documents
+        let documentsPath = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
+        let pdfFilePath = documentsPath.appendingPathComponent("\(fileName).pdf")
+
+        do {
+            try pdfData.write(to: pdfFilePath)
+            print("✅ PDF Saved at: \(pdfFilePath)")
+        } catch {
+            print("❌ Error saving PDF: \(error)")
+        }
+    }
+
+
 
 }
