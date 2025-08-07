@@ -64,14 +64,30 @@ class PreviewCvViewController: UIViewController {
         UIGraphicsEndPDFContext()
 
         // Save to documents
-        let documentsPath = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
-        let pdfFilePath = documentsPath.appendingPathComponent("\(fileName).pdf")
+        let docDir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
+        
+        let folderName = "CV Maker"
+        
+        let folderUrl = docDir.appendingPathComponent(folderName)
+        
+        if !FileManager.default.fileExists(atPath: folderUrl.path){
+            do {
+                try FileManager.default.createDirectory(at: folderUrl, withIntermediateDirectories: true, attributes: nil)
+                print("CV Maker Dir Created!")
+            }
+            catch let error {
+                print(error.localizedDescription)
+                print("failed to create CV Maker Dir")
+            }
+        }
+        
+        let pdfFilePath = folderUrl.appendingPathComponent("\(fileName).pdf")
 
         do {
             try pdfData.write(to: pdfFilePath)
             print("✅ PDF Saved at: \(pdfFilePath)")
             
-            let alert = UIAlertController(title: "Success", message: "Your CV has been saved!", preferredStyle: .alert)
+            let alert = UIAlertController(title: "Success", message: "Your CV has been saved to \"Files > CV Maker!\"", preferredStyle: .alert)
             
             alert.addAction(UIAlertAction(title: "OK", style: .default,handler: {
                 _ in

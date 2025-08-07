@@ -12,6 +12,8 @@ class CVsViewController: UIViewController, UITableViewDelegate, UITableViewDataS
     @IBOutlet weak var cvsTableView: UITableView!
     var cvs : [URL] = []
     
+    @IBOutlet weak var noFileImageView: UIImageView!
+    
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
@@ -32,17 +34,34 @@ class CVsViewController: UIViewController, UITableViewDelegate, UITableViewDataS
         let fileManager = FileManager.default
         let docDir = fileManager.urls(for: .documentDirectory, in: .userDomainMask).first!
         
+        let folderName = "CV Maker"
+        
+        let folderUrl = docDir.appendingPathComponent(folderName)
+        
         do {
-            let cvUrls = try fileManager.contentsOfDirectory(at: docDir, includingPropertiesForKeys: nil)
+            let cvUrls = try fileManager.contentsOfDirectory(at: folderUrl, includingPropertiesForKeys: nil)
             
             self.cvs = cvUrls.filter {$0.pathExtension == "pdf"}
             
             DispatchQueue.main.async {
                 self.cvsTableView.reloadData()
+                
+                self.checkIfNoFile()
             }
         }
         catch let error {
             print(error.localizedDescription)
+        }
+    }
+    
+    func checkIfNoFile(){
+        if self.cvs.count == 0 {
+            self.cvsTableView.backgroundView = self.noFileImageView
+            self.cvsTableView.separatorStyle = .none
+        }
+        else {
+            self.cvsTableView.backgroundView = nil
+            self.cvsTableView.separatorStyle = .singleLine
         }
     }
     
@@ -120,14 +139,21 @@ class CVsViewController: UIViewController, UITableViewDelegate, UITableViewDataS
                 self.cvs.remove(at: indexPath.row)
                 
                 DispatchQueue.main.async{
+                    self.checkIfNoFile()
                     self.cvsTableView.reloadData()
                 }
                 
                 let alert = UIAlertController(title: "Success", message: "Your file has been deleted!", preferredStyle: .alert)
                 
-                alert.addAction(UIAlertAction(title: "OK", style: .default))
+                alert.addAction(UIAlertAction(title: "OK", style: .default, handler: {_ in
+                    DispatchQueue.main.async {
+                        self.checkIfNoFile()
+                    }
+                    
+                }))
                 
                 self.present(alert,animated: true)
+                self.cvsTableView.reloadData()
             }
             catch let error {
                 print(error.localizedDescription)

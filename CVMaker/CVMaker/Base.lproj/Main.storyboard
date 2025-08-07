@@ -24,6 +24,7 @@
                                         <subviews>
                                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="person.crop.circle.badge.plus" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="xvx-xD-793">
                                                 <rect key="frame" x="13.333333333333334" y="20.666666666666657" width="102.66666666666667" height="100"/>
+                                                <color key="tintColor" red="0.270588249" green="0.46274507050000002" blue="0.76470589639999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                                 <constraints>
                                                     <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="100" id="Ctx-RF-ffa"/>
                                                     <constraint firstAttribute="width" constant="100" id="D8B-JX-iic"/>
@@ -105,8 +106,11 @@
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="30" id="Kut-QF-QUp"/>
                                                 </constraints>
+                                                <color key="tintColor" red="0.270588249" green="0.46274507050000002" blue="0.76470589639999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                                 <state key="normal" title="Button"/>
-                                                <buttonConfiguration key="configuration" style="filled" image="eye" catalog="system" title="Preview" imagePadding="10"/>
+                                                <buttonConfiguration key="configuration" style="filled" image="eye" catalog="system" title="Preview" imagePadding="10">
+                                                    <color key="baseBackgroundColor" red="0.270588249" green="0.46274507050000002" blue="0.76470589639999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                                </buttonConfiguration>
                                                 <connections>
                                                     <action selector="previewBtnAction:" destination="ZJv-gV-cRr" eventType="touchUpInside" id="5fX-Ns-T7t"/>
                                                 </connections>
@@ -130,8 +134,11 @@
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="40" id="u93-2n-BOF"/>
                                                 </constraints>
+                                                <color key="tintColor" red="0.270588249" green="0.46274507050000002" blue="0.76470589639999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                                 <state key="normal" title="Button"/>
-                                                <buttonConfiguration key="configuration" style="filled" image="arrowshape.turn.up.right" catalog="system" imagePlacement="trailing" title="Next" imagePadding="5"/>
+                                                <buttonConfiguration key="configuration" style="filled" image="arrowshape.turn.up.right" catalog="system" imagePlacement="trailing" title="Next" imagePadding="5">
+                                                    <color key="baseBackgroundColor" red="0.270588249" green="0.46274507050000002" blue="0.76470589639999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                                </buttonConfiguration>
                                                 <connections>
                                                     <action selector="nextBtnAction:" destination="ZJv-gV-cRr" eventType="touchUpInside" id="ZIL-Co-CIl"/>
                                                 </connections>
@@ -231,8 +238,11 @@
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="30" id="7K6-3h-u2v"/>
                                                 </constraints>
+                                                <color key="tintColor" red="0.270588249" green="0.46274507050000002" blue="0.76470589639999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                                 <state key="normal" title="Button"/>
-                                                <buttonConfiguration key="configuration" style="filled" image="eye" catalog="system" title="Preview" imagePadding="10"/>
+                                                <buttonConfiguration key="configuration" style="filled" image="eye" catalog="system" title="Preview" imagePadding="10">
+                                                    <color key="baseBackgroundColor" red="0.270588249" green="0.46274507050000002" blue="0.76470589639999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                                </buttonConfiguration>
                                                 <connections>
                                                     <action selector="previewBtnAction:" destination="ZJv-gV-cRr" eventType="touchUpInside" id="nD8-UW-cDb"/>
                                                     <action selector="previewBtnAction:" destination="5We-4K-SCo" eventType="touchUpInside" id="usG-VF-3P8"/>
@@ -321,8 +331,11 @@
                                                     <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="40" id="g3P-wF-Lcg"/>
                                                     <constraint firstAttribute="height" constant="40" id="j0L-HT-NQS"/>
                                                 </constraints>
+                                                <color key="tintColor" red="0.270588249" green="0.46274507050000002" blue="0.76470589639999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                                 <state key="normal" title="Button"/>
-                                                <buttonConfiguration key="configuration" style="filled" title="Add"/>
+                                                <buttonConfiguration key="configuration" style="filled" title="Add">
+                                                    <color key="baseBackgroundColor" red="0.270588249" green="0.46274507050000002" blue="0.76470589639999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                                </buttonConfiguration>
                                                 <connections>
                                                     <action selector="addBtnAction:" destination="5We-4K-SCo" eventType="touchUpInside" id="ahe-Bs-fZp"/>
                                                 </connections>
@@ -416,8 +429,11 @@
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="40" id="uXx-xr-mNf"/>
                                                 </constraints>
+                                                <color key="tintColor" red="0.270588249" green="0.46274507050000002" blue="0.76470589639999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                                 <state key="normal" title="Button"/>
-                                                <buttonConfiguration key="configuration" style="filled" image="arrowshape.turn.up.right" catalog="system" imagePlacement="trailing" title="Next" imagePadding="5"/>
+                                                <buttonConfiguration key="configuration" style="filled" image="arrowshape.turn.up.right" catalog="system" imagePlacement="trailing" title="Next" imagePadding="5">
+                                                    <color key="baseBackgroundColor" red="0.270588249" green="0.46274507050000002" blue="0.76470589639999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                                </buttonConfiguration>
                                                 <connections>
                                                     <action selector="nextBtnAction:" destination="5We-4K-SCo" eventType="touchUpInside" id="42O-Np-qDV"/>
                                                     <action selector="nextBtnAction:" destination="ZJv-gV-cRr" eventType="touchUpInside" id="VTi-u0-9KM"/>
@@ -548,8 +564,11 @@
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="30" id="SBj-Ri-8B1"/>
                                                 </constraints>
+                                                <color key="tintColor" red="0.270588249" green="0.46274507050000002" blue="0.76470589639999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                                 <state key="normal" title="Button"/>
-                                                <buttonConfiguration key="configuration" style="filled" image="eye" catalog="system" title="Preview" imagePadding="10"/>
+                                                <buttonConfiguration key="configuration" style="filled" image="eye" catalog="system" title="Preview" imagePadding="10">
+                                                    <color key="baseBackgroundColor" red="0.270588249" green="0.46274507050000002" blue="0.76470589639999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                                </buttonConfiguration>
                                                 <connections>
                                                     <action selector="previewBtnAction:" destination="ZJv-gV-cRr" eventType="touchUpInside" id="KoV-bP-j96"/>
                                                     <action selector="previewCVBtnACtion:" destination="tb1-vz-Ye3" eventType="touchUpInside" id="V4y-Xb-9Vd"/>
@@ -653,8 +672,11 @@
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="40" id="ljL-G4-4zB"/>
                                                 </constraints>
+                                                <color key="tintColor" red="0.270588249" green="0.46274507050000002" blue="0.76470589639999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                                 <state key="normal" title="Button"/>
-                                                <buttonConfiguration key="configuration" style="filled" title="Add"/>
+                                                <buttonConfiguration key="configuration" style="filled" title="Add">
+                                                    <color key="baseBackgroundColor" red="0.270588249" green="0.46274507050000002" blue="0.76470589639999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                                </buttonConfiguration>
                                                 <connections>
                                                     <action selector="addBtnAction:" destination="tb1-vz-Ye3" eventType="touchUpInside" id="JR1-id-3ub"/>
                                                 </connections>
@@ -665,8 +687,11 @@
                                                     <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="40" id="FhP-Nc-99f"/>
                                                     <constraint firstAttribute="height" constant="40" id="R00-dJ-YoL"/>
                                                 </constraints>
+                                                <color key="tintColor" red="0.270588249" green="0.46274507050000002" blue="0.76470589639999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                                 <state key="normal" title="Button"/>
-                                                <buttonConfiguration key="configuration" style="filled" image="arrowshape.turn.up.right" catalog="system" imagePlacement="trailing" title="Next" imagePadding="5"/>
+                                                <buttonConfiguration key="configuration" style="filled" image="arrowshape.turn.up.right" catalog="system" imagePlacement="trailing" title="Next" imagePadding="5">
+                                                    <color key="baseBackgroundColor" red="0.270588249" green="0.46274507050000002" blue="0.76470589639999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                                </buttonConfiguration>
                                                 <connections>
                                                     <action selector="nextBtnAction:" destination="tb1-vz-Ye3" eventType="touchUpInside" id="CBk-KB-yx0"/>
                                                     <action selector="nextBtnAction:" destination="5We-4K-SCo" eventType="touchUpInside" id="IOC-e0-tzN"/>
@@ -884,6 +909,8 @@
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="eBq-YO-4Og">
                                         <rect key="frame" x="0.0" y="0.0" width="60" height="60"/>
+                                        <color key="backgroundColor" red="0.270588249" green="0.46274507050000002" blue="0.76470589639999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                        <color key="tintColor" red="0.270588249" green="0.46274507050000002" blue="0.76470589639999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                         <state key="normal" title="Button"/>
                                         <buttonConfiguration key="configuration" style="filled" image="plus" catalog="system"/>
                                         <connections>
@@ -901,10 +928,20 @@
                                     <constraint firstItem="eBq-YO-4Og" firstAttribute="leading" secondItem="iap-c5-G55" secondAttribute="leading" id="sQW-UO-wfz"/>
                                 </constraints>
                             </view>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="resume" translatesAutoresizingMaskIntoConstraints="NO" id="02K-a9-xeA">
+                                <rect key="frame" x="16" y="326" width="361" height="200"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="200" id="qkm-Iw-vkm"/>
+                                </constraints>
+                            </imageView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
+                            <constraint firstItem="02K-a9-xeA" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="BPh-F1-5ew"/>
+                            <constraint firstItem="02K-a9-xeA" firstAttribute="centerY" secondItem="8bC-Xf-vdC" secondAttribute="centerY" id="ZLi-sj-02I"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="02K-a9-xeA" secondAttribute="trailing" constant="16" id="f1N-Vu-jjp"/>
+                            <constraint firstItem="02K-a9-xeA" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="ieT-Oh-Fc2"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="iap-c5-G55" secondAttribute="bottom" constant="30" id="pVr-Vq-dHg"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="iap-c5-G55" secondAttribute="trailing" constant="30" id="ufI-eJ-hRi"/>
                         </constraints>
@@ -927,8 +964,14 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="no-files" translatesAutoresizingMaskIntoConstraints="NO" id="LSd-eK-e7U">
+                                <rect key="frame" x="16" y="326" width="361" height="200"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="200" id="k3A-Vz-E3V"/>
+                                </constraints>
+                            </imageView>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="RjO-OO-esI">
-                                <rect key="frame" x="16" y="177" width="361" height="543"/>
+                                <rect key="frame" x="16" y="234" width="361" height="486"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="cvscell" rowHeight="60" id="dKK-ev-Yqm" customClass="CvsTableViewCell" customModule="CVMaker" customModuleProvider="target">
@@ -951,6 +994,7 @@
                                                     <subviews>
                                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="O15-Oq-liK">
                                                             <rect key="frame" x="0.0" y="0.0" width="26.666666666666668" height="40"/>
+                                                            <color key="tintColor" red="0.270588249" green="0.46274507050000002" blue="0.76470589639999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                                             <state key="normal" title="Button"/>
                                                             <buttonConfiguration key="configuration" style="plain" image="doc.viewfinder.fill" catalog="system"/>
                                                             <connections>
@@ -1017,15 +1061,20 @@
                         <viewLayoutGuide key="safeArea" id="1ke-Yi-uhT"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
+                            <constraint firstItem="LSd-eK-e7U" firstAttribute="centerY" secondItem="qc2-Cj-zIR" secondAttribute="centerY" id="1AJ-mi-diq"/>
+                            <constraint firstItem="LSd-eK-e7U" firstAttribute="centerX" secondItem="qc2-Cj-zIR" secondAttribute="centerX" id="Dnp-RW-Rf8"/>
                             <constraint firstItem="RjO-OO-esI" firstAttribute="top" secondItem="1ke-Yi-uhT" secondAttribute="top" constant="15" id="bUz-kw-BIc"/>
                             <constraint firstItem="RjO-OO-esI" firstAttribute="leading" secondItem="1ke-Yi-uhT" secondAttribute="leading" constant="16" id="iCa-wd-fEn"/>
+                            <constraint firstItem="1ke-Yi-uhT" firstAttribute="trailing" secondItem="LSd-eK-e7U" secondAttribute="trailing" constant="16" id="l4X-3x-h1G"/>
                             <constraint firstItem="1ke-Yi-uhT" firstAttribute="bottom" secondItem="RjO-OO-esI" secondAttribute="bottom" constant="15" id="o3O-vM-EXy"/>
                             <constraint firstItem="1ke-Yi-uhT" firstAttribute="trailing" secondItem="RjO-OO-esI" secondAttribute="trailing" constant="16" id="rNh-8B-g25"/>
+                            <constraint firstItem="LSd-eK-e7U" firstAttribute="leading" secondItem="1ke-Yi-uhT" secondAttribute="leading" constant="16" id="ze2-vr-1NZ"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="Your CVs" id="PmM-cE-TQe"/>
                     <connections>
                         <outlet property="cvsTableView" destination="RjO-OO-esI" id="a7e-nH-9FM"/>
+                        <outlet property="noFileImageView" destination="LSd-eK-e7U" id="iQp-aa-hv5"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="xl2-s0-Fet" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -1042,6 +1091,8 @@
                         <rect key="frame" x="0.0" y="0.0" width="1000" height="1000"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <color key="tintColor" red="0.270588249" green="0.46274507050000002" blue="0.76470589639999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                        <color key="selectedImageTintColor" red="0.270588249" green="0.46274507050000002" blue="0.76470589639999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                     </tabBar>
                     <connections>
                         <segue destination="VOu-zD-RGb" kind="relationship" relationship="viewControllers" id="43H-Sx-Vjq"/>
@@ -1061,6 +1112,12 @@
                     <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="EgA-0Z-y3A">
                         <rect key="frame" x="0.0" y="118" width="393" height="101"/>
                         <autoresizingMask key="autoresizingMask"/>
+                        <textAttributes key="titleTextAttributes">
+                            <color key="textColor" red="0.270588249" green="0.46274507050000002" blue="0.76470589639999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                        </textAttributes>
+                        <textAttributes key="largeTitleTextAttributes">
+                            <color key="textColor" red="0.270588249" green="0.46274507050000002" blue="0.76470589639999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                        </textAttributes>
                     </navigationBar>
                     <nil name="viewControllers"/>
                     <connections>
@@ -1080,6 +1137,12 @@
                     <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="NRS-Qv-tGX">
                         <rect key="frame" x="0.0" y="118" width="393" height="101"/>
                         <autoresizingMask key="autoresizingMask"/>
+                        <textAttributes key="titleTextAttributes">
+                            <color key="textColor" red="0.270588249" green="0.46274507050000002" blue="0.76470589639999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                        </textAttributes>
+                        <textAttributes key="largeTitleTextAttributes">
+                            <color key="textColor" red="0.270588249" green="0.46274507050000002" blue="0.76470589639999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                        </textAttributes>
                     </navigationBar>
                     <nil name="viewControllers"/>
                     <connections>
@@ -1098,8 +1161,10 @@
         <image name="document.fill" catalog="system" width="115" height="128"/>
         <image name="eye" catalog="system" width="128" height="79"/>
         <image name="house" catalog="system" width="128" height="104"/>
+        <image name="no-files" width="512" height="512"/>
         <image name="person.crop.circle.badge.plus" catalog="system" width="128" height="114"/>
         <image name="plus" catalog="system" width="128" height="113"/>
+        <image name="resume" width="512" height="512"/>
         <image name="square.and.arrow.up" catalog="system" width="110" height="128"/>
         <image name="trash" catalog="system" width="117" height="128"/>
         <systemColor name="systemBackgroundColor">

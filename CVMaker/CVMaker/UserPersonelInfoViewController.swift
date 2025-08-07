@@ -84,6 +84,8 @@ class UserPersonelInfoViewController: UIViewController,UIImagePickerControllerDe
     // preview button
     
     @IBAction func previewBtnAction(_ sender: UIButton) {
+        savePersonalInfo()
+        
         let previewcvVC = self.storyboard?.instantiateViewController(withIdentifier: "PreviewCvViewController") as! PreviewCvViewController
         
         navigationController?.pushViewController(previewcvVC, animated: true)
