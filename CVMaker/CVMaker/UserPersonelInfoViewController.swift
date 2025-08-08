@@ -16,6 +16,7 @@ class UserPersonelInfoViewController: UIViewController,UIImagePickerControllerDe
     @IBOutlet weak var profileImageView: UIImageView!
     @IBOutlet weak var removeProfileImageBtn: UIButton!
     var isProfileImageRemoved : Bool = false
+    var isProfileImageChanged : Bool = false
     var defaultImage : UIImage?
     
     @IBOutlet weak var fullNameTextFiled: UITextField!
@@ -39,7 +40,6 @@ class UserPersonelInfoViewController: UIViewController,UIImagePickerControllerDe
         // profile image
         defaultImage = UIImage(systemName: "person.crop.circle.badge.plus")
         
-        profileImageView.image = defaultImage
         profileImageView.layer.cornerRadius = profileImageView.frame.height / 2
         let selectImageTap = UITapGestureRecognizer(target: self, action: #selector(selectImage))
         self.profileImageView.isUserInteractionEnabled = true
@@ -134,12 +134,14 @@ class UserPersonelInfoViewController: UIViewController,UIImagePickerControllerDe
             DispatchQueue.main.async {
                 self.profileImageView.image = image
                 self.removeProfileImageBtn.isHidden = false
+                self.isProfileImageChanged = true
             }
         }
         else if let ogImage = info[.originalImage] as? UIImage {
             DispatchQueue.main.async {
                 self.profileImageView.image = ogImage
                 self.removeProfileImageBtn.isHidden = false
+                self.isProfileImageChanged = true
             }
         }
     }
@@ -180,7 +182,7 @@ class UserPersonelInfoViewController: UIViewController,UIImagePickerControllerDe
     func savePersonalInfo(){
         let imageData : Data?
         
-        if isProfileImageRemoved {
+        if isProfileImageRemoved || !isProfileImageChanged {
             imageData = nil
         }
         else {

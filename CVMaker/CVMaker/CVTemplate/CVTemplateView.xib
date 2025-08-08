@@ -2,6 +2,7 @@
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
+        <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -52,7 +53,6 @@
                                             <rect key="frame" x="16" y="185" width="361" height="25"/>
                                             <constraints>
                                                 <constraint firstAttribute="height" constant="25" id="Sth-op-VSF"/>
-                                                <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="25" id="hU1-B8-6aq"/>
                                             </constraints>
                                             <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                             <nil key="textColor"/>
@@ -297,8 +297,12 @@
                 <outlet property="cvProfilePic" destination="cmC-Ci-8Xj" id="n54-5y-Wf4"/>
                 <outlet property="educationCollectionView" destination="C8C-s7-f4M" id="YbO-JP-clK"/>
                 <outlet property="educationCollectionViewHeightConstraint" destination="mHZ-6L-1oN" id="yKh-Q1-oDs"/>
+                <outlet property="educationDataTitleLabel" destination="5Q8-5d-Ypp" id="rXD-Si-Giy"/>
+                <outlet property="educationDataTitleLabelHeightConstraint" destination="Sth-op-VSF" id="M4S-od-wfz"/>
                 <outlet property="experienceCollectionView" destination="dUr-dg-bmk" id="mf5-FK-QXN"/>
                 <outlet property="experienceCollectionViewHeightConstraint" destination="WrY-h5-5So" id="oXF-YQ-Tg8"/>
+                <outlet property="experienceDataTitleLabel" destination="GZo-C9-U5L" id="i2T-oD-noS"/>
+                <outlet property="experienceDataTitleLabelHeightConstraint" destination="Scr-fv-BP8" id="IEs-1x-4Oi"/>
                 <outlet property="persoanlProfessionTitleLabel" destination="vtw-00-nuQ" id="47a-qW-DGo"/>
                 <outlet property="personalEmailDataLabel" destination="ff3-eL-jYy" id="NGk-N6-s1h"/>
                 <outlet property="personalEmailTitleLabel" destination="HDc-ZE-bZN" id="zEt-ec-BCu"/>

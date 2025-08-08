@@ -22,12 +22,14 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
     
     @IBOutlet weak var cvProfilePic: UIImageView!
     
-
+    @IBOutlet weak var educationDataTitleLabel: UILabel!
+    @IBOutlet weak var educationDataTitleLabelHeightConstraint: NSLayoutConstraint!
     @IBOutlet weak var educationCollectionView: UICollectionView!
     @IBOutlet weak var educationCollectionViewHeightConstraint: NSLayoutConstraint!
     var educations : [Education] = []
     
-    
+    @IBOutlet weak var experienceDataTitleLabel: UILabel!
+    @IBOutlet weak var experienceDataTitleLabelHeightConstraint: NSLayoutConstraint!
     @IBOutlet weak var experienceCollectionView: UICollectionView!
     @IBOutlet weak var experienceCollectionViewHeightConstraint: NSLayoutConstraint!
     var experiences : [Experience] = []
@@ -135,6 +137,8 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
     */
     
     
+    // personal info
+    
     func loadPersonalInfo(){
         if let data = UserDefaults.standard.data(forKey: UserDefaultsKeys.personalInfo),
            let info = try? JSONDecoder().decode(PersonalInfo.self, from: data){
@@ -155,20 +159,52 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
     }
     
     
+    // education info
+    
+    
     func loadEducationalInfo(){
         if let data = UserDefaults.standard.data(forKey: UserDefaultsKeys.educationalInfo),
            let educations = try? JSONDecoder().decode([Education].self, from: data){
             
             self.educations = educations
             
-            DispatchQueue.main.async {
-                self.educationCollectionView.reloadData()
-                self.updateEducationCollectionViewHeight()
+            if self.educations.count == 0{
+                self.noEducationFound()
             }
+            else {
+                DispatchQueue.main.async {
+                    self.educationCollectionView.reloadData()
+                    self.updateEducationCollectionViewHeight()
+                    
+                    self.educationDataTitleLabel.isHidden = false
+                    self.educationCollectionView.isHidden = false
+                    
+                    self.educationDataTitleLabelHeightConstraint.constant = 25
+                    self.layoutIfNeeded()
+                }
+            }
+            
         }
-        
+        else {
+            self.noEducationFound()
+        }
     }
     
+    func noEducationFound(){
+        DispatchQueue.main.async {
+            self.educationDataTitleLabel.isHidden = true
+            self.educationCollectionView.isHidden = true
+            self.educationCollectionViewHeightConstraint.constant = 0
+            self.educationCollectionView.layoutIfNeeded()
+            self.educationDataTitleLabelHeightConstraint.constant = 0
+            self.layoutIfNeeded()
+            
+        }
+    }
+    
+    
+    
+    // experience info
     
     func loadExperienceInfo(){
         if let data = UserDefaults.standard.data(forKey: UserDefaultsKeys.experienceInfo) ,
@@ -177,11 +213,36 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
             self.experiences = experiences
             print("experiences : ",experiences)
             
-            DispatchQueue.main.async {
-                self.experienceCollectionView.reloadData()
-                self.updateExperienceCollectionViewHeight()
+            if self.experiences.count == 0{
+                self.noExperienceFound()
+            }
+            else {
+                DispatchQueue.main.async {
+                    self.experienceCollectionView.reloadData()
+                    self.updateExperienceCollectionViewHeight()
+                    
+                    self.experienceDataTitleLabel.isHidden = false
+                    self.experienceCollectionView.isHidden = false
+                    
+                    self.experienceDataTitleLabelHeightConstraint.constant = 25
+                    self.layoutIfNeeded()
+                }
             }
             
+        }
+        else{
+            self.noExperienceFound()
+        }
+    }
+    
+    func noExperienceFound(){
+        DispatchQueue.main.async {
+            self.experienceDataTitleLabel.isHidden = true
+            self.experienceCollectionView.isHidden = true
+            self.experienceCollectionViewHeightConstraint.constant = 0
+            self.experienceCollectionView.layoutIfNeeded()
+            self.experienceDataTitleLabelHeightConstraint.constant = 0
+            self.layoutIfNeeded()
         }
     }
     
