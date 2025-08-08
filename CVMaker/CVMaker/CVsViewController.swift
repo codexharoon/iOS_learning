@@ -56,12 +56,12 @@ class CVsViewController: UIViewController, UITableViewDelegate, UITableViewDataS
     
     func checkIfNoFile(){
         if self.cvs.count == 0 {
-            self.cvsTableView.backgroundView = self.noFileImageView
-            self.cvsTableView.separatorStyle = .none
+            self.cvsTableView.isHidden = true
+            self.noFileImageView.isHidden = false
         }
         else {
-            self.cvsTableView.backgroundView = nil
-            self.cvsTableView.separatorStyle = .singleLine
+            self.cvsTableView.isHidden = false
+            self.noFileImageView.isHidden = true
         }
     }
     
@@ -145,15 +145,10 @@ class CVsViewController: UIViewController, UITableViewDelegate, UITableViewDataS
                 
                 let alert = UIAlertController(title: "Success", message: "Your file has been deleted!", preferredStyle: .alert)
                 
-                alert.addAction(UIAlertAction(title: "OK", style: .default, handler: {_ in
-                    DispatchQueue.main.async {
-                        self.checkIfNoFile()
-                    }
-                    
-                }))
+                alert.addAction(UIAlertAction(title: "OK", style: .default, handler: nil))
                 
                 self.present(alert,animated: true)
-                self.cvsTableView.reloadData()
+//                self.cvsTableView.reloadData()
             }
             catch let error {
                 print(error.localizedDescription)
