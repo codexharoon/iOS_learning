@@ -2,6 +2,7 @@
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="5Wx-sh-8Xv">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
+        <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -888,6 +889,7 @@
                         <outlet property="endPeriodTextField" destination="X5K-ka-fY6" id="OUI-Lf-Mt8"/>
                         <outlet property="jobTitleTextField" destination="b8r-Wn-N51" id="W1Z-T0-ncq"/>
                         <outlet property="nextBtn" destination="sjE-Kt-9d6" id="tQL-Ao-eqW"/>
+                        <outlet property="scrollView" destination="gWT-Le-amB" id="neS-90-6zD"/>
                         <outlet property="startPeriodTextField" destination="Ai1-1w-Dqb" id="dao-xT-ia3"/>
                         <outlet property="tableView" destination="kuw-gW-NT2" id="VXF-On-W5h"/>
                     </connections>

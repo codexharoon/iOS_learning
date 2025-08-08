@@ -29,6 +29,9 @@ class ExperienceInfoViewController: UIViewController,ExperienceInfoTableViewCell
     
     var experiences: [Experience] = []
     
+    
+    @IBOutlet weak var scrollView: UIScrollView!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "Experience Info"
@@ -47,6 +50,10 @@ class ExperienceInfoViewController: UIViewController,ExperienceInfoTableViewCell
         // for keyboard
         let dismissKeyboardTap = UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard))
         self.view.addGestureRecognizer(dismissKeyboardTap)
+        
+        NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillShow), name: UIResponder.keyboardWillShowNotification, object: nil)
+        
+        NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillHide), name: UIResponder.keyboardWillHideNotification, object: nil)
     }
     
     
@@ -189,6 +196,21 @@ class ExperienceInfoViewController: UIViewController,ExperienceInfoTableViewCell
     
     @objc func dismissKeyboard(){
         self.view.endEditing(true)
+    }
+    
+    @objc func keyboardWillShow(notification : Notification){
+        if let keyboardFrame = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect {
+            
+            let bottomInset = keyboardFrame.height - view.safeAreaInsets.bottom
+            
+            scrollView.contentInset.bottom = bottomInset
+            scrollView.verticalScrollIndicatorInsets.bottom = bottomInset
+            
+        }
+    }
+    
+    @objc func keyboardWillHide(){
+        scrollView.contentInset.bottom = 0
     }
 
 }

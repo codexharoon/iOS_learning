@@ -92,6 +92,10 @@ class PreviewCvViewController: UIViewController {
             alert.addAction(UIAlertAction(title: "OK", style: .default,handler: {
                 _ in
                 
+//                UserDefaults.standard.removePersistentDomain(forName: Bundle.main.bundleIdentifier!)
+//                
+//                UserDefaults.standard.synchronize()
+                
                 self.navigationController?.popToRootViewController(animated: true)
                 
 //                self.tabBarController?.selectedIndex = 1

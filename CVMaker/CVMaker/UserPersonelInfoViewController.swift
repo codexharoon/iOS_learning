@@ -39,6 +39,7 @@ class UserPersonelInfoViewController: UIViewController,UIImagePickerControllerDe
         // profile image
         defaultImage = UIImage(systemName: "person.crop.circle.badge.plus")
         
+        profileImageView.image = defaultImage
         profileImageView.layer.cornerRadius = profileImageView.frame.height / 2
         let selectImageTap = UITapGestureRecognizer(target: self, action: #selector(selectImage))
         self.profileImageView.isUserInteractionEnabled = true
