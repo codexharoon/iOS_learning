@@ -47,3 +47,14 @@ struct Experience : Codable {
 struct ExperienceInfo : Codable {
     var experiences : [Experience]
 }
+
+
+// user cv skills info
+
+struct Skill : Codable {
+    var skillName : String
+}
+
+struct SkillsInfo : Codable {
+    var skills : [Skill]
+}

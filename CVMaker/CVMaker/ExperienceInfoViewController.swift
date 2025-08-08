@@ -113,6 +113,9 @@ class ExperienceInfoViewController: UIViewController,ExperienceInfoTableViewCell
     // next button
     
     @IBAction func nextBtnAction(_ sender: Any) {
+        let SkillVC = self.storyboard?.instantiateViewController(withIdentifier: "SkillsViewController") as! SkillsViewController
+        
+        self.navigationController?.pushViewController(SkillVC, animated: true)
     }
     
     // save experience info to user defaults

@@ -16,7 +16,7 @@ class UserPersonelInfoViewController: UIViewController,UIImagePickerControllerDe
     @IBOutlet weak var profileImageView: UIImageView!
     @IBOutlet weak var removeProfileImageBtn: UIButton!
     var isProfileImageRemoved : Bool = false
-    var isProfileImageChanged : Bool = false
+//    var isProfileImageChanged : Bool = false
     var defaultImage : UIImage?
     
     @IBOutlet weak var fullNameTextFiled: UITextField!
@@ -134,14 +134,14 @@ class UserPersonelInfoViewController: UIViewController,UIImagePickerControllerDe
             DispatchQueue.main.async {
                 self.profileImageView.image = image
                 self.removeProfileImageBtn.isHidden = false
-                self.isProfileImageChanged = true
+//                self.isProfileImageChanged = true
             }
         }
         else if let ogImage = info[.originalImage] as? UIImage {
             DispatchQueue.main.async {
                 self.profileImageView.image = ogImage
                 self.removeProfileImageBtn.isHidden = false
-                self.isProfileImageChanged = true
+//                self.isProfileImageChanged = true
             }
         }
     }
@@ -182,7 +182,8 @@ class UserPersonelInfoViewController: UIViewController,UIImagePickerControllerDe
     func savePersonalInfo(){
         let imageData : Data?
         
-        if isProfileImageRemoved || !isProfileImageChanged {
+//        if isProfileImageRemoved || !isProfileImageChanged {
+        if isProfileImageRemoved {
             imageData = nil
         }
         else {

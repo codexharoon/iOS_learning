@@ -35,6 +35,13 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
     var experiences : [Experience] = []
     
     
+    
+    @IBOutlet weak var skillsDataTitleLabel: UILabel!
+    @IBOutlet weak var skillsDataTitleLabelHeightConstraint: NSLayoutConstraint!
+    @IBOutlet weak var skillsCollectionView: UICollectionView!
+    @IBOutlet weak var skillsCollectionViewHeightConstraint: NSLayoutConstraint!
+    var skills : [Skill] = []
+    
     func setupEducationCollectionView(){
         let nib = UINib(nibName: "EducationCell", bundle: nil)
         
@@ -53,6 +60,15 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
     }
     
     
+    func setupSkillsCollectionView(){
+        let skillNib = UINib(nibName: "SkillsCell", bundle: nil)
+        
+        self.skillsCollectionView.register(skillNib, forCellWithReuseIdentifier: "skillcell")
+        self.skillsCollectionView.delegate = self
+        self.skillsCollectionView.dataSource = self
+    }
+    
+    
     
     
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
@@ -61,6 +77,9 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
         }
         else if collectionView == self.experienceCollectionView{
             return self.experiences.count
+        }
+        else if collectionView == self.skillsCollectionView{
+            return self.skills.count
         }
         
         return 0
@@ -85,6 +104,15 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
             
             return cell
         }
+        else if collectionView == self.skillsCollectionView{
+            let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "skillcell", for: indexPath) as! SkillsCell
+            
+            let skill = self.skills[indexPath.item]
+            
+            cell.skillNameLabel.text = skill.skillName
+            
+            return cell
+        }
         
         return UICollectionViewCell()
     }
@@ -95,6 +123,9 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
         }
         else if collectionView == self.experienceCollectionView{
             return CGSize(width: collectionView.frame.width, height: 130)
+        }
+        else if collectionView == self.skillsCollectionView{
+            return CGSize(width: collectionView.frame.width, height: 40)
         }
         
         return CGSize.zero
@@ -124,8 +155,19 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
         let totalHeight = CGFloat(totalItem) * itemHeight + CGFloat(totalItem - 1) * spacing
         
         self.experienceCollectionViewHeightConstraint.constant = totalHeight
-        
         self.experienceCollectionView.layoutIfNeeded()
+    }
+    
+    
+    func updateSkillsCollectionViewHeight(){
+        let itemHeight : CGFloat = 40
+        let spacing : CGFloat = 10
+        let totalItems = CGFloat(self.skills.count)
+        
+        let totalHeight = totalItems * itemHeight + (totalItems - 1) * spacing
+        
+        self.skillsCollectionViewHeightConstraint.constant = totalHeight
+        self.skillsCollectionView.layoutIfNeeded()
     }
     
     /*
@@ -168,39 +210,39 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
             
             self.educations = educations
             
-            if self.educations.count == 0{
-                self.noEducationFound()
-            }
-            else {
+//            if self.educations.count == 0{
+//                self.noEducationFound()
+//            }
+//            else {
                 DispatchQueue.main.async {
                     self.educationCollectionView.reloadData()
                     self.updateEducationCollectionViewHeight()
                     
-                    self.educationDataTitleLabel.isHidden = false
-                    self.educationCollectionView.isHidden = false
-                    
-                    self.educationDataTitleLabelHeightConstraint.constant = 25
-                    self.layoutIfNeeded()
+//                    self.educationDataTitleLabel.isHidden = false
+//                    self.educationCollectionView.isHidden = false
+//                    
+//                    self.educationDataTitleLabelHeightConstraint.constant = 25
+//                    self.layoutIfNeeded()
                 }
-            }
+//            }
             
         }
-        else {
-            self.noEducationFound()
-        }
+//        else {
+//            self.noEducationFound()
+//        }
     }
     
-    func noEducationFound(){
-        DispatchQueue.main.async {
-            self.educationDataTitleLabel.isHidden = true
-            self.educationCollectionView.isHidden = true
-            self.educationCollectionViewHeightConstraint.constant = 0
-            self.educationCollectionView.layoutIfNeeded()
-            self.educationDataTitleLabelHeightConstraint.constant = 0
-            self.layoutIfNeeded()
-            
-        }
-    }
+//    func noEducationFound(){
+//        DispatchQueue.main.async {
+//            self.educationDataTitleLabel.isHidden = true
+//            self.educationCollectionView.isHidden = true
+//            self.educationCollectionViewHeightConstraint.constant = 0
+//            self.educationCollectionView.layoutIfNeeded()
+//            self.educationDataTitleLabelHeightConstraint.constant = 0
+//            self.layoutIfNeeded()
+//            
+//        }
+//    }
     
     
     
@@ -211,41 +253,80 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
            let experiences = try? JSONDecoder().decode([Experience].self, from: data){
             
             self.experiences = experiences
-            print("experiences : ",experiences)
             
-            if self.experiences.count == 0{
-                self.noExperienceFound()
-            }
-            else {
+//            if self.experiences.count == 0{
+//                self.noExperienceFound()
+//            }
+//            else {
                 DispatchQueue.main.async {
                     self.experienceCollectionView.reloadData()
                     self.updateExperienceCollectionViewHeight()
                     
-                    self.experienceDataTitleLabel.isHidden = false
-                    self.experienceCollectionView.isHidden = false
-                    
-                    self.experienceDataTitleLabelHeightConstraint.constant = 25
-                    self.layoutIfNeeded()
+//                    self.experienceDataTitleLabel.isHidden = false
+//                    self.experienceCollectionView.isHidden = false
+//                    
+//                    self.experienceDataTitleLabelHeightConstraint.constant = 25
+//                    self.layoutIfNeeded()
                 }
-            }
+//            }
             
         }
-        else{
-            self.noExperienceFound()
-        }
+//        else{
+//            self.noExperienceFound()
+//        }
     }
     
-    func noExperienceFound(){
-        DispatchQueue.main.async {
-            self.experienceDataTitleLabel.isHidden = true
-            self.experienceCollectionView.isHidden = true
-            self.experienceCollectionViewHeightConstraint.constant = 0
-            self.experienceCollectionView.layoutIfNeeded()
-            self.experienceDataTitleLabelHeightConstraint.constant = 0
-            self.layoutIfNeeded()
+//    func noExperienceFound(){
+//        DispatchQueue.main.async {
+//            self.experienceDataTitleLabel.isHidden = true
+//            self.experienceCollectionView.isHidden = true
+//            self.experienceCollectionViewHeightConstraint.constant = 0
+//            self.experienceCollectionView.layoutIfNeeded()
+//            self.experienceDataTitleLabelHeightConstraint.constant = 0
+//            self.layoutIfNeeded()
+//        }
+//    }
+    
+    
+    
+    // skills info
+    
+    func loadSkillsInfo(){
+        if let data = UserDefaults.standard.data(forKey: UserDefaultsKeys.skillsInfo),
+           let skills = try? JSONDecoder().decode([Skill].self, from: data){
+            
+            self.skills = skills
+            
+//            if self.skills.count == 0{
+//                self.noSkillsFound()
+//            }
+//            else {
+            DispatchQueue.main.async {
+                self.skillsCollectionView.reloadData()
+                self.updateSkillsCollectionViewHeight()
+                
+//                self.skillsDataTitleLabel.isHidden = false
+//                self.skillsCollectionView.isHidden = false
+//
+//                self.skillsDataTitleLabelHeightConstraint.constant = 25
+//                self.layoutIfNeeded()
+            }
+//        }
         }
+//        else{
+//            self.noSkillsFound()
+//        }
     }
     
-    
+//    func noSkillsFound(){
+//        DispatchQueue.main.async {
+//            self.skillsDataTitleLabel.isHidden = true
+//            self.skillsCollectionView.isHidden = true
+//            self.skillsCollectionViewHeightConstraint.constant = 0
+//            self.skillsCollectionView.layoutIfNeeded()
+//            self.skillsDataTitleLabelHeightConstraint.constant = 0
+//            self.layoutIfNeeded()
+//        }
+//    }
 
 }
