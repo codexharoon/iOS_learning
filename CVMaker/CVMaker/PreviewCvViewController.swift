@@ -88,7 +88,7 @@ class PreviewCvViewController: UIViewController, UIDocumentPickerDelegate {
             self.saveToCVMakerFolder()
         })
 
-        alert.addAction(UIAlertAction(title: "Save to \"My Files\"", style: .default) { _ in
+        alert.addAction(UIAlertAction(title: "Save to \"Files\"", style: .default) { _ in
             self.saveToFilesPicker()
         })
 
@@ -117,7 +117,7 @@ class PreviewCvViewController: UIViewController, UIDocumentPickerDelegate {
             print("✅ Saved at \(fileURL)")
 
             let alert = UIAlertController(title: "Success",
-                                          message: "Saved to \"My CVs\"",
+                                          message: "Your CV has been Saved to \"My CVs\"",
                                           preferredStyle: .alert)
             
             alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in
@@ -181,7 +181,7 @@ class PreviewCvViewController: UIViewController, UIDocumentPickerDelegate {
         
         let alert = UIAlertController(
             title: "Success",
-            message: "Your CV has been saved!",
+            message: "Your CV has been saved to \"Files\"!",
             preferredStyle: .alert
         )
         alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in
