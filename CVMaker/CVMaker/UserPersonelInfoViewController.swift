@@ -134,14 +134,14 @@ class UserPersonelInfoViewController: UIViewController,UIImagePickerControllerDe
             DispatchQueue.main.async {
                 self.profileImageView.image = image
                 self.removeProfileImageBtn.isHidden = false
-//                self.isProfileImageChanged = true
+                self.isProfileImageRemoved = false
             }
         }
         else if let ogImage = info[.originalImage] as? UIImage {
             DispatchQueue.main.async {
                 self.profileImageView.image = ogImage
                 self.removeProfileImageBtn.isHidden = false
-//                self.isProfileImageChanged = true
+                self.isProfileImageRemoved = false
             }
         }
     }

@@ -326,6 +326,7 @@
                 <outlet property="personalPhoneDataLabel" destination="bGd-LX-i9P" id="hLC-Zo-aUS"/>
                 <outlet property="personalPhoneTitleLabel" destination="6LW-Gi-bJQ" id="5Hv-ra-Uee"/>
                 <outlet property="personalProfessionDataLabel" destination="FMQ-23-ecD" id="SOG-NQ-b7U"/>
+                <outlet property="scrollView" destination="swf-UV-Dbs" id="gA4-x6-TTh"/>
                 <outlet property="skillsCollectionView" destination="4FJ-Ix-qrE" id="EPh-X1-ikx"/>
                 <outlet property="skillsCollectionViewHeightConstraint" destination="iUW-iI-cfN" id="ai1-9n-BXb"/>
                 <outlet property="skillsDataTitleLabel" destination="6O7-yR-SVa" id="1QG-qo-WQF"/>

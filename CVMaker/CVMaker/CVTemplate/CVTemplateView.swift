@@ -42,6 +42,17 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
     @IBOutlet weak var skillsCollectionViewHeightConstraint: NSLayoutConstraint!
     var skills : [Skill] = []
     
+    
+    
+    @IBOutlet weak var scrollView: UIScrollView!
+    
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        self.cvProfilePic.layer.cornerRadius = self.cvProfilePic.bounds.height / 2
+        self.cvProfilePic.clipsToBounds = true
+    }
+
+    
     func setupEducationCollectionView(){
         let nib = UINib(nibName: "EducationCell", bundle: nil)
         
@@ -185,7 +196,7 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
         if let data = UserDefaults.standard.data(forKey: UserDefaultsKeys.personalInfo),
            let info = try? JSONDecoder().decode(PersonalInfo.self, from: data){
             
-            DispatchQueue.main.async {
+//            DispatchQueue.main.async {
                 self.personalNameDataLabel.text = info.fullName
                 self.personalEmailDataLabel.text = info.email
                 self.personalPhoneDataLabel.text = info.phone
@@ -196,7 +207,7 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
                     
                     self.cvProfilePic.layer.cornerRadius = self.cvProfilePic.frame.height / 2
                 }
-            }
+//            }
         }
     }
     
@@ -214,7 +225,7 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
 //                self.noEducationFound()
 //            }
 //            else {
-                DispatchQueue.main.async {
+//                DispatchQueue.main.async {
                     self.educationCollectionView.reloadData()
                     self.updateEducationCollectionViewHeight()
                     
@@ -223,7 +234,7 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
 //                    
 //                    self.educationDataTitleLabelHeightConstraint.constant = 25
 //                    self.layoutIfNeeded()
-                }
+//                }
 //            }
             
         }
@@ -258,7 +269,7 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
 //                self.noExperienceFound()
 //            }
 //            else {
-                DispatchQueue.main.async {
+//                DispatchQueue.main.async {
                     self.experienceCollectionView.reloadData()
                     self.updateExperienceCollectionViewHeight()
                     
@@ -267,7 +278,7 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
 //                    
 //                    self.experienceDataTitleLabelHeightConstraint.constant = 25
 //                    self.layoutIfNeeded()
-                }
+//                }
 //            }
             
         }
@@ -301,7 +312,7 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
 //                self.noSkillsFound()
 //            }
 //            else {
-            DispatchQueue.main.async {
+//            DispatchQueue.main.async {
                 self.skillsCollectionView.reloadData()
                 self.updateSkillsCollectionViewHeight()
                 
@@ -310,7 +321,7 @@ class CVTemplateView: UIView, UICollectionViewDataSource, UICollectionViewDelega
 //
 //                self.skillsDataTitleLabelHeightConstraint.constant = 25
 //                self.layoutIfNeeded()
-            }
+//            }
 //        }
         }
 //        else{

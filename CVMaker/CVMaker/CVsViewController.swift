@@ -27,6 +27,8 @@ class CVsViewController: UIViewController, UITableViewDelegate, UITableViewDataS
         
         cvsTableView.delegate = self
         cvsTableView.dataSource = self
+        
+        checkIfNoFile()
     }
     
     
