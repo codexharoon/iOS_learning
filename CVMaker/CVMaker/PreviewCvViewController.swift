@@ -8,13 +8,13 @@
 import UIKit
 import PDFKit
 
-class PreviewCvViewController: UIViewController {
+class PreviewCvViewController: UIViewController, UIDocumentPickerDelegate {
     var cvTemplateView : CVTemplateView?
     var pdfView : PDFView!
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "CV Preview"
+//        title = "CV Preview"
         // Do any additional setup after loading the view.
         
         let savePdfBtn = UIBarButtonItem(title: "Save (.pdf)", style: .done, target: self, action: #selector(savePdfBtnAction))
@@ -23,7 +23,10 @@ class PreviewCvViewController: UIViewController {
         
         self.pdfView = PDFView()
         pdfView.translatesAutoresizingMaskIntoConstraints = false
-        pdfView.autoScales = true
+        
+        if UIDevice.current.userInterfaceIdiom == .phone{
+            pdfView.autoScales = true
+        }
         
         view.addSubview(pdfView)
         
@@ -77,81 +80,125 @@ class PreviewCvViewController: UIViewController {
 
     
     @objc func savePdfBtnAction() {
-        guard let cvView = Bundle.main.loadNibNamed("CVTemplateView", owner: nil, options: nil)?.first as? CVTemplateView else {
-            return
+        let alert = UIAlertController(title: "Save CV",
+                                       message: "Where do you want to save your CV?",
+                                       preferredStyle: .actionSheet)
+
+        alert.addAction(UIAlertAction(title: "Save to \"My CVs\"", style: .default) { _ in
+            self.saveToCVMakerFolder()
+        })
+
+        alert.addAction(UIAlertAction(title: "Save to \"My Files\"", style: .default) { _ in
+            self.saveToFilesPicker()
+        })
+
+        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+
+        // For iPad (ActionSheet needs sourceView/sourceRect)
+        if let popoverController = alert.popoverPresentationController {
+            popoverController.barButtonItem = self.navigationItem.rightBarButtonItem
         }
 
-        cvView.loadPersonalInfo()
-        
-        cvView.setupEducationCollectionView()
-        cvView.loadEducationalInfo()
-        
-        cvView.setupExperienceCollectionView()
-        cvView.loadExperienceInfo()
-        
-        cvView.setupSkillsCollectionView()
-        cvView.loadSkillsInfo()
-        
-        cvView.loadPersonalInfo()
-        
-        
-        let pdfWidth: CGFloat = 1000
-        let pdfHeight: CGFloat = 1414
-        cvView.frame = CGRect(x: 0, y: 0, width: pdfWidth, height: pdfHeight)
-        cvView.layoutIfNeeded()
-        
-        renderPDF(from: cvView, fileName: "cv_\(Date().timeIntervalSince1970)")
+        present(alert, animated: true)
     }
 
-
-    func renderPDF(from view: UIView, fileName: String) {
-        let pdfPageFrame = view.bounds
-        let pdfData = NSMutableData()
-
-        UIGraphicsBeginPDFContextToData(pdfData, pdfPageFrame, nil)
-        UIGraphicsBeginPDFPage()
-
-        // drawHierarchy works better for complex views
-        view.drawHierarchy(in: view.bounds, afterScreenUpdates: true)
-
-        UIGraphicsEndPDFContext()
-
-        // Save into "CV Maker" directory
+    private func saveToCVMakerFolder() {
+        guard let pdfData = generatePdfData() else { return }
+        
         let docDir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
+        
         let folderUrl = docDir.appendingPathComponent("CV Maker")
+        try? FileManager.default.createDirectory(at: folderUrl, withIntermediateDirectories: true)
 
-        if !FileManager.default.fileExists(atPath: folderUrl.path) {
-            try? FileManager.default.createDirectory(at: folderUrl, withIntermediateDirectories: true)
-        }
-
-        let pdfFilePath = folderUrl.appendingPathComponent("\(fileName).pdf")
-
+        let fileURL = folderUrl.appendingPathComponent("cv_\(Date().timeIntervalSince1970).pdf")
+        
         do {
-            try pdfData.write(to: pdfFilePath)
-            print("✅ PDF Saved at: \(pdfFilePath)")
+            try pdfData.write(to: fileURL)
+            print("✅ Saved at \(fileURL)")
 
-//            let alert = UIAlertController(
-//                title: "Success",
-//                message: "Your CV has been saved to \"Files > CV Maker!\"",
-//                preferredStyle: .alert
-//            )
-//            alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in
-//                self.navigationController?.popToRootViewController(animated: true)
-//            })
-//            present(alert, animated: true)
+            let alert = UIAlertController(title: "Success",
+                                          message: "Saved to \"My CVs\"",
+                                          preferredStyle: .alert)
             
-            let activityVC = UIActivityViewController(activityItems: [pdfFilePath], applicationActivities: nil)
+            alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in
+                //            UserDefaults.standard.removePersistentDomain(forName: Bundle.main.bundleIdentifier!)
+                //            UserDefaults.standard.synchronize()
+                self.navigationController?.popToRootViewController(animated: true)
+            })
             
-            activityVC.popoverPresentationController?.barButtonItem = navigationItem.rightBarButtonItem
-            
-            self.present(activityVC,animated: true)
-
+            present(alert, animated: true)
         } catch {
             print("❌ Error saving PDF: \(error)")
         }
     }
 
+    private func saveToFilesPicker() {
+        guard let pdfData = generatePdfData() else { return }
 
+        let tempURL = FileManager.default.temporaryDirectory.appendingPathComponent("cv_\(Date().timeIntervalSince1970).pdf")
+        
+        try? pdfData.write(to: tempURL)
+
+        let picker = UIDocumentPickerViewController(forExporting: [tempURL])
+        picker.delegate = self
+        
+        present(picker, animated: true)
+    }
+
+    private func generatePdfData() -> Data? {
+        guard let cvView = Bundle.main.loadNibNamed("CVTemplateView", owner: nil, options: nil)?.first as? CVTemplateView else {
+            return nil
+        }
+
+        cvView.loadPersonalInfo()
+        cvView.setupEducationCollectionView()
+        cvView.loadEducationalInfo()
+        cvView.setupExperienceCollectionView()
+        cvView.loadExperienceInfo()
+        cvView.setupSkillsCollectionView()
+        cvView.loadSkillsInfo()
+
+        let pdfWidth: CGFloat = 1000
+        let pdfHeight: CGFloat = 1414
+        cvView.frame = CGRect(x: 0, y: 0, width: pdfWidth, height: pdfHeight)
+        cvView.layoutIfNeeded()
+
+        let pdfData = NSMutableData()
+        UIGraphicsBeginPDFContextToData(pdfData, cvView.bounds, nil)
+        UIGraphicsBeginPDFPage()
+        cvView.drawHierarchy(in: cvView.bounds, afterScreenUpdates: true)
+        UIGraphicsEndPDFContext()
+
+        return pdfData as Data
+    }
+
+
+    
+    func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+        print("File saved to \(urls)")
+        
+        dismiss(animated: true)
+        
+        let alert = UIAlertController(
+            title: "Success",
+            message: "Your CV has been saved!",
+            preferredStyle: .alert
+        )
+        alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in
+            
+//            UserDefaults.standard.removePersistentDomain(forName: Bundle.main.bundleIdentifier!)
+//            UserDefaults.standard.synchronize()
+            
+            self.navigationController?.popToRootViewController(animated: true)
+        })
+        
+        present(alert, animated: true)
+    
+    }
+    
+    func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+        controller.dismiss(animated: true)
+    }
 
 
 }

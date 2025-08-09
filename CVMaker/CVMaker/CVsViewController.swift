@@ -22,7 +22,7 @@ class CVsViewController: UIViewController, UITableViewDelegate, UITableViewDataS
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Your CVs"
+        title = "My CVs"
         // Do any additional setup after loading the view.
         
         cvsTableView.delegate = self
