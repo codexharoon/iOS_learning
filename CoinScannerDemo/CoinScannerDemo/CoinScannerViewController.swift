@@ -12,10 +12,8 @@ import Vision
 class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampleBufferDelegate, AVCapturePhotoCaptureDelegate {
 
     @IBOutlet weak var cameraView: UIView!
-    
     @IBOutlet weak var circleOverlay:
     UIImageView!
-    
     
     @IBOutlet weak var frontImageView: UIImageView!
     @IBOutlet weak var backImageView: UIImageView!
@@ -23,6 +21,8 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     let session = AVCaptureSession()
     let photoOutput = AVCapturePhotoOutput()
     var captureStage = "obverse"
+    
+    
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
@@ -53,6 +53,8 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
         }
     }
     
+    
+    // camera setup
     
     func setupCamera(){
         session.beginConfiguration()
@@ -90,6 +92,8 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
         session.commitConfiguration()
     }
     
+    
+    // circle overlay
     
     func drawCircleOverlay(){
         let circleLayer = CAShapeLayer()
@@ -146,7 +150,7 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     }
     
     
-    
+    // capture photo
     
     func autoCapture(){
         
@@ -159,6 +163,7 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
         let settings = AVCapturePhotoSettings()
         photoOutput.capturePhoto(with: settings, delegate: self)
     }
+    
     
     func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: (any Error)?) {
         guard let data = photo.fileDataRepresentation(),
@@ -173,11 +178,15 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     }
     
 
+    
+    // front btn action
+    
     @IBAction func captureFrontBtnAction(_ sender: Any) {
         captureStage = "obverse"
         self.autoCapture()
     }
     
+    // back btn action
     
     @IBAction func captureBackBtnAction(_ sender: Any) {
         captureStage = "reverse"
@@ -185,6 +194,8 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     }
     
     
+    
+    // change camera orientation
     
     func updatePreviewLayerOrientation(){
         guard let connection = (cameraView.layer.sublayers?.first as? AVCaptureVideoPreviewLayer)?.connection else {return}
