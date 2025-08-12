@@ -8,6 +8,7 @@
 import UIKit
 import AVFoundation
 import Vision
+import CoreML
 
 class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampleBufferDelegate, AVCapturePhotoCaptureDelegate {
 
@@ -22,7 +23,7 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     let photoOutput = AVCapturePhotoOutput()
     var captureStage = "obverse"
     
-    
+    var model : VNCoreMLModel!
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
@@ -42,7 +43,8 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
         // Do any additional setup after loading the view.
         
         setupCamera()
-        drawCircleOverlay()
+//        drawCircleOverlay()
+        setupCoinDetectionMini()
     }
     
     override func viewDidLayoutSubviews() {
@@ -50,6 +52,20 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
         
         if let previewLayer = cameraView.layer.sublayers?.first as? AVCaptureVideoPreviewLayer {
             previewLayer.frame = cameraView.bounds
+        }
+    }
+    
+    
+    // setup ML model
+    
+    func setupCoinDetectionMini(){
+        let config = MLModelConfiguration()
+        
+        do {
+            model = try VNCoreMLModel(for: CoinDetectionMini(configuration: config).model)
+        }
+        catch let error {
+            print("model error",error.localizedDescription)
         }
     }
     
@@ -114,40 +130,134 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
         guard let pixelBuffer = CMSampleBufferGetImageBuffer(sampleBuffer) else {return}
         
-        let request = VNDetectContoursRequest(completionHandler: { [weak self] request, error in
+//        let request = VNDetectContoursRequest(completionHandler: { [weak self] request, error in
+//            
+//            if let results = request.results as? [VNContoursObservation]{
+//                for contour in results {
+//                    if let roundness = self?.checkIfCircle(contour: contour){
+//                        if roundness > 0.8 {
+//                            DispatchQueue.main.async {
+////                                self?.autoCapture()
+//                            }
+//                        }
+//                    }
+//                }
+//            }
+//            
+//        })
+        
+        
+//        request.detectsDarkOnLight = true
+//        request.maximumImageDimension = 512
+        
+        
+        
+        let request = VNCoreMLRequest(model: model, completionHandler: {request , error in
             
-            if let results = request.results as? [VNContoursObservation]{
-                for contour in results {
-                    if let roundness = self?.checkIfCircle(contour: contour){
-                        if roundness > 0.8 {
-                            DispatchQueue.main.async {
-//                                self?.autoCapture()
-                            }
-                        }
-                    }
-                }
+            guard let results = request.results as? [VNRecognizedObjectObservation] else {return}
+            
+            DispatchQueue.main.async {
+//                self.drawBoundingBoxes(for: results)
+                self.drawBoundingCircles(for: results)
             }
             
         })
         
         
-        request.detectsDarkOnLight = true
-        request.maximumImageDimension = 512
+        let handler = VNImageRequestHandler(cvPixelBuffer: pixelBuffer,orientation: .up,options: [:])
         
-        let handler = VNImageRequestHandler(cvPixelBuffer: pixelBuffer,options: [:])
-        try? handler.perform([request])
+        do {
+            try handler.perform([request])
+        }
+        catch let error {
+            print("request handler error",error)
+        }
+        
         
     }
     
-    func checkIfCircle(contour: VNContoursObservation) -> CGFloat{
-//        guard let path = contour.normalizedPath else {return 0}
-        let path = contour.normalizedPath
-        let bounds = path.boundingBox
+    
+    func drawBoundingBoxes(for observations : [VNRecognizedObjectObservation]){
+        cameraView.layer.sublayers?.removeAll(where: {$0.name == "BoundingBox"})
         
-        let aspectRatio = bounds.width / bounds.height
-        
-        return min(aspectRatio,1/aspectRatio)
+        for obs in observations {
+            let boundingBox = obs.boundingBox
+            
+            print(obs.labels)
+            
+            let viewWidth = cameraView.bounds.width
+            let viewHeight = cameraView.bounds.height
+            
+            let rect = CGRect(
+                x: boundingBox.origin.x * viewWidth,
+                y: (1 - boundingBox.origin.y - boundingBox.height) * viewHeight,
+                width: boundingBox.width * viewWidth,
+                height: boundingBox.height * viewHeight
+            )
+            
+            let boxLayer = CAShapeLayer()
+            boxLayer.name = "BoundingBox"
+            boxLayer.frame = rect
+            boxLayer.borderColor = UIColor.yellow.cgColor
+            boxLayer.borderWidth = 2
+            boxLayer.cornerRadius = 4
+            boxLayer.masksToBounds = true
+            
+            cameraView.layer.addSublayer(boxLayer)
+            
+        }
     }
+    
+    
+    func drawBoundingCircles(for observations : [VNRecognizedObjectObservation]){
+        cameraView.layer.sublayers?.removeAll(where: {$0.name == "BoundingCircle"})
+        
+        for obs in observations {
+            let boundingBox = obs.boundingBox
+            
+            print(obs.labels)
+            
+            let viewWidth = cameraView.bounds.width
+            let viewHeight = cameraView.bounds.height
+            
+            let rect = CGRect(
+                x: boundingBox.origin.x * viewWidth,
+                y: (1 - boundingBox.origin.y - boundingBox.height) * viewHeight,
+                width: boundingBox.width * viewWidth,
+                height: boundingBox.height * viewHeight
+            )
+            
+            
+            let center = CGPoint(x: rect.midX, y: rect.midY)
+            let radius = min(rect.width,rect.height) / 2
+            
+            
+            let circlePath = UIBezierPath(arcCenter: CGPoint(x: radius, y: radius), radius: radius, startAngle: 0, endAngle: CGFloat.pi * 2, clockwise: true)
+            
+            
+            let circleLayer = CAShapeLayer()
+            circleLayer.name = "BoundingCircle"
+            circleLayer.path = circlePath.cgPath
+            circleLayer.strokeColor = UIColor.yellow.cgColor
+            circleLayer.fillColor = UIColor.clear.cgColor
+            circleLayer.lineWidth = 3
+            circleLayer.frame = CGRect(x: Int(center.x - radius), y: Int(center.y - radius), width: Int(radius) * 2, height: Int(radius) * 2)
+            
+            
+            cameraView.layer.addSublayer(circleLayer)
+        }
+    }
+    
+    
+//    func checkIfCircle(contour: VNContoursObservation) -> CGFloat{
+////        guard let path = contour.normalizedPath else {return 0}
+//        let path = contour.normalizedPath
+//        let bounds = path.boundingBox
+//        
+//        let aspectRatio = bounds.width / bounds.height
+//        
+//        return min(aspectRatio,1/aspectRatio)
+//    }
     
     
     // capture photo
