@@ -47,6 +47,7 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
         setupCamera()
 //        drawCircleOverlay()
         setupCoinDetectionMini()
+//        setupCoinDetectionModel()
     }
     
     override func viewDidLayoutSubviews() {
@@ -67,6 +68,18 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
             model = try VNCoreMLModel(for: CoinDetectionMini(configuration: config).model)
         }
         catch let error {
+            print("mini model error",error.localizedDescription)
+        }
+    }
+    
+    
+    func setupCoinDetectionModel(){
+        let config = MLModelConfiguration()
+        
+        do{
+            model = try VNCoreMLModel(for: CoinDetectionModel(configuration: config).model)
+        }
+        catch let error{
             print("model error",error.localizedDescription)
         }
     }
@@ -252,6 +265,9 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
             case .portraitUpsideDown:
                 connection.videoOrientation = .portraitUpsideDown
                 
+            case .portrait :
+                connection.videoOrientation = .portrait
+            
             default:
                 connection.videoOrientation = .portrait
         }
@@ -272,15 +288,32 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
         let previewSize = cameraView.bounds.size
         let imageSize = image.size
         
-        let scaleX = imageSize.width / previewSize.width
-        let scaleY = imageSize.height / previewSize.height
+        var scaledCircleFrame : CGRect
         
-        let scaledCircleFrame = CGRect(
-            x: CGFloat(Int(circleFrame.origin.x * scaleX)),
-            y: circleFrame.origin.y * scaleY,
-            width: circleFrame.size.width * scaleX,
-            height: circleFrame.size.height * scaleY
-        )
+        if UIDevice.current.orientation.isPortrait {
+            let scaleX = imageSize.width / previewSize.width
+            let scaleY = imageSize.height / previewSize.height
+            
+            scaledCircleFrame = CGRect(
+                    x: (circleFrame.origin.y * scaleX) - 40, // move left
+                    y: ((previewSize.width - circleFrame.origin.x - circleFrame.width) * scaleY) - 40, // move up
+                    width: circleFrame.height * scaleX, // widen to recenter
+                    height: circleFrame.width * scaleY  // height adjust
+            )
+        }
+        else {
+            let scaleX = imageSize.width / previewSize.width
+            let scaleY = imageSize.height / previewSize.height
+            
+            scaledCircleFrame = CGRect(
+                x: circleFrame.origin.x * scaleX,
+                y: circleFrame.origin.y * scaleY,
+                width: circleFrame.size.width * scaleX,
+                height: circleFrame.size.height * scaleY
+            )
+        }
+        
+        
         
         guard let croppedImage = cropCoinImage(from: image, circleFrame: scaledCircleFrame)
         else {return}
@@ -321,7 +354,6 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     
         return croppedImage
     }
-    
 
     
     // front btn action
