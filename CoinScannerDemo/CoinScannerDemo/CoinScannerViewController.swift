@@ -242,6 +242,20 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
             return
         }
         
+        switch UIDevice.current.orientation{
+            case .landscapeLeft:
+                connection.videoOrientation = .landscapeRight
+                
+            case .landscapeRight:
+                connection.videoOrientation = .landscapeLeft
+                
+            case .portraitUpsideDown:
+                connection.videoOrientation = .portraitUpsideDown
+                
+            default:
+                connection.videoOrientation = .portrait
+        }
+        
         let settings = AVCapturePhotoSettings()
         photoOutput.capturePhoto(with: settings, delegate: self)
     }
