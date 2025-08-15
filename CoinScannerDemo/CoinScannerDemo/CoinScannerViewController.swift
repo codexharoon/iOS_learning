@@ -25,6 +25,8 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     
     var model : VNCoreMLModel!
     
+    var lastDetectedCircleFrame : CGRect?
+    
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
@@ -74,7 +76,7 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     
     func setupCamera(){
         session.beginConfiguration()
-        session.sessionPreset = .high
+//        session.sessionPreset = .high
         
         self.session.sessionPreset = .photo
         
@@ -129,28 +131,6 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     
     func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
         guard let pixelBuffer = CMSampleBufferGetImageBuffer(sampleBuffer) else {return}
-        
-//        let request = VNDetectContoursRequest(completionHandler: { [weak self] request, error in
-//            
-//            if let results = request.results as? [VNContoursObservation]{
-//                for contour in results {
-//                    if let roundness = self?.checkIfCircle(contour: contour){
-//                        if roundness > 0.8 {
-//                            DispatchQueue.main.async {
-////                                self?.autoCapture()
-//                            }
-//                        }
-//                    }
-//                }
-//            }
-//            
-//        })
-        
-        
-//        request.detectsDarkOnLight = true
-//        request.maximumImageDimension = 512
-        
-        
         
         let request = VNCoreMLRequest(model: model, completionHandler: {request , error in
             
@@ -229,7 +209,7 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
             
             
             let center = CGPoint(x: rect.midX, y: rect.midY)
-            let radius = min(rect.width,rect.height) / 2
+            let radius = (min(rect.width,rect.height) / 2) * 1.4
             
             
             let circlePath = UIBezierPath(arcCenter: CGPoint(x: radius, y: radius), radius: radius, startAngle: 0, endAngle: CGFloat.pi * 2, clockwise: true)
@@ -244,20 +224,12 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
             circleLayer.frame = CGRect(x: Int(center.x - radius), y: Int(center.y - radius), width: Int(radius) * 2, height: Int(radius) * 2)
             
             
+            self.lastDetectedCircleFrame = circleLayer.frame
+            
             cameraView.layer.addSublayer(circleLayer)
         }
     }
     
-    
-//    func checkIfCircle(contour: VNContoursObservation) -> CGFloat{
-////        guard let path = contour.normalizedPath else {return 0}
-//        let path = contour.normalizedPath
-//        let bounds = path.boundingBox
-//        
-//        let aspectRatio = bounds.width / bounds.height
-//        
-//        return min(aspectRatio,1/aspectRatio)
-//    }
     
     
     // capture photo
@@ -276,15 +248,64 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     
     
     func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: (any Error)?) {
+        
         guard let data = photo.fileDataRepresentation(),
               let image = UIImage(data: data) else {return}
         
         
+        guard let circleFrame = self.lastDetectedCircleFrame else {return}
+        
+        let previewSize = cameraView.bounds.size
+        let imageSize = image.size
+        
+        let scaleX = imageSize.width / previewSize.width
+        let scaleY = imageSize.height / previewSize.height
+        
+        let scaledCircleFrame = CGRect(
+            x: CGFloat(Int(circleFrame.origin.x * scaleX)),
+            y: circleFrame.origin.y * scaleY,
+            width: circleFrame.size.width * scaleX,
+            height: circleFrame.size.height * scaleY
+        )
+        
+        guard let croppedImage = cropCoinImage(from: image, circleFrame: scaledCircleFrame)
+        else {return}
+        
         if captureStage == "obverse"{
-            frontImageView.image = image
-        }else {
-            backImageView.image = image
+            frontImageView.image = croppedImage
         }
+        else {
+            backImageView.image = croppedImage
+        }
+        
+//        if captureStage == "obverse"{
+//            frontImageView.image = image
+//        }
+//        else {
+//            backImageView.image = image
+//        }
+    }
+    
+    
+    func cropCoinImage(from image : UIImage, circleFrame : CGRect) -> UIImage?{
+        
+        let scale = image.scale
+        
+        let cropRect = CGRect(
+            x: CGFloat(Int(circleFrame.origin.x * scale)),
+            y: circleFrame.origin.y * scale,
+            width: circleFrame.size.width * scale,
+            height: circleFrame.size.height * scale
+        )
+        
+        
+        guard let cgImage = image.cgImage?.cropping(to: cropRect) else{
+            return nil
+        }
+        
+        let croppedImage = UIImage(cgImage: cgImage, scale: image.scale,orientation: image.imageOrientation)
+    
+        return croppedImage
     }
     
 
@@ -302,6 +323,7 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
         captureStage = "reverse"
         self.autoCapture()
     }
+    
     
     
     
