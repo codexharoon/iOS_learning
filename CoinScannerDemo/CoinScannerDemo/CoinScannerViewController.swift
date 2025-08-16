@@ -36,7 +36,7 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
             }
         }
         
-        NotificationCenter.default.addObserver(self, selector: #selector(orientationChanged), name: UIDevice.orientationDidChangeNotification, object: nil)
+//        NotificationCenter.default.addObserver(self, selector: #selector(orientationChanged), name: UIDevice.orientationDidChangeNotification, object: nil)
     }
     
     override func viewDidLoad() {
@@ -108,12 +108,21 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
         let previewLayer = AVCaptureVideoPreviewLayer(session: session)
         previewLayer.frame = cameraView.bounds
         previewLayer.videoGravity = .resizeAspectFill
-//        previewLayer.connection?.videoOrientation = .portrait
+        
+        previewLayer.connection?.videoOrientation = .portrait
         
         cameraView.layer.addSublayer(previewLayer)
         
         let videoOutput = AVCaptureVideoDataOutput()
         videoOutput.setSampleBufferDelegate(self, queue: DispatchQueue(label: "videoqueue"))
+        
+        if let connection = videoOutput.connection(with: .video) {
+            if connection.isVideoMirroringSupported {
+                connection.isVideoMirrored = false
+            }
+            connection.videoOrientation = .portrait
+        }
+
         
         if session.canAddOutput(videoOutput){
             session.addOutput(videoOutput)
@@ -126,20 +135,20 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     
     // circle overlay
     
-    func drawCircleOverlay(){
-        let circleLayer = CAShapeLayer()
-        
-        let radius : CGFloat = 150
-        let center = CGPoint(x: circleOverlay.bounds.midX, y: circleOverlay.bounds.midY)
-        let circlePath = UIBezierPath(arcCenter: center, radius: radius, startAngle: 0, endAngle: CGFloat.pi * 2, clockwise: true)
-        
-        circleLayer.path = circlePath.cgPath
-        circleLayer.strokeColor = UIColor.red.cgColor
-        circleLayer.lineWidth = 2
-        circleLayer.fillColor = UIColor.clear.cgColor
-        
-        circleOverlay.layer.addSublayer(circleLayer)
-    }
+//    func drawCircleOverlay(){
+//        let circleLayer = CAShapeLayer()
+//        
+//        let radius : CGFloat = 150
+//        let center = CGPoint(x: circleOverlay.bounds.midX, y: circleOverlay.bounds.midY)
+//        let circlePath = UIBezierPath(arcCenter: center, radius: radius, startAngle: 0, endAngle: CGFloat.pi * 2, clockwise: true)
+//        
+//        circleLayer.path = circlePath.cgPath
+//        circleLayer.strokeColor = UIColor.red.cgColor
+//        circleLayer.lineWidth = 2
+//        circleLayer.fillColor = UIColor.clear.cgColor
+//        
+//        circleOverlay.layer.addSublayer(circleLayer)
+//    }
     
     
     func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
@@ -149,9 +158,17 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
             
             guard let results = request.results as? [VNRecognizedObjectObservation] else {return}
             
+            let coinObservations = results.filter {
+                    guard let topLabel = $0.labels.first else { return false }
+                print(topLabel)
+                    return topLabel.identifier.lowercased() == "coin" && topLabel.confidence > 0.9
+                }
+            
+//            print(coinObservations)
+            
             DispatchQueue.main.async {
 //                self.drawBoundingBoxes(for: results)
-                self.drawBoundingCircles(for: results)
+                self.drawBoundingCircles(for: coinObservations)
             }
             
         })
@@ -170,36 +187,37 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     }
     
     
-    func drawBoundingBoxes(for observations : [VNRecognizedObjectObservation]){
-        cameraView.layer.sublayers?.removeAll(where: {$0.name == "BoundingBox"})
-        
-        for obs in observations {
-            let boundingBox = obs.boundingBox
-            
-            print(obs.labels)
-            
-            let viewWidth = cameraView.bounds.width
-            let viewHeight = cameraView.bounds.height
-            
-            let rect = CGRect(
-                x: boundingBox.origin.x * viewWidth,
-                y: (1 - boundingBox.origin.y - boundingBox.height) * viewHeight,
-                width: boundingBox.width * viewWidth,
-                height: boundingBox.height * viewHeight
-            )
-            
-            let boxLayer = CAShapeLayer()
-            boxLayer.name = "BoundingBox"
-            boxLayer.frame = rect
-            boxLayer.borderColor = UIColor.yellow.cgColor
-            boxLayer.borderWidth = 2
-            boxLayer.cornerRadius = 4
-            boxLayer.masksToBounds = true
-            
-            cameraView.layer.addSublayer(boxLayer)
-            
-        }
-    }
+//    func drawBoundingBoxes(for observations : [VNRecognizedObjectObservation]){
+//        cameraView.layer.sublayers?.removeAll(where: {$0.name == "BoundingBox"})
+//        
+//        for obs in observations {
+//            let boundingBox = obs.boundingBox
+//            
+//            print(obs.labels)
+//            
+//            let viewWidth = cameraView.bounds.width
+//            let viewHeight = cameraView.bounds.height
+//            
+//            let rect = CGRect(
+//                x: boundingBox.origin.x * viewWidth,
+//                y: (1 - boundingBox.origin.y - boundingBox.height) * viewHeight,
+//                width: boundingBox.width * viewWidth,
+//                height: boundingBox.height * viewHeight
+//            )
+//            
+//            let boxLayer = CAShapeLayer()
+//            boxLayer.name = "BoundingBox"
+//            boxLayer.frame = rect
+//            boxLayer.borderColor = UIColor.yellow.cgColor
+//            boxLayer.borderWidth = 2
+//            boxLayer.cornerRadius = 4
+//            boxLayer.masksToBounds = true
+//            
+//            cameraView.layer.addSublayer(boxLayer)
+//            
+//        }
+//    }
+    
     
     
     func drawBoundingCircles(for observations : [VNRecognizedObjectObservation]){
@@ -210,23 +228,25 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
             
             print(obs.labels)
             
-            let viewWidth = cameraView.bounds.width
-            let viewHeight = cameraView.bounds.height
+            guard let previewLayer = cameraView.layer.sublayers?.first as? AVCaptureVideoPreviewLayer else {return}
             
-            let rect = CGRect(
-                x: boundingBox.origin.x * viewWidth,
-                y: (1 - boundingBox.origin.y - boundingBox.height) * viewHeight,
-                width: boundingBox.width * viewWidth,
-                height: boundingBox.height * viewHeight
-            )
+            // Use layerRectConverted to handle coordinate system properly
+            var rect = previewLayer.layerRectConverted(fromMetadataOutputRect: boundingBox)
             
+            // Fix X-axis mirroring issue - flip the X coordinate
+            rect.origin.x = cameraView.bounds.width - rect.origin.x - rect.width
             
             let center = CGPoint(x: rect.midX, y: rect.midY)
-            let radius = (min(rect.width,rect.height) / 2) * 1.4
+            let radius = (min(rect.width, rect.height) / 2) * 1.3
             
-            
-            let circlePath = UIBezierPath(arcCenter: CGPoint(x: radius, y: radius), radius: radius, startAngle: 0, endAngle: CGFloat.pi * 2, clockwise: true)
-            
+            // Create circle path with center at (0,0) relative to the circle layer
+            let circlePath = UIBezierPath(
+                arcCenter: CGPoint(x: radius, y: radius),
+                radius: radius,
+                startAngle: 0,
+                endAngle: CGFloat.pi * 2,
+                clockwise: true
+            )
             
             let circleLayer = CAShapeLayer()
             circleLayer.name = "BoundingCircle"
@@ -234,8 +254,14 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
             circleLayer.strokeColor = UIColor.yellow.cgColor
             circleLayer.fillColor = UIColor.clear.cgColor
             circleLayer.lineWidth = 3
-            circleLayer.frame = CGRect(x: Int(center.x - radius), y: Int(center.y - radius), width: Int(radius) * 2, height: Int(radius) * 2)
             
+            // Position the circle layer
+            circleLayer.frame = CGRect(
+                x: center.x - radius,
+                y: center.y - radius,
+                width: radius * 2,
+                height: radius * 2
+            )
             
             self.lastDetectedCircleFrame = circleLayer.frame
             
@@ -255,22 +281,24 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
             return
         }
         
-        switch UIDevice.current.orientation{
-            case .landscapeLeft:
-                connection.videoOrientation = .landscapeRight
-                
-            case .landscapeRight:
-                connection.videoOrientation = .landscapeLeft
-                
-            case .portraitUpsideDown:
-                connection.videoOrientation = .portraitUpsideDown
-                
-            case .portrait :
-                connection.videoOrientation = .portrait
-            
-            default:
-                connection.videoOrientation = .portrait
-        }
+        connection.videoOrientation = .portrait
+        
+//        switch UIDevice.current.orientation{
+//            case .landscapeLeft:
+//                connection.videoOrientation = .landscapeRight
+//                
+//            case .landscapeRight:
+//                connection.videoOrientation = .landscapeLeft
+//                
+//            case .portraitUpsideDown:
+//                connection.videoOrientation = .portraitUpsideDown
+//                
+//            case .portrait :
+//                connection.videoOrientation = .portrait
+//            
+//            default:
+//                connection.videoOrientation = .portrait
+//        }
         
         let settings = AVCapturePhotoSettings()
         photoOutput.capturePhoto(with: settings, delegate: self)
@@ -278,82 +306,61 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     
     
     func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: (any Error)?) {
-        
         guard let data = photo.fileDataRepresentation(),
-              let image = UIImage(data: data) else {return}
-        
-        
-        guard let circleFrame = self.lastDetectedCircleFrame else {return}
-        
-        let previewSize = cameraView.bounds.size
-        let imageSize = image.size
-        
-        var scaledCircleFrame : CGRect
-        
-        if UIDevice.current.orientation.isPortrait {
-            let scaleX = imageSize.width / previewSize.width
-            let scaleY = imageSize.height / previewSize.height
-            
-            scaledCircleFrame = CGRect(
-                    x: (circleFrame.origin.y * scaleX) - 40, // move left
-                    y: ((previewSize.width - circleFrame.origin.x - circleFrame.width) * scaleY) - 40, // move up
-                    width: circleFrame.height * scaleX, // widen to recenter
-                    height: circleFrame.width * scaleY  // height adjust
-            )
-        }
-        else {
-            let scaleX = imageSize.width / previewSize.width
-            let scaleY = imageSize.height / previewSize.height
-            
-            scaledCircleFrame = CGRect(
-                x: circleFrame.origin.x * scaleX,
-                y: circleFrame.origin.y * scaleY,
-                width: circleFrame.size.width * scaleX,
-                height: circleFrame.size.height * scaleY
-            )
-        }
-        
-        
-        
-        guard let croppedImage = cropCoinImage(from: image, circleFrame: scaledCircleFrame)
-        else {return}
-        
-        if captureStage == "obverse"{
-            frontImageView.image = croppedImage
-        }
-        else {
-            backImageView.image = croppedImage
-        }
-        
-//        if captureStage == "obverse"{
-//            frontImageView.image = image
-//        }
-//        else {
-//            backImageView.image = image
-//        }
-    }
-    
-    
-    func cropCoinImage(from image : UIImage, circleFrame : CGRect) -> UIImage?{
-        
-        let scale = image.scale
+              let image = UIImage(data: data),
+              let cgImage = image.cgImage,
+              let circleFrame = self.lastDetectedCircleFrame,
+              let previewLayer = cameraView.layer.sublayers?.first as? AVCaptureVideoPreviewLayer
+        else { return }
+
+        // 1. Convert the drawn circle rect (layer coords) → normalized metadata coords
+        let normalizedRect = previewLayer.metadataOutputRectConverted(fromLayerRect: circleFrame)
+
+        // 2. Map normalized rect → actual image pixel coordinates
+        let imageWidth = CGFloat(cgImage.width)
+        let imageHeight = CGFloat(cgImage.height)
         
         let cropRect = CGRect(
-            x: CGFloat(Int(circleFrame.origin.x * scale)),
-            y: circleFrame.origin.y * scale,
-            width: circleFrame.size.width * scale,
-            height: circleFrame.size.height * scale
+            x: normalizedRect.origin.x * imageWidth,
+            y: normalizedRect.origin.y * imageHeight,
+            width: normalizedRect.size.width * imageWidth,
+            height: normalizedRect.size.height * imageHeight
         )
-        
-        
-        guard let cgImage = image.cgImage?.cropping(to: cropRect) else{
-            return nil
+
+        // 3. Crop
+        guard let croppedCG = cgImage.cropping(to: cropRect) else { return }
+        let croppedImage = UIImage(cgImage: croppedCG, scale: image.scale, orientation: image.imageOrientation)
+
+        // 4. Show result
+        if captureStage == "obverse" {
+            frontImageView.image = croppedImage
+        } else {
+            backImageView.image = croppedImage
         }
-        
-        let croppedImage = UIImage(cgImage: cgImage, scale: image.scale,orientation: image.imageOrientation)
-    
-        return croppedImage
     }
+
+        
+        
+//    func cropCoinImage(from image : UIImage, circleFrame : CGRect) -> UIImage?{
+//        
+//        let scale = image.scale
+//        
+//        let cropRect = CGRect(
+//            x: CGFloat(Int(circleFrame.origin.x * scale)),
+//            y: circleFrame.origin.y * scale,
+//            width: circleFrame.size.width * scale,
+//            height: circleFrame.size.height * scale
+//        )
+//        
+//        
+//        guard let cgImage = image.cgImage?.cropping(to: cropRect) else{
+//            return nil
+//        }
+//        
+//        let croppedImage = UIImage(cgImage: cgImage, scale: image.scale,orientation: image.imageOrientation)
+//    
+//        return croppedImage
+//    }
 
     
     // front btn action
@@ -375,30 +382,30 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     
     // change camera orientation
     
-    func updatePreviewLayerOrientation(){
-        guard let connection = (cameraView.layer.sublayers?.first as? AVCaptureVideoPreviewLayer)?.connection else {return}
-        
-        if connection.isVideoOrientationSupported{
-            switch UIDevice.current.orientation{
-                case .landscapeLeft :
-                    connection.videoOrientation = .landscapeRight // ipad camera is mirrored
-                    
-                case .landscapeRight :
-                    connection.videoOrientation = .landscapeLeft
-                
-                case .portraitUpsideDown :
-                    connection.videoOrientation = .portraitUpsideDown
-                    
-                default :
-                    connection.videoOrientation = .portrait
-            }
-        }
-    }
-    
-    
-    @objc func orientationChanged(){
-        updatePreviewLayerOrientation()
-    }
+//    func updatePreviewLayerOrientation(){
+//        guard let connection = (cameraView.layer.sublayers?.first as? AVCaptureVideoPreviewLayer)?.connection else {return}
+//        
+//        if connection.isVideoOrientationSupported{
+//            switch UIDevice.current.orientation{
+//                case .landscapeLeft :
+//                    connection.videoOrientation = .landscapeRight // ipad camera is mirrored
+//                    
+//                case .landscapeRight :
+//                    connection.videoOrientation = .landscapeLeft
+//                
+//                case .portraitUpsideDown :
+//                    connection.videoOrientation = .portraitUpsideDown
+//                    
+//                default :
+//                    connection.videoOrientation = .portrait
+//            }
+//        }
+//    }
+//    
+//    
+//    @objc func orientationChanged(){
+//        updatePreviewLayerOrientation()
+//    }
     
     
 }
