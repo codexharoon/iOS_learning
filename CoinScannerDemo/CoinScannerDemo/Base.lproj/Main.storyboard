@@ -177,16 +177,32 @@
             </objects>
             <point key="canvasLocation" x="1244" y="6"/>
         </scene>
-        <!--View Controller-->
+        <!--Analyze Coin View Controller-->
         <scene sceneID="Hmg-xQ-7hu">
             <objects>
-                <viewController id="pJo-HW-aFA" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="AnalyzeCoinViewController" id="pJo-HW-aFA" customClass="AnalyzeCoinViewController" customModule="CoinScannerDemo" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="xwr-fx-qU4">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="LdV-Z3-AGS">
+                                <rect key="frame" x="16" y="326" width="361" height="200"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="200" id="7Ms-Lm-XEv"/>
+                                </constraints>
+                            </imageView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="KrP-dT-9Mj"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="LdV-Z3-AGS" firstAttribute="centerY" secondItem="xwr-fx-qU4" secondAttribute="centerY" id="6uN-Gu-Zuc"/>
+                            <constraint firstItem="KrP-dT-9Mj" firstAttribute="trailing" secondItem="LdV-Z3-AGS" secondAttribute="trailing" constant="16" id="aTa-TF-YJ7"/>
+                            <constraint firstItem="LdV-Z3-AGS" firstAttribute="leading" secondItem="KrP-dT-9Mj" secondAttribute="leading" constant="16" id="ndf-zR-dbQ"/>
+                        </constraints>
                     </view>
+                    <connections>
+                        <outlet property="mergedImageView" destination="LdV-Z3-AGS" id="Qis-bR-d8e"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Lfe-V0-wmT" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
