@@ -12,6 +12,8 @@ import CoreML
 
 class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampleBufferDelegate, AVCapturePhotoCaptureDelegate {
 
+    @IBOutlet weak var nextBtn: UIButton!
+    
     @IBOutlet weak var cameraView: UIView!
     @IBOutlet weak var circleOverlay:
     UIImageView!
@@ -187,38 +189,7 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     }
     
     
-//    func drawBoundingBoxes(for observations : [VNRecognizedObjectObservation]){
-//        cameraView.layer.sublayers?.removeAll(where: {$0.name == "BoundingBox"})
-//        
-//        for obs in observations {
-//            let boundingBox = obs.boundingBox
-//            
-//            print(obs.labels)
-//            
-//            let viewWidth = cameraView.bounds.width
-//            let viewHeight = cameraView.bounds.height
-//            
-//            let rect = CGRect(
-//                x: boundingBox.origin.x * viewWidth,
-//                y: (1 - boundingBox.origin.y - boundingBox.height) * viewHeight,
-//                width: boundingBox.width * viewWidth,
-//                height: boundingBox.height * viewHeight
-//            )
-//            
-//            let boxLayer = CAShapeLayer()
-//            boxLayer.name = "BoundingBox"
-//            boxLayer.frame = rect
-//            boxLayer.borderColor = UIColor.yellow.cgColor
-//            boxLayer.borderWidth = 2
-//            boxLayer.cornerRadius = 4
-//            boxLayer.masksToBounds = true
-//            
-//            cameraView.layer.addSublayer(boxLayer)
-//            
-//        }
-//    }
-    
-    
+    // draw circle over the coin
     
     func drawBoundingCircles(for observations : [VNRecognizedObjectObservation]){
         cameraView.layer.sublayers?.removeAll(where: {$0.name == "BoundingCircle"})
@@ -271,7 +242,7 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     
     
     
-    // capture photo
+    // capture photo on button tap
     
     func autoCapture(){
         
@@ -304,6 +275,8 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
         photoOutput.capturePhoto(with: settings, delegate: self)
     }
     
+    
+    // process photo after capture
     
     func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: (any Error)?) {
         guard let data = photo.fileDataRepresentation(),
@@ -339,29 +312,6 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
         }
     }
 
-        
-        
-//    func cropCoinImage(from image : UIImage, circleFrame : CGRect) -> UIImage?{
-//        
-//        let scale = image.scale
-//        
-//        let cropRect = CGRect(
-//            x: CGFloat(Int(circleFrame.origin.x * scale)),
-//            y: circleFrame.origin.y * scale,
-//            width: circleFrame.size.width * scale,
-//            height: circleFrame.size.height * scale
-//        )
-//        
-//        
-//        guard let cgImage = image.cgImage?.cropping(to: cropRect) else{
-//            return nil
-//        }
-//        
-//        let croppedImage = UIImage(cgImage: cgImage, scale: image.scale,orientation: image.imageOrientation)
-//    
-//        return croppedImage
-//    }
-
     
     // front btn action
     
@@ -378,9 +328,18 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     }
     
     
+    // next btn action
     
     
-    // change camera orientation
+    @IBAction func nextBtnAction(_ sender: Any) {
+    }
+    
+    
+    
+    
+    
+    
+    // change camera orientation acc to screen orientation
     
 //    func updatePreviewLayerOrientation(){
 //        guard let connection = (cameraView.layer.sublayers?.first as? AVCaptureVideoPreviewLayer)?.connection else {return}
