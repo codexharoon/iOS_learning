@@ -189,7 +189,6 @@ class AnalyzeCoinViewController: UIViewController {
                         }
                         else {
                             DispatchQueue.main.async {
-                                self.activityIndicator.stopAnimating()
                                 self.showAlert()
                             }
                         }
@@ -200,13 +199,11 @@ class AnalyzeCoinViewController: UIViewController {
                             print(analyzeCoinFailureModelResult)
                             
                             DispatchQueue.main.async{
-                                self.activityIndicator.stopAnimating()
                                 self.showAlert(mesage: analyzeCoinFailureModelResult.analysis.rawResponse)
                             }
                         }
                         else {
                             DispatchQueue.main.async {
-                                self.activityIndicator.stopAnimating()
                                 self.showAlert()
                             }
                         }
@@ -215,23 +212,52 @@ class AnalyzeCoinViewController: UIViewController {
                 case .failure(let error):
                     if let urlError = error.underlyingError as? URLError{
                         switch urlError.code {
-                            case .notConnectedToInternet:
-                                DispatchQueue.main.async {
-                                    self.showAlert(title: "No Internet",mesage: "Check your internet connection!")
-                                }
-                            
-                            case .timedOut:
-                                DispatchQueue.main.async{
-                                    self.showAlert(title: "Request Timeout",mesage: "Check your internet connection!")
-                                }
-                            
-                            default:
-                                print("error",error.localizedDescription)
-                                DispatchQueue.main.async {
-                                    self.showAlert(title: "Something went wrong",mesage: "Internal Server error...")
-                                }
+                        case .notConnectedToInternet:
+                            DispatchQueue.main.async {
+                                self.showAlert(title: "No Internet",mesage: "Check your internet connection!")
+                            }
+                        
+                        case .timedOut:
+                            DispatchQueue.main.async{
+                                self.showAlert(title: "Request Timeout",mesage: "Check your internet connection!")
+                            }
+                        
+                        case .cannotFindHost, .cannotConnectToHost:
+                            DispatchQueue.main.async{
+                                self.showAlert(title: "Host unreachable",mesage: "Something went wrong...")
+                            }
+                        
+                        default:
+                            print("error",error.localizedDescription)
+                            DispatchQueue.main.async {
+                                self.showAlert(title: "Something went wrong",mesage: "unable to reach to the server...")
+                            }
                         }
                     }
+                
+                else if let httpStatusCode = response.response?.statusCode{
+                    print(httpStatusCode)
+                    switch httpStatusCode{
+                    case 400:
+                        DispatchQueue.main.async {
+                            self.showAlert(mesage: "Bad Request")
+                        }
+                    case 401:
+                        DispatchQueue.main.async {
+                            self.showAlert(mesage: "Unauthorized attempt")
+                        }
+                    case 404:
+                        DispatchQueue.main.async {
+                            self.showAlert(mesage: "Not found")
+                        }
+                    case 500..<599:
+                        DispatchQueue.main.async {
+                            self.showAlert(mesage: "unable to reach to the server...")
+                        }
+                    default:
+                        print(httpStatusCode)
+                    }
+                }
             }
             
         }
