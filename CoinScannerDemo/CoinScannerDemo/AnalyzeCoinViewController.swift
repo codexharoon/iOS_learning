@@ -14,12 +14,24 @@ class AnalyzeCoinViewController: UIViewController {
     
     var mergedImage : UIImage?
     
+    var activityIndicator : UIActivityIndicatorView!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
         
         self.mergedImageView.image = self.mergedImage
+        
+        // loading
+        activityIndicator = UIActivityIndicatorView()
+        activityIndicator.color = .blue
+        activityIndicator.center = self.view.center
+        activityIndicator.style = .large
+        activityIndicator.hidesWhenStopped = true
+        
+        self.view.addSubview(activityIndicator)
+        self.view.bringSubviewToFront(activityIndicator)
         
         
         // api call
@@ -30,6 +42,8 @@ class AnalyzeCoinViewController: UIViewController {
     // api call
     
     func analyzeCoin(){
+        activityIndicator.startAnimating()
+        
         guard let url = URL(string: "https://api-uqm7bmjpbq-uc.a.run.app/coin/analyze-coin") else{
                 print("url error")
             return
@@ -63,10 +77,17 @@ class AnalyzeCoinViewController: UIViewController {
             
             if let err = error {
                 print("api error",err.localizedDescription)
+                
+                self.activityIndicator.stopAnimating()
+                return
             }
             
-            if let httpRes = response as? HTTPURLResponse{
-                print("status code: ",httpRes.statusCode)
+            guard let httpRes = response as? HTTPURLResponse, httpRes.statusCode == 200 else{
+                DispatchQueue.main.async {
+                    self.activityIndicator.stopAnimating()
+                    self.showAlert(mesage: "Internal Server error")
+                }
+                return
             }
             
             guard let data = data else {return}
@@ -74,16 +95,18 @@ class AnalyzeCoinViewController: UIViewController {
             let decoder = JSONDecoder()
             
             if let analyzeCoinResult = try? decoder.decode(AnalyzeCoinModel.self, from: data){
-            
+                
                 if analyzeCoinResult.success{
                     print(analyzeCoinResult)
                     
                     DispatchQueue.main.async {
-                        self.showAlert(title: analyzeCoinResult.analysis.country,mesage: analyzeCoinResult.analysis.coinType)
+                        self.activityIndicator.stopAnimating()
+                        self.showAlert(title: analyzeCoinResult.analysis.country,mesage: analyzeCoinResult.analysis.history)
                     }
                 }
                 else {
                     DispatchQueue.main.async {
+                        self.activityIndicator.stopAnimating()
                         self.showAlert()
                     }
                 }
@@ -95,11 +118,13 @@ class AnalyzeCoinViewController: UIViewController {
                     print(analyzeCoinFailureResult)
                     
                     DispatchQueue.main.async{
+                        self.activityIndicator.stopAnimating()
                         self.showAlert(mesage: analyzeCoinFailureResult.analysis.rawResponse)
                     }
                 }
                 else {
                     DispatchQueue.main.async {
+                        self.activityIndicator.stopAnimating()
                         self.showAlert()
                     }
                 }
@@ -114,6 +139,7 @@ class AnalyzeCoinViewController: UIViewController {
                 }
                 
                 DispatchQueue.main.async {
+                    self.activityIndicator.stopAnimating()
                     self.showAlert()
                 }
             }
