@@ -10,7 +10,7 @@ import Foundation
 struct AnalyzeCoinModel: Codable {
     let success: Bool
     let analysis: Analysis
-    let timestamp: Date
+    let timestamp: String
 
     enum CodingKeys: String, CodingKey {
         case success
