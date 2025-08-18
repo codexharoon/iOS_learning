@@ -6,8 +6,15 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		D84B68A736FE6B52A7587560 /* Pods_CoinScannerDemo.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C5DCF5BA8D786A49938D0F43 /* Pods_CoinScannerDemo.framework */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
+		8B6DA99AC8D5534AB10831AC /* Pods-CoinScannerDemo.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-CoinScannerDemo.debug.xcconfig"; path = "Target Support Files/Pods-CoinScannerDemo/Pods-CoinScannerDemo.debug.xcconfig"; sourceTree = "<group>"; };
 		BED389432E476CF2009B0B50 /* CoinScannerDemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CoinScannerDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C5DCF5BA8D786A49938D0F43 /* Pods_CoinScannerDemo.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_CoinScannerDemo.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		E1B95DBE10BC65F539EAD0FA /* Pods-CoinScannerDemo.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-CoinScannerDemo.release.xcconfig"; path = "Target Support Files/Pods-CoinScannerDemo/Pods-CoinScannerDemo.release.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -36,17 +43,29 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D84B68A736FE6B52A7587560 /* Pods_CoinScannerDemo.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		275DDE02FC860283C88C2E59 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				8B6DA99AC8D5534AB10831AC /* Pods-CoinScannerDemo.debug.xcconfig */,
+				E1B95DBE10BC65F539EAD0FA /* Pods-CoinScannerDemo.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
 		BED3893A2E476CF2009B0B50 = {
 			isa = PBXGroup;
 			children = (
 				BED389452E476CF2009B0B50 /* CoinScannerDemo */,
 				BED389442E476CF2009B0B50 /* Products */,
+				275DDE02FC860283C88C2E59 /* Pods */,
+				F6377555AA86C3CDBD1F6921 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -58,6 +77,14 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		F6377555AA86C3CDBD1F6921 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				C5DCF5BA8D786A49938D0F43 /* Pods_CoinScannerDemo.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -65,9 +92,11 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = BED389592E476CF3009B0B50 /* Build configuration list for PBXNativeTarget "CoinScannerDemo" */;
 			buildPhases = (
+				A4EDA50B221F4834BEFBF0BA /* [CP] Check Pods Manifest.lock */,
 				BED3893F2E476CF2009B0B50 /* Sources */,
 				BED389402E476CF2009B0B50 /* Frameworks */,
 				BED389412E476CF2009B0B50 /* Resources */,
+				E287EA750DCA9184C0AFEDB1 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -77,8 +106,6 @@
 				BED389452E476CF2009B0B50 /* CoinScannerDemo */,
 			);
 			name = CoinScannerDemo;
-			packageProductDependencies = (
-			);
 			productName = CoinScannerDemo;
 			productReference = BED389432E476CF2009B0B50 /* CoinScannerDemo.app */;
 			productType = "com.apple.product-type.application";
@@ -127,6 +154,52 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		A4EDA50B221F4834BEFBF0BA /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-CoinScannerDemo-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		E287EA750DCA9184C0AFEDB1 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-CoinScannerDemo/Pods-CoinScannerDemo-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			inputPaths = (
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-CoinScannerDemo/Pods-CoinScannerDemo-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-CoinScannerDemo/Pods-CoinScannerDemo-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		BED3893F2E476CF2009B0B50 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -140,6 +213,7 @@
 /* Begin XCBuildConfiguration section */
 		BED3895A2E476CF3009B0B50 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 8B6DA99AC8D5534AB10831AC /* Pods-CoinScannerDemo.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -169,6 +243,7 @@
 		};
 		BED3895B2E476CF3009B0B50 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = E1B95DBE10BC65F539EAD0FA /* Pods-CoinScannerDemo.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -234,7 +309,7 @@
 				DEVELOPMENT_TEAM = K3P8KQTLAX;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -298,7 +373,7 @@
 				DEVELOPMENT_TEAM = K3P8KQTLAX;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;

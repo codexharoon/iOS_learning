@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import Alamofire
 
 class AnalyzeCoinViewController: UIViewController {
     
@@ -35,7 +36,9 @@ class AnalyzeCoinViewController: UIViewController {
         
         
         // api call
-        self.analyzeCoin()
+//        self.analyzeCoin()
+        
+        analyzeCoinAF()
     }
     
     
@@ -148,6 +151,90 @@ class AnalyzeCoinViewController: UIViewController {
         }
         
         task.resume()
+    }
+    
+    
+    
+    func analyzeCoinAF(){
+        activityIndicator.startAnimating()
+        
+        let url = "https://api-uqm7bmjpbq-uc.a.run.app/coin/analyze-coin"
+        
+        guard let imageData = self.mergedImage?.jpegData(compressionQuality: 0.4) else {
+            print("no image data")
+            return
+        }
+        
+        AF.upload(multipartFormData: {formData in
+            formData.append(imageData, withName: "image",fileName: "coin.jpeg",mimeType: "image/jpeg")
+            
+        }, to: url)
+        .validate(statusCode: 200..<300)
+        .responseDecodable(of : Either<AnalyzeCoinModel,AnalyzeCoinFailureModel>.self){
+            response in
+            
+            self.activityIndicator.stopAnimating()
+            
+            switch response.result {
+                case .success(let result):
+                    if let analyzeCoinResult = result.asFirst{
+                        
+                        if analyzeCoinResult.success{
+                            print(analyzeCoinResult)
+                            
+                            DispatchQueue.main.async {
+                                self.activityIndicator.stopAnimating()
+                                self.showAlert(title: analyzeCoinResult.analysis.country,mesage: analyzeCoinResult.analysis.history)
+                            }
+                        }
+                        else {
+                            DispatchQueue.main.async {
+                                self.activityIndicator.stopAnimating()
+                                self.showAlert()
+                            }
+                        }
+                    }
+                    else if let analyzeCoinFailureModelResult = result.asSecond{
+                        
+                        if analyzeCoinFailureModelResult.success{
+                            print(analyzeCoinFailureModelResult)
+                            
+                            DispatchQueue.main.async{
+                                self.activityIndicator.stopAnimating()
+                                self.showAlert(mesage: analyzeCoinFailureModelResult.analysis.rawResponse)
+                            }
+                        }
+                        else {
+                            DispatchQueue.main.async {
+                                self.activityIndicator.stopAnimating()
+                                self.showAlert()
+                            }
+                        }
+                    }
+                
+                case .failure(let error):
+                    if let urlError = error.underlyingError as? URLError{
+                        switch urlError.code {
+                            case .notConnectedToInternet:
+                                DispatchQueue.main.async {
+                                    self.showAlert(title: "No Internet",mesage: "Check your internet connection!")
+                                }
+                            
+                            case .timedOut:
+                                DispatchQueue.main.async{
+                                    self.showAlert(title: "Request Timeout",mesage: "Check your internet connection!")
+                                }
+                            
+                            default:
+                                print("error",error.localizedDescription)
+                                DispatchQueue.main.async {
+                                    self.showAlert(title: "Something went wrong",mesage: "Internal Server error...")
+                                }
+                        }
+                    }
+            }
+            
+        }
     }
     
     
