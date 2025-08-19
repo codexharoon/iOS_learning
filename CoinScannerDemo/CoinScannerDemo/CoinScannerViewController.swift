@@ -353,22 +353,22 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     
     func mergeImagesSideBySide(frontImage : UIImage, backImage : UIImage, sapcing : CGFloat = 10) -> UIImage?{
         let totalWidth = frontImage.size.width + backImage.size.width + sapcing
-        let maxHeight = max(frontImage.size.height, backImage.size.height)
+        let minHeight = min(frontImage.size.height, backImage.size.height)
         
-        let size = CGSize(width: totalWidth, height: maxHeight)
+        let size = CGSize(width: totalWidth, height: minHeight)
         
         UIGraphicsBeginImageContextWithOptions(size, false, 0.0)
         
         frontImage.draw(in: CGRect(
             x: 0,
-            y: (maxHeight - frontImage.size.height) / 2,
+            y: 0,
             width: frontImage.size.width,
             height: frontImage.size.height)
         )
         
         backImage.draw(in: CGRect(
             x: frontImage.size.width + sapcing,
-            y: (maxHeight - backImage.size.height) / 2,
+            y: 0,
             width: backImage.size.width,
             height: backImage.size.height)
         )
