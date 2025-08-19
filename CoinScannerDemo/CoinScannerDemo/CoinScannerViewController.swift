@@ -29,6 +29,12 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     
     var lastDetectedCircleFrame : CGRect?
     
+    
+    @IBOutlet weak var captureBtn: UIButton!
+    
+    var frontImageRemoveBtn: UIButton!
+    var backImageRemoveBtn: UIButton!
+    
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
@@ -43,13 +49,33 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
         // Do any additional setup after loading the view.
         
         setupCamera()
 //        drawCircleOverlay()
         setupCoinDetectionMini()
 //        setupCoinDetectionModel()
+        
+        
+        // capture btn
+        
+        self.captureBtn.layer.cornerRadius = self.captureBtn.frame.height / 2
+        self.captureBtn.layer.masksToBounds = true
+        
+        // image selectable
+        
+        let frontImageTap = UITapGestureRecognizer(target: self, action: #selector(handleFrontImageTap))
+        
+        frontImageView.addGestureRecognizer(frontImageTap)
+        frontImageView.isUserInteractionEnabled = true
+        
+        
+        let backImageTap = UITapGestureRecognizer(target: self, action: #selector(handleBackImageTap))
+        
+        backImageView.addGestureRecognizer(backImageTap)
+        backImageView.isUserInteractionEnabled = true
+        
+        self.selectFrontImage()
     }
     
     override func viewDidLayoutSubviews() {
@@ -307,23 +333,22 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
         // 4. Show result
         if captureStage == "obverse" {
             frontImageView.image = croppedImage
+            
+            self.setupFrontImageRemoveButton()
+            self.selectBackImage()
         } else {
             backImageView.image = croppedImage
+            
+            self.setupBackIMageRemoveButton()
+            self.selectFrontImage()
         }
     }
-
     
-    // front btn action
     
-    @IBAction func captureFrontBtnAction(_ sender: Any) {
-        captureStage = "obverse"
-        self.autoCapture()
-    }
+    // capture btn
     
-    // back btn action
     
-    @IBAction func captureBackBtnAction(_ sender: Any) {
-        captureStage = "reverse"
+    @IBAction func captureBtnAction(_ sender: Any) {
         self.autoCapture()
     }
     
@@ -378,6 +403,101 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
         UIGraphicsEndImageContext()
         
         return mergedImage
+    }
+    
+    
+    
+    // handle image select tap
+    
+    @objc func handleFrontImageTap(){
+        self.selectFrontImage()
+    }
+    
+    @objc func handleBackImageTap(){
+        self.selectBackImage()
+    }
+    
+    
+    func selectFrontImage(){
+        DispatchQueue.main.async{
+            self.frontImageView.layer.borderColor = UIColor.yellow.cgColor
+            self.frontImageView.layer.borderWidth = 3
+            self.frontImageView.layer.cornerRadius = 10
+            
+            self.captureStage = "obverse"
+            
+            self.backImageView.layer.borderColor = UIColor.clear.cgColor
+            self.backImageView.layer.borderWidth = 0
+            self.backImageView.layer.cornerRadius = 0
+        }
+    }
+    
+    
+    func selectBackImage(){
+        DispatchQueue.main.async{
+            self.backImageView.layer.borderColor = UIColor.yellow.cgColor
+            self.backImageView.layer.borderWidth = 3
+            self.backImageView.layer.cornerRadius = 10
+            
+            self.captureStage = "reverse"
+            
+            self.frontImageView.layer.borderColor = UIColor.clear.cgColor
+            self.frontImageView.layer.borderWidth = 0
+            self.frontImageView.layer.cornerRadius = 0
+        }
+    }
+    
+    
+    func setupFrontImageRemoveButton(){
+        frontImageRemoveBtn = UIButton(type: .system)
+        
+        frontImageRemoveBtn.translatesAutoresizingMaskIntoConstraints = false
+        frontImageRemoveBtn.setImage(UIImage(systemName: "xmark.circle.fill"), for: .normal)
+        frontImageRemoveBtn.tintColor = .white
+        frontImageRemoveBtn.backgroundColor = .black.withAlphaComponent(0.6)
+        frontImageRemoveBtn.layer.cornerRadius = 10
+        frontImageRemoveBtn.addTarget(self, action: #selector(frontImageRemoveButtonTapped), for: .touchUpInside)
+        view.addSubview(frontImageRemoveBtn)
+        
+        
+        NSLayoutConstraint.activate([
+            frontImageRemoveBtn.widthAnchor.constraint(equalToConstant: 20),
+            frontImageRemoveBtn.heightAnchor.constraint(equalToConstant: 20),
+            frontImageRemoveBtn.topAnchor.constraint(equalTo: frontImageView.topAnchor, constant: 5),
+            frontImageRemoveBtn.trailingAnchor.constraint(equalTo: frontImageView.trailingAnchor, constant: -5)
+        ])
+    }
+    
+    @objc func frontImageRemoveButtonTapped(){
+        self.frontImageView.image = UIImage(systemName: "photo.badge.plus.fill")
+        self.frontImageRemoveBtn.removeFromSuperview()
+    }
+    
+    
+    
+    func setupBackIMageRemoveButton(){
+        backImageRemoveBtn = UIButton(type: .system)
+        
+        backImageRemoveBtn.translatesAutoresizingMaskIntoConstraints = false
+        backImageRemoveBtn.setImage(UIImage(systemName: "xmark.circle.fill"), for: .normal)
+        backImageRemoveBtn.tintColor = .white
+        backImageRemoveBtn.backgroundColor = .black.withAlphaComponent(0.6)
+        backImageView.layer.cornerRadius = 10
+        backImageRemoveBtn.addTarget(self, action: #selector(backImageRemoveButtonTapped), for: .touchUpInside)
+        view.addSubview(backImageRemoveBtn)
+        
+        
+        NSLayoutConstraint.activate([
+            backImageRemoveBtn.widthAnchor.constraint(equalToConstant: 20),
+            backImageRemoveBtn.heightAnchor.constraint(equalToConstant: 20),
+            backImageRemoveBtn.topAnchor.constraint(equalTo: backImageView.topAnchor, constant: 5),
+            backImageRemoveBtn.trailingAnchor.constraint(equalTo: backImageView.trailingAnchor, constant: -5)
+        ])
+    }
+    
+    @objc func backImageRemoveButtonTapped(){
+        self.backImageView.image = UIImage(systemName: "photo.badge.plus.fill")
+        self.backImageRemoveBtn.removeFromSuperview()
     }
     
     
