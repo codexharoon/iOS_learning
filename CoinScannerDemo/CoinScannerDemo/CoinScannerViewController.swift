@@ -62,6 +62,14 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
         self.captureBtn.layer.cornerRadius = self.captureBtn.frame.height / 2
         self.captureBtn.layer.masksToBounds = true
         
+        
+        // next btn
+        
+        self.nextBtn.layer.borderColor = UIColor.yellow.cgColor
+        self.nextBtn.layer.borderWidth = 3
+        self.nextBtn.layer.cornerRadius = self.nextBtn.frame.height / 2
+        self.nextBtn.layer.masksToBounds = true
+        
         // image selectable
         
         let frontImageTap = UITapGestureRecognizer(target: self, action: #selector(handleFrontImageTap))
