@@ -135,6 +135,7 @@
                                         </buttonConfiguration>
                                         <connections>
                                             <action selector="nextBtnAction:" destination="pmW-U8-xDA" eventType="touchUpInside" id="s8F-nZ-8X8"/>
+                                            <action selector="resetBtnAction:" destination="pmW-U8-xDA" eventType="touchUpInside" id="SA8-L8-clk"/>
                                         </connections>
                                     </button>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="b4g-Dz-xb3">
@@ -181,10 +182,12 @@
                     </view>
                     <connections>
                         <outlet property="backImageView" destination="Lhr-V4-1ux" id="Eja-6v-2ll"/>
+                        <outlet property="cameraBtnView" destination="qlV-1r-rAG" id="vCZ-cj-Olz"/>
                         <outlet property="cameraView" destination="Gc2-rt-549" id="X2K-si-VjF"/>
                         <outlet property="captureBtn" destination="b4g-Dz-xb3" id="IAB-so-qPD"/>
                         <outlet property="frontImageView" destination="1Ve-vA-dlj" id="WVX-Mr-MoB"/>
                         <outlet property="nextBtn" destination="KBU-x6-58n" id="DTr-v7-IUh"/>
+                        <outlet property="resetBtn" destination="VIf-Gg-sqk" id="KLQ-qG-joa"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="mAr-iG-aw2" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>

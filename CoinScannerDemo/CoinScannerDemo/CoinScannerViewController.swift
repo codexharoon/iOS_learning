@@ -15,8 +15,8 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     @IBOutlet weak var nextBtn: UIButton!
     
     @IBOutlet weak var cameraView: UIView!
-    @IBOutlet weak var circleOverlay:
-    UIImageView!
+//    @IBOutlet weak var circleOverlay:
+//    UIImageView!
     
     @IBOutlet weak var frontImageView: UIImageView!
     @IBOutlet weak var backImageView: UIImageView!
@@ -29,8 +29,11 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     
     var lastDetectedCircleFrame : CGRect?
     
-    
     @IBOutlet weak var captureBtn: UIButton!
+    
+    @IBOutlet weak var resetBtn: UIButton!
+    
+    @IBOutlet weak var cameraBtnView: UIView!
     
     var frontImageRemoveBtn: UIButton!
     var backImageRemoveBtn: UIButton!
@@ -57,6 +60,16 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
 //        setupCoinDetectionModel()
         
         
+        // camera btn view
+        
+//        self.cameraBtnView.clipsToBounds = true
+        self.cameraBtnView.layer.cornerRadius = 35
+        self.cameraBtnView.layer.maskedCorners = [
+            .layerMinXMinYCorner,
+            .layerMaxXMinYCorner
+        ]
+        
+        
         // capture btn
         
         self.captureBtn.layer.cornerRadius = self.captureBtn.frame.height / 2
@@ -65,10 +78,18 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
         
         // next btn
         
-        self.nextBtn.layer.borderColor = UIColor.yellow.cgColor
+        self.nextBtn.layer.borderColor = UIColor.button.cgColor
         self.nextBtn.layer.borderWidth = 3
         self.nextBtn.layer.cornerRadius = self.nextBtn.frame.height / 2
         self.nextBtn.layer.masksToBounds = true
+    
+        
+        // reset btn
+        
+        self.resetBtn.layer.borderColor = #colorLiteral(red: 1, green: 0.7176470588, blue: 0.01176470588, alpha: 1)
+        self.resetBtn.layer.borderWidth = 3
+        self.resetBtn.layer.cornerRadius = self.resetBtn.frame.height / 2
+        self.resetBtn.layer.masksToBounds = true
         
         // image selectable
         
@@ -413,6 +434,12 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
         return mergedImage
     }
     
+    
+    // reset btn
+    
+    
+    @IBAction func resetBtnAction(_ sender: Any) {
+    }
     
     
     // handle image select tap
