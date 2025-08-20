@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="pmW-U8-xDA">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="cpK-X2-8yn">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
@@ -207,6 +207,105 @@
             </objects>
             <point key="canvasLocation" x="1243.5114503816794" y="5.6338028169014089"/>
         </scene>
+        <!--Coin Info View Controller-->
+        <scene sceneID="Pi0-gV-UKF">
+            <objects>
+                <viewController storyboardIdentifier="CoinInfoViewController" id="cpK-X2-8yn" customClass="CoinInfoViewController" customModule="CoinScannerDemo" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="mzG-Ak-fzf">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="250-wZ-5ym">
+                                <rect key="frame" x="20" y="118" width="353" height="150"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="150" id="wya-7c-ya0"/>
+                                </constraints>
+                            </imageView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rOK-Qo-4fz">
+                                <rect key="frame" x="0.0" y="722" width="393" height="130"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ktj-1l-zdS">
+                                        <rect key="frame" x="20" y="30" width="180" height="50"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="50" id="23S-uQ-6NC"/>
+                                            <constraint firstAttribute="width" constant="180" id="ay9-TL-gZi"/>
+                                        </constraints>
+                                        <color key="tintColor" name="ButtonColor"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" image="search-interface-symbol (1) 7 (1)" title="Collect it" imagePadding="40">
+                                            <color key="baseBackgroundColor" name="ButtonColor"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="collectBtnAction:" destination="cpK-X2-8yn" eventType="touchUpInside" id="bzN-I1-B1s"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="NYJ-Os-duY">
+                                        <rect key="frame" x="323" y="30" width="50" height="50"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="50" id="KgQ-Bg-onj"/>
+                                            <constraint firstAttribute="width" constant="50" id="dqm-3H-h8e"/>
+                                        </constraints>
+                                        <color key="tintColor" name="SecondaryColor"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" image="search-interface-symbol (1) 8">
+                                            <color key="baseBackgroundColor" name="SecondaryColor"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="shareBtnAction:" destination="cpK-X2-8yn" eventType="touchUpInside" id="0pR-fH-cy4"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gIG-01-RPn">
+                                        <rect key="frame" x="258" y="30" width="50" height="50"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="50" id="NzB-kC-SlC"/>
+                                            <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="50" id="gNS-uu-JfT"/>
+                                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="50" id="uNY-DM-6ws"/>
+                                            <constraint firstAttribute="width" constant="50" id="ya5-6j-fXm"/>
+                                        </constraints>
+                                        <color key="tintColor" name="SecondaryColor"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" image="search-interface-symbol (1) 8 (1)">
+                                            <color key="baseBackgroundColor" name="SecondaryColor"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="docBtnAction:" destination="cpK-X2-8yn" eventType="touchUpInside" id="rWF-Mf-J4b"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <color key="backgroundColor" name="SecondaryColor"/>
+                                <constraints>
+                                    <constraint firstItem="ktj-1l-zdS" firstAttribute="leading" secondItem="rOK-Qo-4fz" secondAttribute="leading" constant="20" id="1vA-K3-T0b"/>
+                                    <constraint firstItem="gIG-01-RPn" firstAttribute="top" secondItem="rOK-Qo-4fz" secondAttribute="top" constant="30" id="OOp-6B-xj1"/>
+                                    <constraint firstItem="NYJ-Os-duY" firstAttribute="top" secondItem="rOK-Qo-4fz" secondAttribute="top" constant="30" id="PFg-vS-h4r"/>
+                                    <constraint firstAttribute="height" constant="130" id="Rf1-QG-TYC"/>
+                                    <constraint firstItem="NYJ-Os-duY" firstAttribute="leading" secondItem="gIG-01-RPn" secondAttribute="trailing" constant="15" id="Y1E-ZS-QYm"/>
+                                    <constraint firstItem="ktj-1l-zdS" firstAttribute="top" secondItem="rOK-Qo-4fz" secondAttribute="top" constant="30" id="nDv-9Q-sSp"/>
+                                    <constraint firstAttribute="trailing" secondItem="NYJ-Os-duY" secondAttribute="trailing" constant="20" id="nNC-eb-mzu"/>
+                                </constraints>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="gcG-si-sKj"/>
+                        <color key="backgroundColor" name="PrimaryColor"/>
+                        <constraints>
+                            <constraint firstAttribute="bottom" secondItem="rOK-Qo-4fz" secondAttribute="bottom" id="01O-er-AgS"/>
+                            <constraint firstItem="250-wZ-5ym" firstAttribute="leading" secondItem="gcG-si-sKj" secondAttribute="leading" constant="20" id="12b-MN-rRs"/>
+                            <constraint firstItem="rOK-Qo-4fz" firstAttribute="leading" secondItem="gcG-si-sKj" secondAttribute="leading" id="Qw9-8m-Ep9"/>
+                            <constraint firstItem="rOK-Qo-4fz" firstAttribute="trailing" secondItem="gcG-si-sKj" secondAttribute="trailing" id="fYQ-MJ-EUK"/>
+                            <constraint firstItem="250-wZ-5ym" firstAttribute="top" secondItem="gcG-si-sKj" secondAttribute="top" id="nda-I3-Bjr"/>
+                            <constraint firstItem="gcG-si-sKj" firstAttribute="trailing" secondItem="250-wZ-5ym" secondAttribute="trailing" constant="20" id="vfF-lR-fsf"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="coinInfoBtnView" destination="rOK-Qo-4fz" id="2Sa-vt-WOP"/>
+                        <outlet property="collectBtn" destination="ktj-1l-zdS" id="tqd-xF-PdE"/>
+                        <outlet property="docBtn" destination="gIG-01-RPn" id="f4U-uV-dgg"/>
+                        <outlet property="shareBtn" destination="NYJ-Os-duY" id="hA8-MO-EsT"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="LBe-Kk-5ty" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2467.93893129771" y="5.6338028169014089"/>
+        </scene>
         <!--Analyze Coin View Controller-->
         <scene sceneID="Hmg-xQ-7hu">
             <objects>
@@ -236,7 +335,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Lfe-V0-wmT" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="2505" y="12"/>
+            <point key="canvasLocation" x="2469" y="-744"/>
         </scene>
     </scenes>
     <resources>
@@ -245,6 +344,9 @@
         <image name="Group 55" width="121" height="121"/>
         <image name="arrow.clockwise" catalog="system" width="110" height="128"/>
         <image name="search-interface-symbol (1) 6" width="30" height="30"/>
+        <image name="search-interface-symbol (1) 7 (1)" width="24" height="24"/>
+        <image name="search-interface-symbol (1) 8" width="24" height="24"/>
+        <image name="search-interface-symbol (1) 8 (1)" width="28" height="28"/>
         <namedColor name="ButtonColor">
             <color red="1" green="0.71799999475479126" blue="0.012000000104308128" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
