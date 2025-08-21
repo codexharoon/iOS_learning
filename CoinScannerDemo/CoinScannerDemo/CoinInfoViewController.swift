@@ -7,9 +7,8 @@
 
 import UIKit
 
-class CoinInfoViewController: UIViewController {
-    
-    
+class CoinInfoViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegate,UICollectionViewDelegateFlowLayout {
+
     @IBOutlet weak var coinInfoBtnView: UIView!
     
     @IBOutlet weak var collectBtn: UIButton!
@@ -18,9 +17,18 @@ class CoinInfoViewController: UIViewController {
     
     @IBOutlet weak var shareBtn: UIButton!
     
+    @IBOutlet weak var collectionView: UICollectionView!
+    
+    var coinData = mapToAnalyzeCoinDataModel(from: AnalyzeCoinModel.dummy())
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
+        
+        
+        // collection view
+        collectionView.delegate = self
+        collectionView.dataSource = self
         
         
         // coin info btn view
@@ -51,9 +59,31 @@ class CoinInfoViewController: UIViewController {
         self.shareBtn.layer.cornerRadius = self.shareBtn.frame.height / 2
         self.shareBtn.layer.masksToBounds = true
         
-        
     }
     
+    
+    
+    // collection view
+    
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        return coinData.count
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "mcell", for: indexPath) as! CoinInfoCollectionViewCell
+        
+        let mainSection = coinData[indexPath.item]
+        
+        cell.mainSectionLabel.text = mainSection.title
+        cell.subSections = mainSection.subSections
+        
+        cell.mainSectionCollectionView.reloadData()
+        return cell
+    }
+    
+//    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+//        return CGSize(width: 353, height: 447)
+//    }
     
     
     

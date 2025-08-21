@@ -26,19 +26,21 @@ struct RowModel{
 
 
 
-func mapToModel(from coinData : AnalyzeCoinModel) -> [MainSectionModel]{
+func mapToAnalyzeCoinDataModel(from coinData : AnalyzeCoinModel) -> [MainSectionModel]{
     let analysis = coinData.analysis
     
     return [
-        MainSectionModel(title: analysis.country, subSections: [
-            SubSectionModel(title: "Information", items: [
-                RowModel(key: "Country", value: analysis.country),
-                RowModel(key: "Year of Issue", value: analysis.yearOfIssue),
-                RowModel(key: "Coin Type", value: analysis.coinType),
-                RowModel(key: "Edge Type", value: analysis.edgeType),
-                RowModel(key: "Alignment", value: analysis.alignment),
-                RowModel(key: "Diameter", value: analysis.diameter)
-            ])
+        MainSectionModel(
+            title: analysis.country,
+            subSections: [
+                SubSectionModel(title: "Information", items: [
+                    RowModel(key: "Country", value: analysis.country),
+                    RowModel(key: "Year of Issue", value: analysis.yearOfIssue),
+                    RowModel(key: "Coin Type", value: analysis.coinType),
+                    RowModel(key: "Edge Type", value: analysis.edgeType),
+                    RowModel(key: "Alignment", value: analysis.alignment),
+                    RowModel(key: "Diameter", value: analysis.diameter)
+                ])
         ]),
         
         MainSectionModel(title: "Coin Info", subSections: [

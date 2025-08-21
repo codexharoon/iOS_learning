@@ -17,6 +17,31 @@ struct AnalyzeCoinModel: Codable {
         case analysis
         case timestamp
     }
+    
+    
+    static func dummy() -> AnalyzeCoinModel {
+            return AnalyzeCoinModel(
+                success: true,
+                analysis: Analysis(
+                    country: "Pakistan",
+                    yearOfIssue: "2005",
+                    coinType: "Commemorative",
+                    edgeType: "Reeded",
+                    alignment: "Coin Alignment",
+                    diameter: "24.5 mm",
+                    obverse: Obverse(
+                        inscription: "State Bank of Pakistan",
+                        yearOfMinting: "2005"
+                    ),
+                    reverse: Reverse(
+                        monogram: "Crescent & Star",
+                        calligraphy: "Islamic Calligraphy around edge"
+                    ),
+                    history: "Issued to commemorate 50 years of the State Bank of Pakistan."
+                ),
+                timestamp: "2025-08-16T12:34:56Z"
+            )
+        }
 }
 
 struct Analysis: Codable {
