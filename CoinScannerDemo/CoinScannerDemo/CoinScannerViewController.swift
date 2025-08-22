@@ -398,11 +398,14 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
             
             guard let mergedImage = self.mergeImagesSideBySide(frontImage: frontImage, backImage: backImage) else {return}
             
-            let analyzeCoinVC = storyboard?.instantiateViewController(withIdentifier: "AnalyzeCoinViewController") as! AnalyzeCoinViewController
+            let identifyCoinVC = storyboard?.instantiateViewController(withIdentifier: "IdentifyCoinViewController") as! IdentifyCoinViewController
             
-            analyzeCoinVC.mergedImage = mergedImage
+            identifyCoinVC.mergedImage = mergedImage
+            identifyCoinVC.modalPresentationStyle = .fullScreen
             
-            self.present(analyzeCoinVC,animated: true)
+//            self.navigationController?.pushViewController(identifyCoinVC, animated: true)
+            self.present(identifyCoinVC,animated: true)
+            
             
         }
     }

@@ -40,6 +40,21 @@ class HomeViewController: UIViewController {
         self.identifyCoinBtn.layer.masksToBounds = true
     }
     
+    
+    
+    // identify coin
+    
+    
+    @IBAction func identifyCoinBtnAction(_ sender: Any) {
+        let coinScanVC = self.storyboard?.instantiateViewController(identifier: "CoinScannerViewController") as! CoinScannerViewController
+        coinScanVC.modalPresentationStyle = .fullScreen
+        present(coinScanVC, animated: true)
+//        self.navigationController?.pushViewController(coinScanVC, animated: true)
+    }
+    
+    
+    
+    
 
 
   
