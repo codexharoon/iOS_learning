@@ -34,10 +34,10 @@ struct AnalyzeCoinModel: Codable {
                         yearOfMinting: "2005"
                     ),
                     reverse: Reverse(
-                        monogram: "Crescent & Star",
+                        monogram: "Pentagon with numeral '5'",
                         calligraphy: "Islamic Calligraphy around edge"
                     ),
-                    history: "Issued to commemorate 50 years of the State Bank of Pakistan."
+                    history: "The 5 Rupee (2015) coin was issued to facilitate everyday transactions. Made of copper-nickel, it featured the crescent and star with 'Islami Jamhuria Pakistan' on the obverse and a pentagon with the numeral '5' on the reverse. With a weight of 3.0 grams and a diameter of 18.5 mm, it was a standard circulating coin. The reeded edge and round shape added to its unique design. This coin remains historically and numismatically valuable for collectors."
                 ),
                 timestamp: "2025-08-16T12:34:56Z"
             )

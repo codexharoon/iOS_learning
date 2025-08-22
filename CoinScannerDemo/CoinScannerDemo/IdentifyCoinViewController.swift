@@ -7,19 +7,69 @@
 
 import UIKit
 
-class IdentifyCoinViewController: UIViewController {
+class IdentifyCoinViewController: UIViewController, UICollectionViewDelegate, UICollectionViewDataSource, UICollectionViewDelegateFlowLayout {
+    
+    @IBOutlet weak var mergedImageView: UIImageView!
+    
+    var coinData : AnalyzeCoinModel = AnalyzeCoinModel.dummy()
+    
+    @IBOutlet weak var coinNameView: UIView!
+    @IBOutlet weak var coinNameLabel: UILabel!
+    
+    
+    @IBOutlet weak var infoView: UIView!
+    @IBOutlet weak var infoCollectionView: UICollectionView!
+    var infoData : [RowModel] = []
+    
+    
+    @IBOutlet weak var coinInfoView: UIView!
+
+    @IBOutlet weak var obverseView: UIView!
+    @IBOutlet weak var inscriptionView: UIView!
+    @IBOutlet weak var inscriptionLabel: UILabel!
+    
+    @IBOutlet weak var mintingLabel: UILabel!
+    
+    @IBOutlet weak var reverseView: UIView!
+    @IBOutlet weak var monogramView: UIView!
+    @IBOutlet weak var monogramLabel: UILabel!
+    @IBOutlet weak var calligraphyLabel: UILabel!
+    
+    
+    @IBOutlet weak var historyView: UIView!
+    @IBOutlet weak var historyTextView: UITextView!
+    
     
     @IBOutlet weak var coinInfoBtnView: UIView!
-    
     @IBOutlet weak var collectBtn: UIButton!
-    
     @IBOutlet weak var docBtn: UIButton!
-    
     @IBOutlet weak var shareBtn: UIButton!
 
     override func viewDidLoad() {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
+        
+        self.setDataToLabels()
+        
+        // all rounded views
+        
+        self.createViewAccourdingToMyStyle(views: [
+            self.coinNameView,
+            self.infoView,
+            self.coinInfoView,
+            self.obverseView,
+            self.inscriptionView,
+            self.reverseView,
+            self.monogramView,
+            self.historyView
+        ])
+        
+        
+        // info collection view
+        
+        self.infoCollectionView.delegate = self
+        self.infoCollectionView.dataSource = self
+        
         
         // coin info btn view
         
@@ -30,25 +80,94 @@ class IdentifyCoinViewController: UIViewController {
             .layerMaxXMinYCorner
         ]
         
-        
         // collect btn
-        
         self.collectBtn.layer.cornerRadius = 25
         self.collectBtn.layer.masksToBounds = true
         
-        
         // doc btn
-        self.docBtn.layer.borderColor = UIColor.button.cgColor
-        self.docBtn.layer.borderWidth = 2
-        self.docBtn.layer.cornerRadius = self.docBtn.frame.height / 2
-        self.docBtn.layer.masksToBounds = true
+        self.createCircleBtnWithBorderColor(btn: self.docBtn)
         
         // share btn
-        self.shareBtn.layer.borderColor = UIColor.button.cgColor
-        self.shareBtn.layer.borderWidth = 2
-        self.shareBtn.layer.cornerRadius = self.shareBtn.frame.height / 2
-        self.shareBtn.layer.masksToBounds = true
+        self.createCircleBtnWithBorderColor(btn: self.shareBtn)
         
+    }
+    
+    
+    
+    // info collection view
+    
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        infoData.count
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "infocell", for: indexPath) as! InfoCollectionViewCell
+        
+        let data = self.infoData[indexPath.item]
+        
+        cell.keyLabel.text = data.key
+        cell.keyLabel.textColor = .white
+        
+        
+        cell.valueLabel.text = data.value
+        cell.valueLabel.textColor = .button
+        
+        if indexPath.item % 2 == 0{
+            cell.keyValueView.backgroundColor = .primary
+            cell.keyValueView.layer.cornerRadius = 15
+            cell.keyValueView.layer.masksToBounds = true
+        }
+        else{
+            cell.keyValueView.backgroundColor = .secondary
+        }
+        
+        return cell
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+        return CGSize(width: collectionView.frame.width, height: 60)
+    }
+    
+    
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
+        return CGFloat(0)
+    }
+    
+    
+    
+    func setDataToLabels(){
+        
+        self.infoData = mapCoinDataToInfoRowModel(coinData: self.coinData)
+        
+        DispatchQueue.main.async {
+            self.coinNameLabel.text = self.coinData.analysis.country
+            self.infoCollectionView.reloadData()
+            self.inscriptionLabel.text = self.coinData.analysis.obverse.inscription
+            self.mintingLabel.text = self.coinData.analysis.obverse.yearOfMinting
+            self.monogramLabel.text = self.coinData.analysis.reverse.monogram
+            self.calligraphyLabel.text = self.coinData.analysis.reverse.calligraphy
+            self.historyTextView.text = self.coinData.analysis.history
+        }
+    }
+    
+    
+    
+    
+    func createViewAccourdingToMyStyle(views : [UIView]){
+        
+        for view in views {
+            view.layer.cornerRadius = 15
+            view.layer.masksToBounds = true
+        }
+        
+    }
+    
+    
+    func createCircleBtnWithBorderColor(btn : UIButton){
+        btn.layer.borderColor = UIColor.button.cgColor
+        btn.layer.borderWidth = 2
+        btn.layer.cornerRadius = btn.frame.height / 2
+        btn.layer.masksToBounds = true
     }
     
     

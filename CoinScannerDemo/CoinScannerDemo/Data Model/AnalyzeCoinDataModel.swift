@@ -68,3 +68,18 @@ func mapToAnalyzeCoinDataModel(from coinData : AnalyzeCoinModel) -> [MainSection
         ])
     ]
 }
+
+
+
+func mapCoinDataToInfoRowModel(coinData : AnalyzeCoinModel) -> [RowModel]{
+    let analysis = coinData.analysis
+    
+    return [
+        RowModel(key: "Country:", value: analysis.country),
+        RowModel(key: "Year of Issue:", value: analysis.yearOfIssue),
+        RowModel(key: "Coin Type:", value: analysis.coinType),
+        RowModel(key: "Edge Type:", value: analysis.edgeType),
+        RowModel(key: "Alignment:", value: analysis.alignment),
+        RowModel(key: "Diameter:", value: analysis.diameter)
+    ]
+}
