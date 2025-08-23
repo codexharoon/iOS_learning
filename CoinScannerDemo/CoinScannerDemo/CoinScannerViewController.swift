@@ -10,8 +10,14 @@ import AVFoundation
 import Vision
 import CoreML
 
+
+protocol CoinScannerDelegate{
+    func getMergedCoinImage(image : UIImage)
+}
+
 class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampleBufferDelegate, AVCapturePhotoCaptureDelegate {
 
+    var delegate : CoinScannerDelegate?
     
     @IBOutlet weak var topView: UIView!
     
@@ -411,15 +417,9 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
             
             guard let mergedImage = self.mergeImagesSideBySide(frontImage: frontImage, backImage: backImage) else {return}
             
-            let identifyCoinVC = storyboard?.instantiateViewController(withIdentifier: "IdentifyCoinViewController") as! IdentifyCoinViewController
+            self.delegate?.getMergedCoinImage(image: mergedImage)
             
-            identifyCoinVC.mergedImage = mergedImage
-            identifyCoinVC.modalPresentationStyle = .fullScreen
-            
-//            self.navigationController?.pushViewController(identifyCoinVC, animated: true)
-            self.present(identifyCoinVC,animated: true)
-            
-            
+            self.dismiss(animated: true)
         }
     }
     

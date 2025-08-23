@@ -6,9 +6,9 @@
 //
 
 import UIKit
+import Alamofire
 
-class HomeViewController: UIViewController {
-    
+class HomeViewController: UIViewController, CoinScannerDelegate {
     
     @IBOutlet weak var headerView: UIView!
     
@@ -18,16 +18,24 @@ class HomeViewController: UIViewController {
     
     
     @IBOutlet weak var identifyCoinBtn: UIButton!
-    
-    
+
     @IBOutlet weak var coinScannerImg: UIImageView!
     
     
+    var activityIndicator : UIActivityIndicatorView!
     
     override func viewDidLoad() {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
         
+        // loading
+        activityIndicator = UIActivityIndicatorView()
+        activityIndicator.color = .button
+        activityIndicator.center = self.view.center
+        activityIndicator.style = .large
+        activityIndicator.hidesWhenStopped = true
+        self.view.addSubview(activityIndicator)
+        self.view.bringSubviewToFront(activityIndicator)
         
         // header view
         
@@ -56,6 +64,142 @@ class HomeViewController: UIViewController {
     
     
     
+    func getMergedCoinImage(image: UIImage) {
+        self.getCoinData(image: image)
+    }
+    
+    // api call
+    
+    func getCoinData(image : UIImage){
+        DispatchQueue.main.async {
+            self.activityIndicator.startAnimating()
+            self.view.isUserInteractionEnabled = false
+        }
+        
+        let url = "https://api-uqm7bmjpbq-uc.a.run.app/coin/analyze-coin"
+        
+        guard let imageData = image.jpegData(compressionQuality: 0.4) else {
+            print("no image data")
+            return
+        }
+        
+        AF.upload(multipartFormData: {formData in
+            formData.append(imageData, withName: "image",fileName: "coin.jpeg",mimeType: "image/jpeg")
+            
+        }, to: url)
+        .validate(statusCode: 200..<300)
+        .responseDecodable(of : Either<AnalyzeCoinModel,AnalyzeCoinFailureModel>.self){
+            response in
+            
+            self.activityIndicator.stopAnimating()
+            self.view.isUserInteractionEnabled = true
+            
+            switch response.result {
+                case .success(let result):
+                    if let analyzeCoinResult = result.asFirst{
+                        
+                        if analyzeCoinResult.success{
+                            print(analyzeCoinResult)
+                            
+                            let identifyCoinVC = self.storyboard?.instantiateViewController(withIdentifier: "IdentifyCoinViewController") as! IdentifyCoinViewController
+                
+                            identifyCoinVC.mergedImage = image
+                            identifyCoinVC.coinData = analyzeCoinResult
+                            identifyCoinVC.modalPresentationStyle = .fullScreen
+                
+                            self.present(identifyCoinVC,animated: true)
+                            
+                        }
+                        else {
+                            DispatchQueue.main.async {
+                                self.showAlert()
+                            }
+                        }
+                    }
+                    else if let analyzeCoinFailureModelResult = result.asSecond{
+                        
+                        if analyzeCoinFailureModelResult.success{
+                            print(analyzeCoinFailureModelResult)
+                            
+                            DispatchQueue.main.async{
+                                self.showAlert(mesage: analyzeCoinFailureModelResult.analysis.rawResponse)
+                            }
+                        }
+                        else {
+                            DispatchQueue.main.async {
+                                self.showAlert()
+                            }
+                        }
+                    }
+                
+                case .failure(let error):
+                    if let urlError = error.underlyingError as? URLError{
+                        switch urlError.code {
+                        case .notConnectedToInternet:
+                            DispatchQueue.main.async {
+                                self.showAlert(title: "No Internet",mesage: "Check your internet connection!")
+                            }
+                        
+                        case .timedOut:
+                            DispatchQueue.main.async{
+                                self.showAlert(title: "Request Timeout",mesage: "Check your internet connection!")
+                            }
+                        
+                        case .cannotFindHost, .cannotConnectToHost:
+                            DispatchQueue.main.async{
+                                self.showAlert(title: "Host unreachable",mesage: "Something went wrong...")
+                            }
+                        
+                        default:
+                            print("error",error.localizedDescription)
+                            DispatchQueue.main.async {
+                                self.showAlert(title: "Something went wrong",mesage: "unable to reach to the server...")
+                            }
+                        }
+                    }
+                
+                else if let httpStatusCode = response.response?.statusCode{
+                    print(httpStatusCode)
+                    switch httpStatusCode{
+                    case 400:
+                        DispatchQueue.main.async {
+                            self.showAlert(mesage: "Bad Request")
+                        }
+                    case 401:
+                        DispatchQueue.main.async {
+                            self.showAlert(mesage: "Unauthorized attempt")
+                        }
+                    case 404:
+                        DispatchQueue.main.async {
+                            self.showAlert(mesage: "Not found")
+                        }
+                    case 500..<599:
+                        DispatchQueue.main.async {
+                            self.showAlert(mesage: "unable to reach to the server...")
+                        }
+                    default:
+                        print(httpStatusCode)
+                    }
+                }
+            }
+            
+        }
+    }
+    
+    
+    func showAlert(title : String = "Alert",mesage : String = "no coin related information found!"){
+        let alert = UIAlertController(title: title, message: mesage, preferredStyle: .alert)
+    
+        alert.addAction(UIAlertAction(title: "OK", style: .cancel, handler: {_ in
+            self.dismiss(animated: true)
+        }))
+    
+        self.present(alert,animated: true)
+    
+    }
+    
+    
+    
     // identify coin
     
     
@@ -73,6 +217,7 @@ class HomeViewController: UIViewController {
         let coinScanVC = self.storyboard?.instantiateViewController(identifier: "CoinScannerViewController") as! CoinScannerViewController
         
         coinScanVC.modalPresentationStyle = .fullScreen
+        coinScanVC.delegate = self
         
         present(coinScanVC, animated: true)
     }

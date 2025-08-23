@@ -182,7 +182,7 @@
                                         </variation>
                                     </label>
                                 </subviews>
-                                <color key="backgroundColor" name="PrimaryColor"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
                                     <constraint firstItem="mrv-IA-yF4" firstAttribute="centerX" secondItem="NEy-XC-pci" secondAttribute="centerX" id="K5l-9T-afL"/>
                                     <constraint firstAttribute="width" secondItem="NEy-XC-pci" secondAttribute="height" multiplier="131:80" id="TQS-Ot-S6j"/>
