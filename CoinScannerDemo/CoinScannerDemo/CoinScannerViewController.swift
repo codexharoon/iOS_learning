@@ -12,6 +12,11 @@ import CoreML
 
 class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampleBufferDelegate, AVCapturePhotoCaptureDelegate {
 
+    
+    @IBOutlet weak var topView: UIView!
+    
+    @IBOutlet weak var backBtn: UIButton!
+    
     @IBOutlet weak var nextBtn: UIButton!
     
     @IBOutlet weak var cameraView: UIView!
@@ -53,6 +58,14 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     override func viewDidLoad() {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
+        
+        // top view
+        
+        self.topView.layer.cornerRadius = 25
+        self.topView.layer.maskedCorners = [
+            .layerMinXMaxYCorner,
+            .layerMaxXMaxYCorner
+        ]
         
         setupCamera()
 //        drawCircleOverlay()
@@ -495,6 +508,15 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
             self.frontImageView.layer.cornerRadius = self.frontImageView.frame.height / 2
         }
     }
+    
+    
+    
+    // back btn
+    
+    @IBAction func backBtnAction(_ sender: Any) {
+        self.dismiss(animated: true)
+    }
+    
     
     
 //    func setupFrontImageRemoveButton(){

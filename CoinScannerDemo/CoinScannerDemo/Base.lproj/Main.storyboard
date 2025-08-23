@@ -76,7 +76,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-282" y="-744"/>
+            <point key="canvasLocation" x="-283" y="-1270"/>
         </scene>
         <!--Home View Controller-->
         <scene sceneID="Pb7-e2-Ect">
@@ -220,6 +220,44 @@
                                 <rect key="frame" x="0.0" y="118" width="393" height="666"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             </view>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="bau-Ru-X1s">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="110"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="KnH-Gh-Fgv">
+                                        <rect key="frame" x="16" y="54" width="40" height="40"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="40" id="Zjd-UM-q8y"/>
+                                            <constraint firstAttribute="height" constant="40" id="e7Y-0e-I32"/>
+                                        </constraints>
+                                        <color key="tintColor" name="SecondaryColor"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" image="back">
+                                            <color key="baseBackgroundColor" name="SecondaryColor"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="backBtnAction:" destination="pmW-U8-xDA" eventType="touchUpInside" id="cZG-hT-304"/>
+                                        </connections>
+                                    </button>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Scan Coin" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qcf-yh-qOZ">
+                                        <rect key="frame" x="146" y="60" width="101" height="30"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="101" id="WvU-oB-Q6Y"/>
+                                            <constraint firstAttribute="height" constant="30" id="bry-Rb-khh"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="system" pointSize="20"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <color key="backgroundColor" name="SecondaryColor"/>
+                                <constraints>
+                                    <constraint firstItem="KnH-Gh-Fgv" firstAttribute="leading" secondItem="bau-Ru-X1s" secondAttribute="leading" constant="16" id="0Xu-ez-5Te"/>
+                                    <constraint firstItem="qcf-yh-qOZ" firstAttribute="centerX" secondItem="bau-Ru-X1s" secondAttribute="centerX" id="0wv-DG-MX3"/>
+                                    <constraint firstAttribute="bottom" secondItem="KnH-Gh-Fgv" secondAttribute="bottom" constant="16" id="B1r-R2-R6z"/>
+                                    <constraint firstAttribute="height" constant="110" id="gTc-SX-tfh"/>
+                                    <constraint firstAttribute="bottom" secondItem="qcf-yh-qOZ" secondAttribute="bottom" constant="20" id="uqj-go-vsI"/>
+                                </constraints>
+                            </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Zu6-Nh-nGm">
                                 <rect key="frame" x="76.666666666666686" y="518" width="240" height="120"/>
                                 <subviews>
@@ -315,6 +353,9 @@
                         <constraints>
                             <constraint firstItem="Gc2-rt-549" firstAttribute="top" secondItem="4qX-5z-b2m" secondAttribute="top" id="2HA-RL-yO7"/>
                             <constraint firstAttribute="bottom" secondItem="qlV-1r-rAG" secondAttribute="bottom" id="2xk-gK-32x"/>
+                            <constraint firstItem="bau-Ru-X1s" firstAttribute="top" secondItem="Sve-W1-hXw" secondAttribute="top" id="Aiv-pf-xwl"/>
+                            <constraint firstItem="bau-Ru-X1s" firstAttribute="leading" secondItem="4qX-5z-b2m" secondAttribute="leading" id="Arj-aa-P9a"/>
+                            <constraint firstItem="4qX-5z-b2m" firstAttribute="trailing" secondItem="bau-Ru-X1s" secondAttribute="trailing" id="E0c-29-NfJ"/>
                             <constraint firstItem="4qX-5z-b2m" firstAttribute="bottom" secondItem="Gc2-rt-549" secondAttribute="bottom" id="H6H-CD-wiy"/>
                             <constraint firstItem="qlV-1r-rAG" firstAttribute="trailing" secondItem="4qX-5z-b2m" secondAttribute="trailing" id="Ptf-6S-gwR"/>
                             <constraint firstItem="Zu6-Nh-nGm" firstAttribute="centerX" secondItem="Sve-W1-hXw" secondAttribute="centerX" id="UP8-JG-eVt"/>
@@ -325,6 +366,7 @@
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="backBtn" destination="KnH-Gh-Fgv" id="hb0-c7-5Sx"/>
                         <outlet property="backImageView" destination="Lhr-V4-1ux" id="Eja-6v-2ll"/>
                         <outlet property="cameraBtnView" destination="qlV-1r-rAG" id="vCZ-cj-Olz"/>
                         <outlet property="cameraView" destination="Gc2-rt-549" id="X2K-si-VjF"/>
@@ -332,6 +374,7 @@
                         <outlet property="frontImageView" destination="1Ve-vA-dlj" id="WVX-Mr-MoB"/>
                         <outlet property="nextBtn" destination="KBU-x6-58n" id="DTr-v7-IUh"/>
                         <outlet property="resetBtn" destination="VIf-Gg-sqk" id="KLQ-qG-joa"/>
+                        <outlet property="topView" destination="bau-Ru-X1s" id="BmK-U0-hAW"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="mAr-iG-aw2" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -346,11 +389,51 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="2VH-lG-f6u">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="118"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="M3S-SI-IzZ">
+                                        <rect key="frame" x="16" y="62" width="40" height="40"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="40" id="UBJ-Cp-h0h"/>
+                                            <constraint firstAttribute="height" constant="40" id="pZY-Fm-1ys"/>
+                                        </constraints>
+                                        <color key="tintColor" name="SecondaryColor"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" image="back">
+                                            <color key="baseBackgroundColor" name="SecondaryColor"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="backBtnAction:" destination="5Zu-PD-ume" eventType="touchUpInside" id="7Rh-bc-h8X"/>
+                                            <action selector="backBtnAction:" destination="pmW-U8-xDA" eventType="touchUpInside" id="o66-QB-Ezk"/>
+                                        </connections>
+                                    </button>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Coin Information" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Yfh-Jh-pbg">
+                                        <rect key="frame" x="116.66666666666669" y="68" width="160" height="30"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="160" id="4ol-DT-Pcr"/>
+                                            <constraint firstAttribute="height" constant="30" id="Qxn-4v-L1O"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="system" pointSize="20"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <viewLayoutGuide key="safeArea" id="E7b-6c-6rk"/>
+                                <color key="backgroundColor" name="SecondaryColor"/>
+                                <constraints>
+                                    <constraint firstItem="Yfh-Jh-pbg" firstAttribute="centerX" secondItem="2VH-lG-f6u" secondAttribute="centerX" id="7TD-YX-egj"/>
+                                    <constraint firstAttribute="height" constant="118" id="PJT-I8-qUM"/>
+                                    <constraint firstItem="M3S-SI-IzZ" firstAttribute="leading" secondItem="2VH-lG-f6u" secondAttribute="leading" constant="16" id="R6d-JW-r0P"/>
+                                    <constraint firstAttribute="bottom" secondItem="Yfh-Jh-pbg" secondAttribute="bottom" constant="20" id="f0c-NB-VxX"/>
+                                    <constraint firstAttribute="bottom" secondItem="M3S-SI-IzZ" secondAttribute="bottom" constant="16" id="wfY-oz-dFR"/>
+                                </constraints>
+                            </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="f0m-ro-ncj">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="722"/>
+                                <rect key="frame" x="0.0" y="118" width="393" height="604"/>
                                 <subviews>
                                     <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="8vO-ko-gbb">
-                                        <rect key="frame" x="0.0" y="0.0" width="393" height="722"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="604"/>
                                         <subviews>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MQF-JJ-1sR">
                                                 <rect key="frame" x="0.0" y="0.0" width="393" height="1600"/>
@@ -365,7 +448,7 @@
                                                         <rect key="frame" x="16" y="182" width="361" height="70"/>
                                                         <subviews>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="coin name" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oUA-Xp-Tgh">
-                                                                <rect key="frame" x="16" y="18.333333333333339" width="337" height="33.666666666666657"/>
+                                                                <rect key="frame" x="16" y="18.333333333333311" width="337" height="33.666666666666657"/>
                                                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
                                                                 <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                                 <nil key="highlightedColor"/>
@@ -806,8 +889,11 @@
                         <color key="backgroundColor" name="PrimaryColor"/>
                         <constraints>
                             <constraint firstItem="pCV-DL-l5J" firstAttribute="top" secondItem="f0m-ro-ncj" secondAttribute="bottom" id="47F-tC-oWs"/>
-                            <constraint firstItem="f0m-ro-ncj" firstAttribute="top" secondItem="8F2-bA-qt1" secondAttribute="top" id="4C4-Ok-A9L"/>
                             <constraint firstItem="pCV-DL-l5J" firstAttribute="trailing" secondItem="qJw-Ev-M8Y" secondAttribute="trailing" id="6OI-So-mIk"/>
+                            <constraint firstItem="2VH-lG-f6u" firstAttribute="leading" secondItem="qJw-Ev-M8Y" secondAttribute="leading" id="FSG-LN-eV4"/>
+                            <constraint firstItem="2VH-lG-f6u" firstAttribute="trailing" secondItem="qJw-Ev-M8Y" secondAttribute="trailing" id="IOq-j8-wyX"/>
+                            <constraint firstItem="2VH-lG-f6u" firstAttribute="top" secondItem="8F2-bA-qt1" secondAttribute="top" id="Pjx-e3-rQq"/>
+                            <constraint firstItem="f0m-ro-ncj" firstAttribute="top" secondItem="8F2-bA-qt1" secondAttribute="top" constant="118" id="YPY-JO-S9U"/>
                             <constraint firstItem="f0m-ro-ncj" firstAttribute="trailing" secondItem="qJw-Ev-M8Y" secondAttribute="trailing" id="Ygf-80-O6z"/>
                             <constraint firstAttribute="bottom" secondItem="pCV-DL-l5J" secondAttribute="bottom" id="jcN-Pf-XYP"/>
                             <constraint firstItem="pCV-DL-l5J" firstAttribute="leading" secondItem="qJw-Ev-M8Y" secondAttribute="leading" id="oo4-NO-l4y"/>
@@ -816,6 +902,7 @@
                     </view>
                     <size key="freeformSize" width="393" height="852"/>
                     <connections>
+                        <outlet property="backBtn" destination="M3S-SI-IzZ" id="QKr-qb-j2z"/>
                         <outlet property="calligraphyLabel" destination="4Ep-7T-nDw" id="Zyo-At-R9f"/>
                         <outlet property="coinInfoBtnView" destination="pCV-DL-l5J" id="q7W-SD-yC9"/>
                         <outlet property="coinInfoView" destination="cOH-au-WhD" id="wvV-2j-PxQ"/>
@@ -836,11 +923,12 @@
                         <outlet property="obverseView" destination="L9V-iV-cMs" id="zPG-xC-lp3"/>
                         <outlet property="reverseView" destination="wEX-bn-1v8" id="IZF-MV-Fv5"/>
                         <outlet property="shareBtn" destination="Qyz-UH-K6S" id="3TH-sY-X8b"/>
+                        <outlet property="topView" destination="2VH-lG-f6u" id="gWQ-fy-Oz7"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="xrG-3f-EGe" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="3394.6564885496182" y="-18.30985915492958"/>
+            <point key="canvasLocation" x="4372" y="5"/>
         </scene>
         <!--Coin Info View Controller-->
         <scene sceneID="Pi0-gV-UKF">
@@ -1097,7 +1185,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="LBe-Kk-5ty" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="2170" y="-744"/>
+            <point key="canvasLocation" x="2143" y="-1270"/>
         </scene>
         <!--Analyze Coin View Controller-->
         <scene sceneID="Hmg-xQ-7hu">
@@ -1128,7 +1216,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Lfe-V0-wmT" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="2468" y="-1902"/>
+            <point key="canvasLocation" x="2170" y="-2422"/>
         </scene>
     </scenes>
     <resources>
@@ -1139,6 +1227,7 @@
         <image name="Group 55" width="121" height="121"/>
         <image name="Group 95" width="405.5" height="238"/>
         <image name="arrow.clockwise" catalog="system" width="110" height="128"/>
+        <image name="back" width="35" height="35"/>
         <image name="search-interface-symbol (1) 2" width="29" height="29"/>
         <image name="search-interface-symbol (1) 3" width="31" height="31"/>
         <image name="search-interface-symbol (1) 6" width="30" height="30"/>

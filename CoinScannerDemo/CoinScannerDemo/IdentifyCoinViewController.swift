@@ -10,6 +10,10 @@ import Alamofire
 
 class IdentifyCoinViewController: UIViewController, UICollectionViewDelegate, UICollectionViewDataSource, UICollectionViewDelegateFlowLayout {
     
+    
+    @IBOutlet weak var topView: UIView!
+    @IBOutlet weak var backBtn: UIButton!
+    
     @IBOutlet weak var mergedImageView: UIImageView!
     var mergedImage : UIImage?
     
@@ -51,6 +55,14 @@ class IdentifyCoinViewController: UIViewController, UICollectionViewDelegate, UI
     override func viewDidLoad() {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
+        
+        // top view
+        
+        self.topView.layer.cornerRadius = 25
+        self.topView.layer.maskedCorners = [
+            .layerMaxXMaxYCorner,
+            .layerMinXMaxYCorner
+        ]
         
         // loading
         activityIndicator = UIActivityIndicatorView()
@@ -307,6 +319,13 @@ class IdentifyCoinViewController: UIViewController, UICollectionViewDelegate, UI
     }
     
     
+    // back btn
+    
+    
+    @IBAction func backBtnAction(_ sender: Any) {
+        self.dismiss(animated: true)
+    }
+    
     // collect btn
     
     @IBAction func collectBtnAction(_ sender: Any) {
@@ -321,5 +340,6 @@ class IdentifyCoinViewController: UIViewController, UICollectionViewDelegate, UI
     
     @IBAction func shareBtnAction(_ sender: Any) {
     }
+    
 
 }
