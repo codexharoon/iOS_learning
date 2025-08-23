@@ -196,37 +196,34 @@
                                 </constraints>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="bvh-il-SMQ">
-                                <rect key="frame" x="16" y="812" width="408" height="128"/>
+                                <rect key="frame" x="16" y="850" width="408" height="90"/>
                                 <subviews>
                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="redraw" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Rectangle 6" translatesAutoresizingMaskIntoConstraints="NO" id="G0M-pC-QXK">
-                                        <rect key="frame" x="0.0" y="0.0" width="408" height="128"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="408" height="90"/>
                                     </imageView>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="iyd-2h-YbW">
-                                        <rect key="frame" x="134" y="-30" width="140" height="140"/>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Group 96" translatesAutoresizingMaskIntoConstraints="NO" id="a0w-sL-pVu">
+                                        <rect key="frame" x="154" y="-30" width="100" height="100"/>
                                         <constraints>
-                                            <constraint firstAttribute="width" constant="140" id="jMD-R5-vX0"/>
-                                            <constraint firstAttribute="height" constant="140" id="zSv-Ie-ktW"/>
+                                            <constraint firstAttribute="height" constant="100" id="bQs-mY-PpK">
+                                                <variation key="heightClass=regular-widthClass=regular" constant="140"/>
+                                            </constraint>
+                                            <constraint firstAttribute="width" constant="100" id="hdo-wd-3u4">
+                                                <variation key="heightClass=regular-widthClass=regular" constant="140"/>
+                                            </constraint>
                                         </constraints>
-                                        <color key="tintColor" name="ButtonColor"/>
-                                        <inset key="imageEdgeInsets" minX="-36" minY="0.0" maxX="0.0" maxY="0.0"/>
-                                        <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="filled" image="Group 55">
-                                            <color key="baseBackgroundColor" name="ButtonColor"/>
-                                        </buttonConfiguration>
-                                        <connections>
-                                            <action selector="coinScannerBtnAction:" destination="59r-IP-ZID" eventType="touchUpInside" id="WNQ-W2-PtI"/>
-                                        </connections>
-                                    </button>
+                                    </imageView>
                                 </subviews>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
-                                    <constraint firstItem="iyd-2h-YbW" firstAttribute="top" secondItem="bvh-il-SMQ" secondAttribute="top" constant="-30" id="AL5-zb-xOn"/>
                                     <constraint firstAttribute="bottom" secondItem="G0M-pC-QXK" secondAttribute="bottom" id="BbR-DE-l8J"/>
                                     <constraint firstAttribute="trailing" secondItem="G0M-pC-QXK" secondAttribute="trailing" id="Pfh-wK-qDH"/>
                                     <constraint firstItem="G0M-pC-QXK" firstAttribute="top" secondItem="bvh-il-SMQ" secondAttribute="top" id="b3U-rV-GE4"/>
+                                    <constraint firstItem="a0w-sL-pVu" firstAttribute="top" secondItem="bvh-il-SMQ" secondAttribute="top" constant="-30" id="cwP-Sk-WBX"/>
                                     <constraint firstItem="G0M-pC-QXK" firstAttribute="leading" secondItem="bvh-il-SMQ" secondAttribute="leading" id="gPf-As-EUC"/>
-                                    <constraint firstAttribute="height" constant="128" id="rGI-4a-bcj"/>
-                                    <constraint firstItem="iyd-2h-YbW" firstAttribute="centerX" secondItem="bvh-il-SMQ" secondAttribute="centerX" id="vpF-Cl-YRt"/>
+                                    <constraint firstAttribute="height" constant="90" id="rGI-4a-bcj">
+                                        <variation key="heightClass=regular-widthClass=regular" constant="128"/>
+                                    </constraint>
+                                    <constraint firstItem="a0w-sL-pVu" firstAttribute="centerX" secondItem="bvh-il-SMQ" secondAttribute="centerX" id="s4L-78-J23"/>
                                 </constraints>
                             </view>
                         </subviews>
@@ -246,7 +243,7 @@
                     </view>
                     <navigationItem key="navigationItem" id="2oD-9j-1Ua"/>
                     <connections>
-                        <outlet property="coinScannerBtn" destination="iyd-2h-YbW" id="7A8-fI-GUe"/>
+                        <outlet property="coinScannerImg" destination="a0w-sL-pVu" id="5UZ-mI-kVZ"/>
                         <outlet property="diamondBtn" destination="sHj-a9-jVe" id="5pI-zj-sOj"/>
                         <outlet property="headerView" destination="vk5-HT-UV1" id="mGM-VT-2En"/>
                         <outlet property="identifyCoinBtn" destination="D62-Kx-fm1" id="Nzj-fP-Y6f"/>
@@ -1275,6 +1272,7 @@
         <image name="Group 50" width="107" height="107"/>
         <image name="Group 55" width="121" height="121"/>
         <image name="Group 95" width="405.5" height="238"/>
+        <image name="Group 96" width="148" height="148"/>
         <image name="Rectangle 6" width="414" height="89"/>
         <image name="arrow.clockwise" catalog="system" width="110" height="128"/>
         <image name="back" width="35" height="35"/>

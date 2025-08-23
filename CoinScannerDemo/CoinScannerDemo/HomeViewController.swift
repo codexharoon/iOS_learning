@@ -20,7 +20,8 @@ class HomeViewController: UIViewController {
     @IBOutlet weak var identifyCoinBtn: UIButton!
     
     
-    @IBOutlet weak var coinScannerBtn: UIButton!
+    @IBOutlet weak var coinScannerImg: UIImageView!
+    
     
     
     override func viewDidLoad() {
@@ -44,10 +45,13 @@ class HomeViewController: UIViewController {
         self.identifyCoinBtn.layer.masksToBounds = true
         
         
-        // coin scanner btn
+        // coin scanner image view tap button
         
-        self.coinScannerBtn.layer.cornerRadius = self.coinScannerBtn.frame.height / 2
-        self.coinScannerBtn.layer.masksToBounds = true
+        let tap = UITapGestureRecognizer(target: self, action: #selector(handleCoinScanImageTap))
+        
+        self.coinScannerImg.addGestureRecognizer(tap)
+        self.coinScannerImg.isUserInteractionEnabled = true
+        
     }
     
     
@@ -60,7 +64,7 @@ class HomeViewController: UIViewController {
     }
     
     
-    @IBAction func coinScannerBtnAction(_ sender: Any) {
+    @objc func handleCoinScanImageTap(){
         self.goToCoinScannerVC()
     }
     
