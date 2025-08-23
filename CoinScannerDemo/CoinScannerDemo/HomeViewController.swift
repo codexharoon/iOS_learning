@@ -19,6 +19,10 @@ class HomeViewController: UIViewController {
     
     @IBOutlet weak var identifyCoinBtn: UIButton!
     
+    
+    @IBOutlet weak var coinScannerBtn: UIButton!
+    
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
@@ -38,6 +42,12 @@ class HomeViewController: UIViewController {
         
         self.identifyCoinBtn.layer.cornerRadius = 25
         self.identifyCoinBtn.layer.masksToBounds = true
+        
+        
+        // coin scanner btn
+        
+        self.coinScannerBtn.layer.cornerRadius = self.coinScannerBtn.frame.height / 2
+        self.coinScannerBtn.layer.masksToBounds = true
     }
     
     
@@ -46,17 +56,23 @@ class HomeViewController: UIViewController {
     
     
     @IBAction func identifyCoinBtnAction(_ sender: Any) {
-        let coinScanVC = self.storyboard?.instantiateViewController(identifier: "CoinScannerViewController") as! CoinScannerViewController
-        coinScanVC.modalPresentationStyle = .fullScreen
-        present(coinScanVC, animated: true)
-//        self.navigationController?.pushViewController(coinScanVC, animated: true)
+        self.goToCoinScannerVC()
     }
     
     
+    @IBAction func coinScannerBtnAction(_ sender: Any) {
+        self.goToCoinScannerVC()
+    }
     
     
-
-
+    func goToCoinScannerVC(){
+        let coinScanVC = self.storyboard?.instantiateViewController(identifier: "CoinScannerViewController") as! CoinScannerViewController
+        
+        coinScanVC.modalPresentationStyle = .fullScreen
+        
+        present(coinScanVC, animated: true)
+    }
+    
   
 
 }
