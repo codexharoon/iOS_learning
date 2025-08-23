@@ -29,13 +29,14 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
         // Do any additional setup after loading the view.
         
         // loading
-        activityIndicator = UIActivityIndicatorView()
-        activityIndicator.color = .button
-        activityIndicator.center = self.view.center
-        activityIndicator.style = .large
-        activityIndicator.hidesWhenStopped = true
-        self.view.addSubview(activityIndicator)
-        self.view.bringSubviewToFront(activityIndicator)
+    
+//        activityIndicator = UIActivityIndicatorView()
+//        activityIndicator.color = .button
+//        activityIndicator.center = self.view.center
+//        activityIndicator.style = .large
+//        activityIndicator.hidesWhenStopped = true
+//        self.view.addSubview(activityIndicator)
+//        self.view.bringSubviewToFront(activityIndicator)
         
         // header view
         
@@ -72,8 +73,9 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
     
     func getCoinData(image : UIImage){
         DispatchQueue.main.async {
-            self.activityIndicator.startAnimating()
-            self.view.isUserInteractionEnabled = false
+//            self.activityIndicator.startAnimating()
+//            self.view.isUserInteractionEnabled = false
+            self.showBlurLoading()
         }
         
         let url = "https://api-uqm7bmjpbq-uc.a.run.app/coin/analyze-coin"
@@ -91,8 +93,10 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
         .responseDecodable(of : Either<AnalyzeCoinModel,AnalyzeCoinFailureModel>.self){
             response in
             
-            self.activityIndicator.stopAnimating()
-            self.view.isUserInteractionEnabled = true
+//            self.activityIndicator.stopAnimating()
+//            self.view.isUserInteractionEnabled = true
+            
+            self.removeBlurLoading()
             
             switch response.result {
                 case .success(let result):
@@ -196,6 +200,33 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
     
         self.present(alert,animated: true)
     
+    }
+    
+    
+    func showBlurLoading(){
+        let blurEffect = UIBlurEffect(style: .systemUltraThinMaterialDark)
+        let blurEffectView = UIVisualEffectView(effect: blurEffect)
+        
+        blurEffectView.frame = self.view.bounds
+        blurEffectView.autoresizingMask = [.flexibleWidth,.flexibleHeight]
+        blurEffectView.tag = 999
+        
+        
+        activityIndicator = UIActivityIndicatorView()
+        activityIndicator.color = .button
+        activityIndicator.center = blurEffectView.contentView.center
+        activityIndicator.style = .large
+        activityIndicator.startAnimating()
+        
+        blurEffectView.contentView.addSubview(activityIndicator)
+        
+        self.view.addSubview(blurEffectView)
+    }
+    
+    func removeBlurLoading(){
+        if let blurView = self.view.viewWithTag(999){
+            blurView.removeFromSuperview()
+        }
     }
     
     
