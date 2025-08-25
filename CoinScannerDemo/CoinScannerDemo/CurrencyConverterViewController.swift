@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import iOSDropDown
 
 class CurrencyConverterViewController: UIViewController {
     
@@ -15,10 +16,20 @@ class CurrencyConverterViewController: UIViewController {
     
     @IBOutlet weak var fromView: UIView!
     @IBOutlet weak var fromAmountTextField: UITextField!
+    @IBOutlet weak var fromCurrencyDropDown: DropDown!
+    
     
     @IBOutlet weak var toView: UIView!
     
+    @IBOutlet weak var toCurrencyDropDown: DropDown!
+    
     @IBOutlet weak var convertView: UIView!
+    
+    var displayCodes : [String] = []
+    var currenciesCodes : [String] = []
+    
+    var fromCurrencyCode : String = ""
+    var toCurrencyCode : String = ""
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -55,6 +66,14 @@ class CurrencyConverterViewController: UIViewController {
         
         self.makeRoundedView(view: convertView, radius: 30)
         
+        
+        
+        // main
+        
+        self.loadData()
+        self.setupFromCurrencyDropDown()
+        self.setupToCurrencyDropDown()
+        
     }
     
     
@@ -64,6 +83,75 @@ class CurrencyConverterViewController: UIViewController {
             view.layer.cornerRadius = radius
             view.layer.masksToBounds = true
     }
+    
+    
+    // load currencies code data
+    func loadData(){
+        if let url = Bundle.main.url(forResource: "Countries", withExtension: "json"){
+            do{
+                let data = try Data(contentsOf: url)
+                let decoded = try JSONDecoder().decode(CountriesResponse.self, from: data)
+                
+                self.displayCodes = decoded.countries.country.map({
+                    "\($0.countryName) - \($0.currencyCode)"
+                })
+                
+                self.currenciesCodes = decoded.countries.country.map{
+                    $0.currencyCode
+                }
+                
+            }
+            catch let error {
+                print("failed to load currencies data",error.localizedDescription)
+            }
+        }
+    }
+    
+    
+    func setupFromCurrencyDropDown(){
+        fromCurrencyDropDown.optionArray = self.displayCodes
+        
+        fromCurrencyDropDown.layer.cornerRadius = 15
+        fromCurrencyDropDown.layer.masksToBounds = true
+        
+        fromCurrencyDropDown.textColor = .white
+        
+        fromCurrencyDropDown.attributedPlaceholder = NSAttributedString(string: "Select Currency", attributes: [NSAttributedString.Key.foregroundColor: UIColor.white])
+        
+        fromCurrencyDropDown.didSelect(completion: {displayCode , index , id in
+            self.fromCurrencyDropDown.text = displayCode
+            self.fromCurrencyCode = self.currenciesCodes[index]
+        })
+        
+        fromCurrencyDropDown.listDidDisappear(completion: {
+            self.view.endEditing(true)
+        })
+
+
+    }
+    
+    
+    func setupToCurrencyDropDown(){
+        toCurrencyDropDown.optionArray = self.displayCodes
+        
+        toCurrencyDropDown.layer.cornerRadius = 15
+        toCurrencyDropDown.layer.masksToBounds = true
+        
+        toCurrencyDropDown.textColor = .white
+        
+        toCurrencyDropDown.attributedPlaceholder = NSAttributedString(string: "Select Currency", attributes: [NSAttributedString.Key.foregroundColor: UIColor.white])
+        
+        toCurrencyDropDown.didSelect(completion: {displayCode , index , id in
+            self.toCurrencyDropDown.text = displayCode
+            self.toCurrencyCode = self.currenciesCodes[index]
+        })
+        
+        toCurrencyDropDown.listDidDisappear(completion: {
+            self.view.endEditing(true)
+        })
+    }
+    
+    
     
     // back btn
     

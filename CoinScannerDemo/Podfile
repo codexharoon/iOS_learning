@@ -7,5 +7,6 @@ target 'CoinScannerDemo' do
 
   # Pods for CoinScannerDemo
 pod 'Alamofire'
+pod 'iOSDropDown'
 
 end

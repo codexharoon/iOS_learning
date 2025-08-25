@@ -1,16 +1,20 @@
 PODS:
   - Alamofire (5.10.2)
+  - iOSDropDown (0.4.0)
 
 DEPENDENCIES:
   - Alamofire
+  - iOSDropDown
 
 SPEC REPOS:
   trunk:
     - Alamofire
+    - iOSDropDown
 
 SPEC CHECKSUMS:
   Alamofire: 7193b3b92c74a07f85569e1a6c4f4237291e7496
+  iOSDropDown: ce9daa584eaa5567cafc1b633e3cc7eb6d9cea42
 
-PODFILE CHECKSUM: 8d39863880802b7283ea8bbd418744965a4e4a95
+PODFILE CHECKSUM: c4c0ba95cc3f194947f9913d580bcc4e86a8105c
 
 COCOAPODS: 1.16.2
