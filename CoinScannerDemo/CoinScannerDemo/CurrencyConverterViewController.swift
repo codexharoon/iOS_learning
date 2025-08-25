@@ -14,9 +14,7 @@ class CurrencyConverterViewController: UIViewController {
     @IBOutlet weak var backBtn: UIButton!
     
     @IBOutlet weak var fromView: UIView!
-    
     @IBOutlet weak var fromAmountTextField: UITextField!
-    
     
     @IBOutlet weak var toView: UIView!
     
@@ -42,6 +40,11 @@ class CurrencyConverterViewController: UIViewController {
         
         self.fromAmountTextField.layer.cornerRadius = 15
         self.fromAmountTextField.clipsToBounds = true
+        
+        
+        fromAmountTextField.attributedPlaceholder = NSAttributedString(string: "eg: 120", attributes: [
+            .foregroundColor : UIColor.systemGray
+        ])
         
         
         // to view
@@ -73,6 +76,11 @@ class CurrencyConverterViewController: UIViewController {
     // convert value btn
     
     @IBAction func convertValueBtnAction(_ sender: Any) {
+        let ConversionResultVC = self.storyboard?.instantiateViewController(withIdentifier: "ConversionResultViewController") as! ConversionResultViewController
+        
+        ConversionResultVC.modalPresentationStyle = .fullScreen
+        
+        self.present(ConversionResultVC, animated: true)
     }
     
     
