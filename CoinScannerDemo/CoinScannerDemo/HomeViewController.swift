@@ -275,11 +275,17 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
         let tap = UITapGestureRecognizer(target: self, action: #selector(handleCurrencyConversionImageTap))
         
         self.currencyConversionBtn.addGestureRecognizer(tap)
+        self.currencyConversionBtn.isUserInteractionEnabled = true
     }
     
     
     @objc func handleCurrencyConversionImageTap(){
         
+        let CurrencyConverterVC = self.storyboard?.instantiateViewController(withIdentifier: "CurrencyConverterViewController") as! CurrencyConverterViewController
+        
+        CurrencyConverterVC.modalPresentationStyle = .fullScreen
+        
+        self.present(CurrencyConverterVC, animated: true)
     }
     
   
