@@ -11,14 +11,17 @@ import Alamofire
 class HomeViewController: UIViewController, CoinScannerDelegate {
     
     @IBOutlet weak var headerView: UIView!
-    
     @IBOutlet weak var diamondBtn: UIButton!
-    
     @IBOutlet weak var settingsBtn: UIButton!
     
     
     @IBOutlet weak var identifyCoinBtn: UIButton!
-
+    
+    
+    @IBOutlet weak var currencyConversionView: UIView!
+    @IBOutlet weak var currencyConversionBtn: UIImageView!
+    
+    
     @IBOutlet weak var coinScannerImg: UIImageView!
     
     
@@ -52,6 +55,11 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
         
         self.identifyCoinBtn.layer.cornerRadius = 25
         self.identifyCoinBtn.layer.masksToBounds = true
+        
+        
+        // currency conversion
+        
+        self.setupCurrencyCoinViewUI()
         
         
         // coin scanner image view tap button
@@ -251,6 +259,27 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
         coinScanVC.delegate = self
         
         present(coinScanVC, animated: true)
+    }
+    
+    
+    
+    // currency coin
+    
+    func setupCurrencyCoinViewUI(){
+        self.currencyConversionView.layer.cornerRadius = 35
+        self.currencyConversionView.layer.borderColor = UIColor.button.cgColor
+        self.currencyConversionView.layer.borderWidth = 2
+        self.currencyConversionView.layer.masksToBounds = true
+        
+        
+        let tap = UITapGestureRecognizer(target: self, action: #selector(handleCurrencyConversionImageTap))
+        
+        self.currencyConversionBtn.addGestureRecognizer(tap)
+    }
+    
+    
+    @objc func handleCurrencyConversionImageTap(){
+        
     }
     
   
