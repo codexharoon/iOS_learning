@@ -74,6 +74,7 @@ class ConversionResultViewController: UIViewController {
     
 
     @IBAction func doneBtnAction(_ sender: Any) {
+        self.dismiss(animated: true)
     }
     
     

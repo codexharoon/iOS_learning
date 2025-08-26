@@ -242,7 +242,7 @@ class CurrencyConverterViewController: UIViewController {
                     ConversionResultVC.message = data.message
                     ConversionResultVC.rate = String(data.rate)
                     
-                    self.clearAllTextFields()
+//                    self.clearAllTextFields()
                     
                     self.present(ConversionResultVC, animated: true)
                     
