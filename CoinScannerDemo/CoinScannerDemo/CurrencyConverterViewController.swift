@@ -7,6 +7,7 @@
 
 import UIKit
 import iOSDropDown
+import Alamofire
 
 class CurrencyConverterViewController: UIViewController {
     
@@ -28,8 +29,8 @@ class CurrencyConverterViewController: UIViewController {
     var displayCodes : [String] = []
     var currenciesCodes : [String] = []
     
-    var fromCurrencyCode : String = ""
-    var toCurrencyCode : String = ""
+    var fromCurrencyCode : String!
+    var toCurrencyCode : String!
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -74,6 +75,21 @@ class CurrencyConverterViewController: UIViewController {
         self.setupFromCurrencyDropDown()
         self.setupToCurrencyDropDown()
         
+        
+        // handle keyboard
+        
+        let toolbar = UIToolbar()
+        toolbar.sizeToFit()
+        
+        let flexibleSpace = UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil)
+        let doneBtn = UIBarButtonItem(barButtonSystemItem: .done, target: self, action: #selector(donePressed))
+        
+        toolbar.items = [
+            flexibleSpace,
+            doneBtn
+        ]
+        
+        fromAmountTextField.inputAccessoryView = toolbar
     }
     
     
@@ -164,11 +180,194 @@ class CurrencyConverterViewController: UIViewController {
     // convert value btn
     
     @IBAction func convertValueBtnAction(_ sender: Any) {
-        let ConversionResultVC = self.storyboard?.instantiateViewController(withIdentifier: "ConversionResultViewController") as! ConversionResultViewController
         
-        ConversionResultVC.modalPresentationStyle = .fullScreen
+        self.convertCurrencyApiCall()
         
-        self.present(ConversionResultVC, animated: true)
+    }
+    
+    
+    
+    // api call for convert
+    
+    func convertCurrencyApiCall(){
+        
+        guard let from = fromCurrencyCode, !from.isEmpty ,
+              let to = toCurrencyCode , !to.isEmpty ,
+              let amount = fromAmountTextField.text, !amount.isEmpty
+        else {
+            self.showAlert(mesage: "Please fill all fields Correctly")
+            print("Please fill all fields Correctly")
+            return
+        }
+        
+        guard let doubleAmount = Double(amount), amount.count <= 10
+        else {
+            self.showAlert(mesage: "Please enter valid amount")
+            print("Please enter valid amount")
+            return
+        }
+        
+        let url = "https://api-uqm7bmjpbq-uc.a.run.app/convert"
+        
+        let currencyConverterModel = CurrencyConverterModel(from: fromCurrencyCode, to: toCurrencyCode, amount: doubleAmount)
+        
+        do {
+            let encodedData = try JSONEncoder().encode(currencyConverterModel)
+            
+            var request = try URLRequest(url: url, method: .post, headers: [
+                "Content-Type" : "application/json"
+            ])
+            
+            request.httpBody = encodedData
+            
+            self.showBlurLoading()
+            
+            AF.request(
+                request
+            )
+            .validate()
+            .responseDecodable(of: CurrencyConverterResponse.self) {response in
+                
+                self.removeBlurLoading()
+                
+                switch response.result {
+                case .success(let data):
+                    
+                    print(data)
+                    
+                    let ConversionResultVC = self.storyboard?.instantiateViewController(withIdentifier: "ConversionResultViewController") as! ConversionResultViewController
+                    
+                    ConversionResultVC.modalPresentationStyle = .fullScreen
+                    
+                    ConversionResultVC.message = data.message
+                    ConversionResultVC.rate = String(data.rate)
+                    
+                    self.clearAllTextFields()
+                    
+                    self.present(ConversionResultVC, animated: true)
+                    
+                case .failure(let error):
+                    
+                    print(error.localizedDescription)
+                    
+                    if let urlError = error.underlyingError as? URLError{
+                        switch urlError.code {
+                        case .notConnectedToInternet:
+                            DispatchQueue.main.async {
+                                self.showAlert(title: "No Internet",mesage: "Check your internet connection!")
+                            }
+                        
+                        case .timedOut:
+                            DispatchQueue.main.async{
+                                self.showAlert(title: "Request Timeout",mesage: "Check your internet connection!")
+                            }
+                        
+                        case .cannotFindHost, .cannotConnectToHost:
+                            DispatchQueue.main.async{
+                                self.showAlert(title: "Host unreachable",mesage: "Something went wrong...")
+                            }
+                        
+                        default:
+                            print("error",error.localizedDescription)
+                            DispatchQueue.main.async {
+                                self.showAlert(title: "Something went wrong",mesage: "Please try again later...")
+                            }
+                        }
+                    }
+                
+                else if let httpStatusCode = response.response?.statusCode{
+                    print(httpStatusCode)
+                    switch httpStatusCode{
+                    case 400:
+                        DispatchQueue.main.async {
+                            self.showAlert(mesage: "Please type a valid amount!")
+                        }
+                    case 401:
+                        DispatchQueue.main.async {
+                            self.showAlert(mesage: "Unauthorized attempt, please try again")
+                        }
+                    case 404:
+                        DispatchQueue.main.async {
+                            self.showAlert(mesage: "Un-Supported Currency Code")
+                        }
+                    case 500..<599:
+                        DispatchQueue.main.async {
+                            self.showAlert(title: "Something went wrong",mesage: "Please try again later...")
+                        }
+                    default:
+                        print(httpStatusCode)
+                    }
+                }
+                    
+                    
+                }
+                
+                
+            }
+        }
+        catch let error {
+            print("error : ",error.localizedDescription)
+            self.showAlert(title: "Something went wrong",mesage: "Please try again later...")
+        }
+        
+    }
+    
+    
+    func showAlert(title : String = "Alert",mesage : String = "no coin related information found!"){
+        let alert = UIAlertController(title: title, message: mesage, preferredStyle: .alert)
+    
+        alert.addAction(UIAlertAction(title: "OK", style: .cancel, handler: {_ in
+//            self.dismiss(animated: true)
+        }))
+    
+        self.present(alert,animated: true)
+    
+    }
+    
+    
+    // loading
+    
+    func showBlurLoading(){
+        let blurEffect = UIBlurEffect(style: .systemUltraThinMaterialDark)
+        let blurEffectView = UIVisualEffectView(effect: blurEffect)
+        
+        blurEffectView.frame = self.view.bounds
+        blurEffectView.autoresizingMask = [.flexibleWidth,.flexibleHeight]
+        blurEffectView.tag = 999
+        
+        
+        let activityIndicator = UIActivityIndicatorView()
+        activityIndicator.color = .button
+        activityIndicator.center = blurEffectView.contentView.center
+        activityIndicator.style = .large
+        activityIndicator.startAnimating()
+        
+        blurEffectView.contentView.addSubview(activityIndicator)
+        
+        self.view.addSubview(blurEffectView)
+    }
+    
+    func removeBlurLoading(){
+        if let blurView = self.view.viewWithTag(999){
+            blurView.removeFromSuperview()
+        }
+    }
+    
+    
+    func clearAllTextFields(){
+        self.fromAmountTextField.text = ""
+        self.fromCurrencyDropDown.text = ""
+        self.toCurrencyDropDown.text = ""
+        self.fromCurrencyCode = ""
+        self.toCurrencyCode = ""
+    }
+    
+    
+    
+    // handle keyboard
+    
+    @objc func donePressed(){
+        view.endEditing(true)
     }
     
     

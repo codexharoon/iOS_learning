@@ -20,6 +20,9 @@ class ConversionResultViewController: UIViewController {
     
     @IBOutlet weak var doneView: UIView!
     
+    var message : String!
+    var rate : String!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
@@ -41,7 +44,15 @@ class ConversionResultViewController: UIViewController {
         // done btn view
         self.makeRoundedView(view: doneView, radius: 30)
         
+        
+        // main
+        self.messageLabel.text = self.message
+        self.rateLabel.text = self.rate
+        
     }
+    
+    
+    
     
     // make view rounded
     

@@ -239,7 +239,7 @@ open class DropDown: UITextField {
         if height < (keyboardHeight + tableheightX) {
             y = pointToParent.y - tableheightX
         }
-        UIView.animate(withDuration: 0.3,
+        UIView.animate(withDuration: 0.4,
                        delay: 0,
 //                       usingSpringWithDamping: 0.4,
 //                       initialSpringVelocity: 0.1,
@@ -264,7 +264,7 @@ open class DropDown: UITextField {
 
     public func hideList() {
         TableWillDisappearCompletion()
-        UIView.animate(withDuration: 0.5,
+        UIView.animate(withDuration: 0.4,
                        delay: 0.4,
 //                       usingSpringWithDamping: 0.9,
 //                       initialSpringVelocity: 0.1,

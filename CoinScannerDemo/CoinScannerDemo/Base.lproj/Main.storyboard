@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="Y55-Ig-xBw">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="59r-IP-ZID">
     <device id="retina6_3" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
@@ -196,7 +196,7 @@
                                 </constraints>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="DLB-Hg-ORM">
-                                <rect key="frame" x="16" y="423.33333333333331" width="370" height="149.99999999999994"/>
+                                <rect key="frame" x="16" y="423.33333333333331" width="354" height="149.99999999999994"/>
                                 <subviews>
                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="currency-conversion 1" translatesAutoresizingMaskIntoConstraints="NO" id="uRQ-Op-U7Z">
                                         <rect key="frame" x="24" y="35" width="80" height="80"/>
@@ -224,7 +224,7 @@
                                         </variation>
                                     </label>
                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Group 6" translatesAutoresizingMaskIntoConstraints="NO" id="PEE-Z7-ObK">
-                                        <rect key="frame" x="302" y="45" width="60" height="60"/>
+                                        <rect key="frame" x="286" y="45" width="60" height="60"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="60" id="N9m-Xw-LJa">
                                                 <variation key="heightClass=regular-widthClass=regular" constant="80"/>
@@ -289,7 +289,7 @@
                             <constraint firstItem="vk5-HT-UV1" firstAttribute="top" secondItem="3zs-BZ-dk9" secondAttribute="top" id="NwG-5e-WGL"/>
                             <constraint firstItem="NEy-XC-pci" firstAttribute="leading" secondItem="vk5-HT-UV1" secondAttribute="leading" id="Wxm-DH-uNz"/>
                             <constraint firstItem="ucd-3j-HIm" firstAttribute="trailing" secondItem="vk5-HT-UV1" secondAttribute="trailing" id="Xid-K6-ekt"/>
-                            <constraint firstItem="ucd-3j-HIm" firstAttribute="trailing" secondItem="DLB-Hg-ORM" secondAttribute="trailing" constant="16" id="YaN-7X-Hs7">
+                            <constraint firstItem="ucd-3j-HIm" firstAttribute="trailing" secondItem="DLB-Hg-ORM" secondAttribute="trailing" constant="32" id="YaN-7X-Hs7">
                                 <variation key="heightClass=regular-widthClass=regular" constant="64"/>
                             </constraint>
                             <constraint firstItem="DLB-Hg-ORM" firstAttribute="leading" secondItem="ucd-3j-HIm" secondAttribute="leading" constant="16" id="ZZm-pC-fBt">
@@ -569,7 +569,7 @@
                                         </constraints>
                                         <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="15"/>
-                                        <textInputTraits key="textInputTraits" keyboardType="numberPad"/>
+                                        <textInputTraits key="textInputTraits" autocorrectionType="no" spellCheckingType="no" keyboardType="ASCIICapableNumberPad" returnKeyType="done" smartDashesType="no" smartInsertDeleteType="no" smartQuotesType="no"/>
                                     </textField>
                                     <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" usesAttributedText="YES" borderStyle="roundedRect" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="ZMu-Cw-kTy" customClass="JRDropDown">
                                         <rect key="frame" x="16" y="156" width="338" height="60"/>
@@ -580,7 +580,7 @@
                                             </constraint>
                                         </constraints>
                                         <attributedString key="attributedText"/>
-                                        <textInputTraits key="textInputTraits"/>
+                                        <textInputTraits key="textInputTraits" returnKeyType="done"/>
                                         <userDefinedRuntimeAttributes>
                                             <userDefinedRuntimeAttribute type="number" keyPath="listHeight">
                                                 <real key="value" value="200"/>
@@ -604,6 +604,9 @@
                                                 <real key="value" value="25"/>
                                             </userDefinedRuntimeAttribute>
                                             <userDefinedRuntimeAttribute type="boolean" keyPath="handleKeyboard" value="YES"/>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="rowHeight">
+                                                <real key="value" value="50"/>
+                                            </userDefinedRuntimeAttribute>
                                         </userDefinedRuntimeAttributes>
                                     </textField>
                                 </subviews>
@@ -654,7 +657,7 @@
                                             </constraint>
                                         </constraints>
                                         <attributedString key="attributedText"/>
-                                        <textInputTraits key="textInputTraits"/>
+                                        <textInputTraits key="textInputTraits" returnKeyType="done"/>
                                         <userDefinedRuntimeAttributes>
                                             <userDefinedRuntimeAttribute type="number" keyPath="listHeight">
                                                 <real key="value" value="200"/>
@@ -676,6 +679,12 @@
                                             </userDefinedRuntimeAttribute>
                                             <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
                                                 <real key="value" value="25"/>
+                                            </userDefinedRuntimeAttribute>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="rowHeight">
+                                                <real key="value" value="50"/>
+                                            </userDefinedRuntimeAttribute>
+                                            <userDefinedRuntimeAttribute type="color" keyPath="itemsTintColor">
+                                                <color key="value" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                             </userDefinedRuntimeAttribute>
                                         </userDefinedRuntimeAttributes>
                                     </textField>
@@ -881,16 +890,17 @@
                                                                                     <rect key="frame" x="0.0" y="0.0" width="329" height="80"/>
                                                                                     <subviews>
                                                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="key" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="DST-K9-p4m">
-                                                                                            <rect key="frame" x="12" y="18" width="150" height="44"/>
+                                                                                            <rect key="frame" x="12" y="18" width="120" height="44"/>
                                                                                             <constraints>
-                                                                                                <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="150" id="A5b-aA-gzi"/>
-                                                                                                <constraint firstAttribute="width" constant="150" id="xZB-Q8-sor"/>
+                                                                                                <constraint firstAttribute="width" constant="120" id="xZB-Q8-sor">
+                                                                                                    <variation key="heightClass=regular-widthClass=regular" constant="150"/>
+                                                                                                </constraint>
                                                                                             </constraints>
                                                                                             <fontDescription key="fontDescription" type="system" pointSize="20"/>
                                                                                             <nil key="highlightedColor"/>
                                                                                         </label>
                                                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="value" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iTg-d3-fal">
-                                                                                            <rect key="frame" x="270.66666666666669" y="0.0" width="46.333333333333314" height="80"/>
+                                                                                            <rect key="frame" x="142" y="0.0" width="175" height="80"/>
                                                                                             <fontDescription key="fontDescription" type="system" pointSize="20"/>
                                                                                             <nil key="textColor"/>
                                                                                             <nil key="highlightedColor"/>
@@ -900,6 +910,7 @@
                                                                                     <constraints>
                                                                                         <constraint firstAttribute="bottom" secondItem="DST-K9-p4m" secondAttribute="bottom" constant="18" id="42f-e3-hIq"/>
                                                                                         <constraint firstAttribute="trailing" secondItem="iTg-d3-fal" secondAttribute="trailing" constant="12" id="44r-Ai-KhO"/>
+                                                                                        <constraint firstItem="iTg-d3-fal" firstAttribute="leading" secondItem="DST-K9-p4m" secondAttribute="trailing" constant="10" id="AcE-wJ-ulk"/>
                                                                                         <constraint firstItem="DST-K9-p4m" firstAttribute="leading" secondItem="dNA-X1-oxf" secondAttribute="leading" constant="12" id="D3S-Hz-4YR"/>
                                                                                         <constraint firstItem="iTg-d3-fal" firstAttribute="top" secondItem="dNA-X1-oxf" secondAttribute="top" id="Gc6-Rz-H2J"/>
                                                                                         <constraint firstItem="DST-K9-p4m" firstAttribute="top" secondItem="dNA-X1-oxf" secondAttribute="top" constant="18" id="NUK-L3-ls0"/>
@@ -1389,8 +1400,8 @@
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="9qc-Ah-jN2">
                                         <rect key="frame" x="16" y="110" width="338" height="60"/>
                                         <subviews>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="message" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Amp-FH-iBU">
-                                                <rect key="frame" x="16" y="18" width="85.333333333333329" height="24"/>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="message" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Amp-FH-iBU">
+                                                <rect key="frame" x="16" y="5" width="306" height="50"/>
                                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
                                                 <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <nil key="highlightedColor"/>
@@ -1401,11 +1412,14 @@
                                         </subviews>
                                         <color key="backgroundColor" name="PrimaryColor"/>
                                         <constraints>
+                                            <constraint firstItem="Amp-FH-iBU" firstAttribute="top" secondItem="9qc-Ah-jN2" secondAttribute="top" constant="5" id="6ci-ot-8us"/>
+                                            <constraint firstAttribute="bottom" secondItem="Amp-FH-iBU" secondAttribute="bottom" constant="5" id="7zQ-oT-m5r"/>
                                             <constraint firstAttribute="height" constant="60" id="D2U-oD-ly0">
                                                 <variation key="heightClass=regular-widthClass=regular" constant="90"/>
                                             </constraint>
-                                            <constraint firstItem="Amp-FH-iBU" firstAttribute="leading" secondItem="9qc-Ah-jN2" secondAttribute="leading" constant="16" id="YwN-Jz-qLE"/>
+                                            <constraint firstAttribute="trailing" secondItem="Amp-FH-iBU" secondAttribute="trailing" constant="16" id="Gv6-ta-RMJ"/>
                                             <constraint firstItem="Amp-FH-iBU" firstAttribute="centerY" secondItem="9qc-Ah-jN2" secondAttribute="centerY" id="nT8-oS-BLZ"/>
+                                            <constraint firstItem="Amp-FH-iBU" firstAttribute="leading" secondItem="9qc-Ah-jN2" secondAttribute="leading" constant="16" id="rnT-1W-pib"/>
                                         </constraints>
                                     </view>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Rate" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="t3t-Ih-bcW">
