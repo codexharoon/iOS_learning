@@ -13,7 +13,7 @@ protocol ExploreCoinCollectionViewCellDelegate: AnyObject {
 
 class ExploreCoinCollectionViewCell: UICollectionViewCell {
     
-    var delegate : ExploreCoinCollectionViewCellDelegate?
+    var delegate : ExploreCoinCollectionViewCellDelegate!
     
     @IBOutlet weak var titleLabel: UILabel!
     
@@ -34,7 +34,7 @@ class ExploreCoinCollectionViewCell: UICollectionViewCell {
     }
     
     @IBAction func coinInfoBtnAction(_ sender: UIButton) {
-        self.delegate?.didTapCoinInfoButton(for: self)
+        self.delegate.didTapCoinInfoButton(for: self)
     }
     
 }

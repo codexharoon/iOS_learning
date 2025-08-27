@@ -93,6 +93,7 @@ class ExploreCoinViewController: UIViewController, UICollectionViewDelegate, UIC
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "exploreCell", for: indexPath) as! ExploreCoinCollectionViewCell
         
+        cell.delegate = self
         
         let data = coins[indexPath.row]
         
@@ -108,10 +109,15 @@ class ExploreCoinViewController: UIViewController, UICollectionViewDelegate, UIC
         let indexPath = self.collectionView.indexPath(for: cell)!
         
         let data = self.coins[indexPath.row]
-        print("tapped")
-//        let vc = self.storyboard?.instantiateViewController(withIdentifier: "CoinInfoViewController") as! CoinInfoViewController
-//        vc.coinData = data
-//        self.present(vc, animated: true)
+        
+        let exploreInfoVC = self.storyboard?.instantiateViewController(withIdentifier: "ExploreInfoViewController") as! ExploreInfoViewController
+        
+        exploreInfoVC.modalPresentationStyle = .fullScreen
+        
+        exploreInfoVC.image = UIImage(named: data.image)
+        exploreInfoVC.desc = data.description
+        
+        self.present(exploreInfoVC, animated: true)
     }
     
     
@@ -119,7 +125,7 @@ class ExploreCoinViewController: UIViewController, UICollectionViewDelegate, UIC
         
         let isIpad = UIDevice.current.userInterfaceIdiom == .pad
         
-        let height: CGFloat = isIpad ? 180 * 2 : 200
+        let height: CGFloat = isIpad ? 350 : 200
         let width: CGFloat = collectionView.frame.width
         
         return CGSize(width: width, height: height)

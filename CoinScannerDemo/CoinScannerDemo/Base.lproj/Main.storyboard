@@ -354,7 +354,7 @@
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Gc2-rt-549">
                                 <rect key="frame" x="0.0" y="124" width="402" height="682"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="bau-Ru-X1s">
                                 <rect key="frame" x="0.0" y="0.0" width="402" height="110"/>
@@ -487,7 +487,7 @@
                             </view>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="4qX-5z-b2m"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" name="PrimaryColor"/>
                         <constraints>
                             <constraint firstItem="Gc2-rt-549" firstAttribute="top" secondItem="4qX-5z-b2m" secondAttribute="top" id="2HA-RL-yO7"/>
                             <constraint firstAttribute="bottom" secondItem="qlV-1r-rAG" secondAttribute="bottom" id="2xk-gK-32x"/>
@@ -1784,6 +1784,105 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="t8n-Wg-Xs4" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="4370" y="988"/>
+        </scene>
+        <!--Explore Info View Controller-->
+        <scene sceneID="HcQ-Ot-AOH">
+            <objects>
+                <viewController storyboardIdentifier="ExploreInfoViewController" id="fPT-H5-pvq" customClass="ExploreInfoViewController" customModule="CoinScannerDemo" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="CXM-qL-vP6">
+                        <rect key="frame" x="0.0" y="0.0" width="402" height="874"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="wbA-Hb-OUP">
+                                <rect key="frame" x="0.0" y="0.0" width="402" height="116"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Ens-04-aZb">
+                                        <rect key="frame" x="16" y="60" width="40" height="40"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="40" id="Fh6-ve-yQi">
+                                                <variation key="heightClass=regular-widthClass=regular" constant="65"/>
+                                            </constraint>
+                                            <constraint firstAttribute="height" constant="40" id="NeK-Ax-aD7">
+                                                <variation key="heightClass=regular-widthClass=regular" constant="65"/>
+                                            </constraint>
+                                        </constraints>
+                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                        <state key="normal" title="Button" image="back"/>
+                                        <connections>
+                                            <action selector="backBtnAction:" destination="Y55-Ig-xBw" eventType="touchUpInside" id="1rT-Rk-BXh"/>
+                                            <action selector="backBtnAction:" destination="fPT-H5-pvq" eventType="touchUpInside" id="N16-i9-KJ6"/>
+                                            <action selector="backBtnAction:" destination="IQU-WW-Idt" eventType="touchUpInside" id="hAg-0Q-kb2"/>
+                                        </connections>
+                                    </button>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Explore" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4P7-Kf-gJ9">
+                                        <rect key="frame" x="168.33333333333334" y="68" width="65.333333333333343" height="24"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="20"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <nil key="highlightedColor"/>
+                                        <variation key="heightClass=regular-widthClass=regular">
+                                            <fontDescription key="fontDescription" type="system" pointSize="40"/>
+                                        </variation>
+                                    </label>
+                                </subviews>
+                                <color key="backgroundColor" name="SecondaryColor"/>
+                                <constraints>
+                                    <constraint firstItem="4P7-Kf-gJ9" firstAttribute="centerY" secondItem="Ens-04-aZb" secondAttribute="centerY" id="0YF-2L-TDS"/>
+                                    <constraint firstAttribute="bottom" secondItem="Ens-04-aZb" secondAttribute="bottom" constant="16" id="MSM-vi-J0W"/>
+                                    <constraint firstItem="Ens-04-aZb" firstAttribute="leading" secondItem="wbA-Hb-OUP" secondAttribute="leading" constant="16" id="Q3f-jf-eh2"/>
+                                    <constraint firstAttribute="height" constant="116" id="Qx6-VX-w4Q"/>
+                                    <constraint firstItem="4P7-Kf-gJ9" firstAttribute="centerX" secondItem="wbA-Hb-OUP" secondAttribute="centerX" id="n1m-la-4So"/>
+                                </constraints>
+                            </view>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="f6e-ST-7O7">
+                                <rect key="frame" x="16" y="132" width="370" height="128"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="128" id="5NG-9g-xJf"/>
+                                </constraints>
+                            </imageView>
+                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" editable="NO" textAlignment="center" selectable="NO" translatesAutoresizingMaskIntoConstraints="NO" id="JP0-EF-WgH">
+                                <rect key="frame" x="16" y="276" width="370" height="514"/>
+                                <color key="backgroundColor" name="SecondaryColor"/>
+                                <mutableString key="text">Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Nam liber te conscient to factor tum poen legum odioque civiuda.</mutableString>
+                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="19"/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                <variation key="heightClass=regular-widthClass=regular">
+                                    <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="30"/>
+                                </variation>
+                            </textView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="KFM-nI-vie"/>
+                        <color key="backgroundColor" name="PrimaryColor"/>
+                        <constraints>
+                            <constraint firstItem="wbA-Hb-OUP" firstAttribute="top" secondItem="CXM-qL-vP6" secondAttribute="top" id="1lw-tI-RGb"/>
+                            <constraint firstItem="JP0-EF-WgH" firstAttribute="top" secondItem="f6e-ST-7O7" secondAttribute="bottom" constant="16" id="Ib8-4f-6TD">
+                                <variation key="heightClass=regular-widthClass=regular" constant="48"/>
+                            </constraint>
+                            <constraint firstAttribute="trailing" secondItem="wbA-Hb-OUP" secondAttribute="trailing" id="JIn-hD-tw0"/>
+                            <constraint firstItem="wbA-Hb-OUP" firstAttribute="leading" secondItem="CXM-qL-vP6" secondAttribute="leading" id="X92-Gb-eu3"/>
+                            <constraint firstItem="f6e-ST-7O7" firstAttribute="leading" secondItem="KFM-nI-vie" secondAttribute="leading" constant="16" id="coh-5f-FEN"/>
+                            <constraint firstItem="f6e-ST-7O7" firstAttribute="top" secondItem="wbA-Hb-OUP" secondAttribute="bottom" constant="16" id="ujt-kl-1Tg">
+                                <variation key="heightClass=regular-widthClass=regular" constant="48"/>
+                            </constraint>
+                            <constraint firstItem="KFM-nI-vie" firstAttribute="bottom" secondItem="JP0-EF-WgH" secondAttribute="bottom" constant="16" id="ulu-Gl-CEL"/>
+                            <constraint firstItem="KFM-nI-vie" firstAttribute="trailing" secondItem="JP0-EF-WgH" secondAttribute="trailing" constant="16" id="wJh-gr-OSJ">
+                                <variation key="heightClass=regular-widthClass=regular" constant="48"/>
+                            </constraint>
+                            <constraint firstItem="JP0-EF-WgH" firstAttribute="leading" secondItem="KFM-nI-vie" secondAttribute="leading" constant="16" id="wL0-0l-cZd">
+                                <variation key="heightClass=regular-widthClass=regular" constant="48"/>
+                            </constraint>
+                            <constraint firstItem="KFM-nI-vie" firstAttribute="trailing" secondItem="f6e-ST-7O7" secondAttribute="trailing" constant="16" id="yfk-Jx-e5c"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="coinDescTextView" destination="JP0-EF-WgH" id="FEq-kQ-l6v"/>
+                        <outlet property="coinImageView" destination="f6e-ST-7O7" id="c9u-iw-QpK"/>
+                        <outlet property="topView" destination="wbA-Hb-OUP" id="GQV-5o-56r"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="RFC-u7-26k" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="4379" y="2119"/>
         </scene>
         <!--Coin Info View Controller-->
         <scene sceneID="Pi0-gV-UKF">
