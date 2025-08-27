@@ -22,6 +22,9 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
     @IBOutlet weak var currencyConversionBtn: UIImageView!
     
     
+    @IBOutlet weak var seeAllLabel: UILabel!
+    
+    
     @IBOutlet weak var coinScannerImg: UIImageView!
     
     
@@ -60,6 +63,14 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
         // currency conversion
         
         self.setupCurrencyCoinViewUI()
+        
+        
+        // see all
+        
+        let seeAllTap = UITapGestureRecognizer(target: self, action: #selector(handleSeeAllTap))
+        
+        self.seeAllLabel.addGestureRecognizer(seeAllTap)
+        self.seeAllLabel.isUserInteractionEnabled = true
         
         
         // coin scanner image view tap button
@@ -286,6 +297,21 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
         CurrencyConverterVC.modalPresentationStyle = .fullScreen
         
         self.present(CurrencyConverterVC, animated: true)
+    }
+    
+    
+    
+    
+    // see all
+    
+    @objc func handleSeeAllTap(){
+        
+        let exploreCoinVC = self.storyboard?.instantiateViewController(withIdentifier: "ExploreCoinViewController") as! ExploreCoinViewController
+        
+        exploreCoinVC.modalPresentationStyle = .fullScreen
+        
+        self.present(exploreCoinVC, animated: true)
+        
     }
     
   
