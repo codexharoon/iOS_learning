@@ -24,8 +24,13 @@ class ExploreCoinCollectionViewCell: UICollectionViewCell {
     @IBOutlet weak var coinImageView: UIImageView!
     
     
+    @IBOutlet weak var cellView: UIView!
+    
+    
     override func awakeFromNib() {
-        coinImageView.layer.cornerRadius = 10
+        
+        cellView.layer.cornerRadius = 25
+        cellView.layer.masksToBounds = true
     }
     
     @IBAction func coinInfoBtnAction(_ sender: UIButton) {

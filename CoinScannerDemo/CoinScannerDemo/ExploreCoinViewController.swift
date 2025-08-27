@@ -13,7 +13,6 @@ class ExploreCoinViewController: UIViewController, UICollectionViewDelegate, UIC
     @IBOutlet weak var proBtn: UIButton!
     @IBOutlet weak var topView: UIView!
     
-    
     @IBOutlet weak var collectionView: UICollectionView!
     
     var coins : [Coin] = []
@@ -35,6 +34,7 @@ class ExploreCoinViewController: UIViewController, UICollectionViewDelegate, UIC
         
         self.collectionView.delegate = self
         self.collectionView.dataSource = self
+        
         
         // main
         
@@ -119,7 +119,7 @@ class ExploreCoinViewController: UIViewController, UICollectionViewDelegate, UIC
         
         let isIpad = UIDevice.current.userInterfaceIdiom == .pad
         
-        let height: CGFloat = isIpad ? 280 * 2 : 280
+        let height: CGFloat = isIpad ? 180 * 2 : 200
         let width: CGFloat = collectionView.frame.width
         
         return CGSize(width: width, height: height)
