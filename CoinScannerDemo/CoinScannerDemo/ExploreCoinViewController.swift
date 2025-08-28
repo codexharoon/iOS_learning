@@ -130,6 +130,13 @@ class ExploreCoinViewController: UIViewController, UICollectionViewDelegate, UIC
         
         return CGSize(width: width, height: height)
     }
+    
+    
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
+        let isIpad = UIDevice.current.userInterfaceIdiom == .pad
+        
+        return isIpad ? 30 : 20
+    }
 
 
 }

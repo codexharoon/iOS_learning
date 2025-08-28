@@ -28,8 +28,8 @@ class ExploreCoinCollectionViewCell: UICollectionViewCell {
     override func awakeFromNib() {
         
         gradientLayer.colors = [
-            UIColor.red.cgColor,
-            UIColor.black.cgColor
+            #colorLiteral(red: 0.6117647059, green: 0.1215686275, blue: 0.2196078431, alpha: 1).cgColor,
+            #colorLiteral(red: 0.01568627451, green: 0.0431372549, blue: 0.05490196078, alpha: 1).cgColor
         ]
         
         gradientLayer.startPoint = CGPoint(x: 0.5, y: 0.0)
