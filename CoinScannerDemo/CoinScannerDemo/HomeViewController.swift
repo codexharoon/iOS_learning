@@ -11,7 +11,7 @@ import Alamofire
 class HomeViewController: UIViewController, CoinScannerDelegate {
     
     @IBOutlet weak var headerView: UIView!
-    @IBOutlet weak var diamondBtn: UIButton!
+    @IBOutlet weak var proBtn: UIButton!
     @IBOutlet weak var settingsBtn: UIButton!
     
     
@@ -27,22 +27,11 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
     
     @IBOutlet weak var coinScannerImg: UIImageView!
     
-    
-    var activityIndicator : UIActivityIndicatorView!
+    var showpremium = true
     
     override func viewDidLoad() {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
-        
-        // loading
-    
-//        activityIndicator = UIActivityIndicatorView()
-//        activityIndicator.color = .button
-//        activityIndicator.center = self.view.center
-//        activityIndicator.style = .large
-//        activityIndicator.hidesWhenStopped = true
-//        self.view.addSubview(activityIndicator)
-//        self.view.bringSubviewToFront(activityIndicator)
         
         // header view
         
@@ -83,6 +72,35 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
     }
     
     
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        if !isPremiumUser() && showpremium {
+            showpremium = false
+            
+            self.showProVC()
+            
+        }
+    }
+    
+    
+    
+    // pro btn
+    
+    @IBAction func proBtnAction(_ sender: Any) {
+        
+        self.showProVC()
+    }
+    
+    
+    // settings btn
+    
+    
+    @IBAction func settingsBtnAction(_ sender: Any) {
+    }
+    
+    
+    // handle coin scanner
+    
     
     func getMergedCoinImage(image: UIImage) {
         self.getCoinData(image: image)
@@ -92,8 +110,6 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
     
     func getCoinData(image : UIImage){
         DispatchQueue.main.async {
-//            self.activityIndicator.startAnimating()
-//            self.view.isUserInteractionEnabled = false
             self.showBlurLoading()
         }
         
@@ -111,9 +127,6 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
         .validate(statusCode: 200..<300)
         .responseDecodable(of : Either<AnalyzeCoinModel,AnalyzeCoinFailureModel>.self){
             response in
-            
-//            self.activityIndicator.stopAnimating()
-//            self.view.isUserInteractionEnabled = true
             
             self.removeBlurLoading()
             
@@ -231,7 +244,7 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
         blurEffectView.tag = 999
         
         
-        activityIndicator = UIActivityIndicatorView()
+        let activityIndicator = UIActivityIndicatorView()
         activityIndicator.color = .button
         activityIndicator.center = blurEffectView.contentView.center
         activityIndicator.style = .large
@@ -312,6 +325,18 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
         
         self.present(exploreCoinVC, animated: true)
         
+    }
+    
+    
+    
+    // show pro vc
+    
+    func showProVC(){
+        let ProViewController = self.storyboard?.instantiateViewController(withIdentifier: "ProViewController") as! ProViewController
+        
+        ProViewController.modalPresentationStyle = .fullScreen
+        
+        self.present(ProViewController, animated: true)
     }
     
   
