@@ -4,25 +4,29 @@
       "title": "Trade Dollar - 1876",
       "subtitle": "United States Trade Coinage",
       "description": "The Trade Dollar, introduced in 1876 by the United States, was designed to facilitate trade with Asia, particularly China, where silver coins were preferred. Weighing 420 grains and composed of 90% fine silver, this coin was larger and heavier than the standard U.S. dollar, reflecting its purpose for international commerce. The obverse features a seated Liberty, holding a liberty pole and cap in one hand and an olive branch in the other, surrounded by thirteen stars representing the original colonies. The inscription 'IN GOD WE TRUST' and the year 1876 are prominently displayed. The reverse showcases a heraldic eagle with outstretched wings, clutching an olive branch and arrows, encircled by the words 'UNITED STATES OF AMERICA' and 'TRADE DOLLAR.' This design symbolized American strength and peace. Minted until 1885, the Trade Dollar was later demonetized for domestic use due to its undervaluation compared to gold-backed currency. Today, it remains a prized collectible, valued for its historical significance and intricate design, appealing to numismatists and history enthusiasts alike. Its unique role in global trade adds to its enduring legacy.",
-      "image": "us1"
+      "image": "us1",
+      "isFree" : true
     },
     {
       "title": "Kennedy Half Dollar - 1964",
       "subtitle": "Commemorative U.S. Coin",
       "description": "The Kennedy Half Dollar, introduced in 1964, honors the assassinated 35th President of the United States, John F. Kennedy. Issued shortly after his death on November 22, 1963, this coin replaced the Franklin Half Dollar and was minted in 90% silver, weighing 12.5 grams with a diameter of 30.6 mm. The obverse features a left-facing profile of Kennedy, designed by Gilroy Roberts, with the inscriptions 'LIBERTY,' 'IN GOD WE TRUST,' and the year 1964. The reverse, crafted by Frank Gasparro, displays a modified presidential seal featuring an eagle with outstretched wings, holding an olive branch and arrows, encircled by 'UNITED STATES OF AMERICA' and 'HALF DOLLAR.' This design symbolizes peace and strength. Initially popular, the coin's silver content led to hoarding as silver prices rose, reducing its circulation. After 1970, the composition shifted to copper-nickel clad, but the 1964 silver version remains highly sought after by collectors. Its historical significance and Kennedy’s legacy make it a cherished piece in American numismatics.",
-      "image": "us2"
+      "image": "us2",
+      "isFree" : false
     },
     {
       "title": "Morgan Dollar - 1889",
       "subtitle": "Classic U.S. Silver Dollar",
       "description": "The Morgan Dollar, first minted in 1878 and continued through 1889, is one of the most iconic U.S. silver coins, designed by George T. Morgan. Weighing 26.73 grams with a 90% silver composition and a 38.1 mm diameter, it was created to utilize surplus silver from Western mines. The obverse features a left-facing profile of Liberty with a coronet and flowing hair, adorned with a Phrygian cap and surrounded by stars, with 'E PLURIBUS UNUM' and the year 1889. The reverse showcases a detailed eagle with outstretched wings, clutching an olive branch and arrows, encircled by 'UNITED STATES OF AMERICA,' 'ONE DOLLAR,' and 'IN GOD WE TRUST.' This design symbolizes American unity and strength. Production ceased in 1904 but resumed briefly in 1921. The 1889 Morgan Dollar, particularly from the New Orleans Mint, is highly valued by collectors due to its historical context and limited mintage. Its intricate design and silver content make it a staple in numismatic collections, reflecting America’s economic and artistic heritage during the late 19th century.",
-      "image": "us3"
+      "image": "us3",
+      "isFree" : false
     },
     {
       "title": "American Silver Eagle - 1986",
       "subtitle": "Modern Bullion Coin",
       "description": "The American Silver Eagle, introduced in 1986, is the official silver bullion coin of the United States, designed by Adolph A. Weinman and John Mercanti. Struck in 99.9% pure silver with a weight of 31.1 grams and a 40.6 mm diameter, it serves as both an investment and collectible. The obverse features a majestic Walking Liberty, striding forward with an American flag and olive branch, surrounded by stars and inscribed with 'LIBERTY' and 'IN GOD WE TRUST,' dated 1986. The reverse displays a heraldic eagle with a shield, holding an olive branch and arrows, encircled by 'UNITED STATES OF AMERICA,' '1 OZ. FINE SILVER,' and 'ONE DOLLAR.' This design embodies American ideals of freedom and peace. Issued by the U.S. Mint, it remains in production, with the 1986 edition marking its debut. Highly popular among investors and collectors, its pristine condition and legal tender status enhance its value. The coin’s enduring design and silver purity continue to symbolize American strength in the modern era.",
-      "image": "us4"
+      "image": "us4",
+      "isFree" : true
     }
   ]
 }

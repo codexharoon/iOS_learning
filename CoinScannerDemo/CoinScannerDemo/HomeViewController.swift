@@ -33,6 +33,8 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
         
+        handlePurchaseCheck()
+        
         // header view
         
         self.headerView.layer.cornerRadius = 25
@@ -69,6 +71,11 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
         self.coinScannerImg.addGestureRecognizer(tap)
         self.coinScannerImg.isUserInteractionEnabled = true
         
+        
+        
+        // observer
+        NotificationCenter.default.addObserver(self, selector: #selector(handlePurchaseCheck), name: .purchaseCheck, object: nil)
+        
     }
     
     
@@ -77,8 +84,18 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
         if !isPremiumUser() && showpremium {
             showpremium = false
             
-            self.showProVC()
-            
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+                self.showProVC()
+            }
+        }
+    }
+    
+    
+    @objc func handlePurchaseCheck(){
+        if isPremiumUser(){
+            proBtn.isHidden = true
+        }else {
+            proBtn.isHidden = false
         }
     }
     

@@ -21,6 +21,7 @@ class ExploreCoinCollectionViewCell: UICollectionViewCell {
     @IBOutlet weak var coinImageView: UIImageView!
     
     
+    @IBOutlet weak var ProImage: UIImageView!
     @IBOutlet weak var cellView: UIView!
     let gradientLayer = CAGradientLayer()
     

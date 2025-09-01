@@ -16,4 +16,5 @@ struct Coin: Codable {
     let subtitle: String
     let description: String
     let image: String
+    let isFree : Bool
 }

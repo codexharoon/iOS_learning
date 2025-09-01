@@ -17,6 +17,7 @@ class ExploreCoinViewController: UIViewController, UICollectionViewDelegate, UIC
     
     var coins : [Coin] = []
     let coinbtnut : [String] = ["coin info"]
+    var selecteditem: Int = 0
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -93,33 +94,52 @@ class ExploreCoinViewController: UIViewController, UICollectionViewDelegate, UIC
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "exploreCell", for: indexPath) as! ExploreCoinCollectionViewCell
         
-        cell.delegate = self
-        
-        let data = coins[indexPath.row]
+        let data = coins[indexPath.item]
         
         cell.titleLabel.text = data.title
         cell.subTitleLabel.text = data.subtitle
         cell.coinImageView.image = UIImage(named: data.image)
+        
+        if !data.isFree && !isPremiumUser(){
+            cell.ProImage.image = UIImage(named: "proimage")
+            cell.coinInfoBtn.isEnabled = false
+        }
+        else{
+            cell.ProImage.image = nil
+            cell.coinInfoBtn.isEnabled = true
+            cell.delegate = self
+        }
        
         return cell
     }
     
+    // coin info btn tap
     
     func didTapCoinInfoButton(for cell: ExploreCoinCollectionViewCell) {
         let indexPath = self.collectionView.indexPath(for: cell)!
         
-        let data = self.coins[indexPath.row]
+        let data = self.coins[indexPath.item]
         
-        let exploreInfoVC = self.storyboard?.instantiateViewController(withIdentifier: "ExploreInfoViewController") as! ExploreInfoViewController
-        
-        exploreInfoVC.modalPresentationStyle = .fullScreen
-        
-        exploreInfoVC.image = UIImage(named: data.image)
-        exploreInfoVC.desc = data.description
-        
-        self.present(exploreInfoVC, animated: true)
+        self.showExplporeInfoVC(data: data)
     }
     
+    
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        collectionView.deselectItem(at: indexPath, animated: true)
+        
+        let data = self.coins[indexPath.item]
+        
+        if !data.isFree && !isPremiumUser(){
+            self.showProVC()
+        }
+        else{
+            self.showExplporeInfoVC(data: data)
+        }
+        
+    }
+    
+    
+    // cell size
     
     func collectionView(_ collectionView: UICollectionView,layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
         
@@ -131,11 +151,37 @@ class ExploreCoinViewController: UIViewController, UICollectionViewDelegate, UIC
         return CGSize(width: width, height: height)
     }
     
+    // spacing
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
         let isIpad = UIDevice.current.userInterfaceIdiom == .pad
         
         return isIpad ? 30 : 20
+    }
+    
+    
+    // show explore info vc
+    
+    func showExplporeInfoVC(data : Coin){
+        let exploreInfoVC = self.storyboard?.instantiateViewController(withIdentifier: "ExploreInfoViewController") as! ExploreInfoViewController
+        
+        exploreInfoVC.modalPresentationStyle = .fullScreen
+        
+        exploreInfoVC.image = UIImage(named: data.image)
+        exploreInfoVC.desc = data.description
+        
+        self.present(exploreInfoVC, animated: true)
+    }
+    
+    
+    // show pro vc
+    
+    func showProVC(){
+        let ProViewController = self.storyboard?.instantiateViewController(withIdentifier: "ProViewController") as! ProViewController
+        
+        ProViewController.modalPresentationStyle = .fullScreen
+        
+        self.present(ProViewController, animated: true)
     }
 
 

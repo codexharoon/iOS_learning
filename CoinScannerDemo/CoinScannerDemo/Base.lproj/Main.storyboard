@@ -947,10 +947,6 @@
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="AlH-R4-yIk">
                                                     <rect key="frame" x="0.0" y="0.0" width="370" height="250"/>
                                                     <subviews>
-                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="EGn-tm-S1C">
-                                                            <rect key="frame" x="0.0" y="0.0" width="370" height="250"/>
-                                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                                        </imageView>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="252" text="title" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ijf-Kl-XvI">
                                                             <rect key="frame" x="16" y="16" width="34" height="21.666666666666671"/>
                                                             <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
@@ -996,6 +992,10 @@
                                                                 </constraint>
                                                             </constraints>
                                                         </imageView>
+                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="EGn-tm-S1C">
+                                                            <rect key="frame" x="0.0" y="0.0" width="370" height="250"/>
+                                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        </imageView>
                                                     </subviews>
                                                     <color key="backgroundColor" name="SecondaryColor"/>
                                                     <constraints>
@@ -1029,6 +1029,7 @@
                                         </collectionViewCellContentView>
                                         <size key="customSize" width="370" height="250"/>
                                         <connections>
+                                            <outlet property="ProImage" destination="EGn-tm-S1C" id="w55-x4-Vw9"/>
                                             <outlet property="cellView" destination="AlH-R4-yIk" id="12R-xj-3fh"/>
                                             <outlet property="coinImageView" destination="LlO-Di-bQX" id="mRD-HS-8jJ"/>
                                             <outlet property="coinInfoBtn" destination="XZE-tv-wya" id="I6Y-lL-zIp"/>
