@@ -127,6 +127,11 @@ class HomeViewController: UIViewController, CoinScannerDelegate, UICollectionVie
     
     
     @IBAction func settingsBtnAction(_ sender: Any) {
+        let SettingsVC = self.storyboard?.instantiateViewController(withIdentifier: "SettingsViewController") as! SettingsViewController
+        
+        SettingsVC.modalPresentationStyle = .fullScreen
+        
+        self.present(SettingsVC, animated: true)
     }
     
     
