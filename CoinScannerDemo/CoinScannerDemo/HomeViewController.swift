@@ -8,7 +8,7 @@
 import UIKit
 import Alamofire
 
-class HomeViewController: UIViewController, CoinScannerDelegate {
+class HomeViewController: UIViewController, CoinScannerDelegate, UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout,ExploreCoinCollectionViewCellDelegate {
     
     @IBOutlet weak var headerView: UIView!
     @IBOutlet weak var proBtn: UIButton!
@@ -23,6 +23,8 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
     
     
     @IBOutlet weak var seeAllLabel: UILabel!
+    @IBOutlet weak var exploreCoinCollectionView: UICollectionView!
+    var coins : [Coin] = []
     
     
     @IBOutlet weak var coinScannerImg: UIImageView!
@@ -62,6 +64,14 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
         self.seeAllLabel.isUserInteractionEnabled = true
         
         
+        // explore coin collection view
+        
+        self.exploreCoinCollectionView.delegate = self
+        self.exploreCoinCollectionView.dataSource = self
+        
+        self.loadData()
+        
+        
         // coin scanner image view tap button
         
         let tap = UITapGestureRecognizer(target: self, action: #selector(handleCoinScanImageTap))
@@ -74,7 +84,7 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
         // observer
         NotificationCenter.default.addObserver(self, selector: #selector(handlePurchaseCheck), name: .purchaseCheck, object: nil)
         
-        self.handlePurchaseCheck()
+//        self.handlePurchaseCheck()
         
     }
     
@@ -88,6 +98,8 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
                 self.showProVC()
             }
         }
+        
+        self.handlePurchaseCheck()
     }
     
     
@@ -97,6 +109,8 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
         }else {
             proBtn.isHidden = false
         }
+        
+        self.exploreCoinCollectionView.reloadData()
     }
     
     
@@ -362,6 +376,106 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
         
     }
     
+    
+    // explore coin collection view
+    
+    // load data
+    
+    func loadData(){
+        if let url = Bundle.main.url(forResource: "Coins", withExtension: "json"){
+            do{
+                let data = try Data(contentsOf: url)
+                let decoded = try JSONDecoder().decode(CoinData.self, from: data)
+                
+                DispatchQueue.main.async {
+                    self.coins = Array(decoded.coins[0..<2])
+                    self.exploreCoinCollectionView.reloadData()
+                }
+            }
+            catch let error {
+                print("unable to load the coins data...",error.localizedDescription)
+            }
+        }
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        return coins.count
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "exploreCell", for: indexPath) as! ExploreCoinCollectionViewCell
+        
+        let data = coins[indexPath.item]
+        
+        cell.titleLabel.text = data.title
+        cell.subTitleLabel.text = data.subtitle
+        cell.coinImageView.image = UIImage(named: data.image)
+        
+        if !data.isFree && !isPremiumUser(){
+            cell.ProImage.image = UIImage(named: "proimage")
+            cell.coinInfoBtn.isEnabled = false
+        }
+        else{
+            cell.ProImage.image = nil
+            cell.coinInfoBtn.isEnabled = true
+            cell.delegate = self
+        }
+       
+        return cell
+    }
+    
+    // coin info btn tap
+    
+    func didTapCoinInfoButton(for cell: ExploreCoinCollectionViewCell) {
+        let indexPath = self.exploreCoinCollectionView.indexPath(for: cell)!
+        
+        let data = self.coins[indexPath.item]
+        
+        self.showExplporeInfoVC(data: data)
+    }
+    
+    
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        collectionView.deselectItem(at: indexPath, animated: true)
+        
+        let data = self.coins[indexPath.item]
+        
+        if !data.isFree && !isPremiumUser(){
+            self.showProVC()
+        }
+        else{
+            self.showExplporeInfoVC(data: data)
+        }
+        
+    }
+    
+    
+    // cell size
+    
+    func collectionView(_ collectionView: UICollectionView,layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+        
+        let isIpad = UIDevice.current.userInterfaceIdiom == .pad
+        
+        let height: CGFloat = collectionView.frame.height
+        let width: CGFloat = isIpad ? 600 : 300
+        
+        return CGSize(width: width, height: height)
+    }
+    
+    
+    
+    // show explore info vc
+    
+    func showExplporeInfoVC(data : Coin){
+        let exploreInfoVC = self.storyboard?.instantiateViewController(withIdentifier: "ExploreInfoViewController") as! ExploreInfoViewController
+        
+        exploreInfoVC.modalPresentationStyle = .fullScreen
+        
+        exploreInfoVC.image = UIImage(named: data.image)
+        exploreInfoVC.desc = data.description
+        
+        self.present(exploreInfoVC, animated: true)
+    }
     
     
     // show pro vc

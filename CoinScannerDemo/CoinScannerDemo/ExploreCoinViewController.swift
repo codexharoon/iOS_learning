@@ -16,8 +16,6 @@ class ExploreCoinViewController: UIViewController, UICollectionViewDelegate, UIC
     @IBOutlet weak var collectionView: UICollectionView!
     
     var coins : [Coin] = []
-    let coinbtnut : [String] = ["coin info"]
-    var selecteditem: Int = 0
     
     override func viewDidLoad() {
         super.viewDidLoad()
