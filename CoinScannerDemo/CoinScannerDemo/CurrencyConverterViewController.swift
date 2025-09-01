@@ -180,8 +180,19 @@ class CurrencyConverterViewController: UIViewController {
     // convert value btn
     
     @IBAction func convertValueBtnAction(_ sender: Any) {
+        let count = UserDefaults.standard.integer(forKey: UserDefKeys.currencyConvertCount)
         
-        self.convertCurrencyApiCall()
+        if isPremiumUser(){
+            self.convertCurrencyApiCall()
+        }else{
+            
+            if count < 2 {
+                self.convertCurrencyApiCall()
+            }
+            else{
+                self.showProVC()
+            }
+        }
         
     }
     
@@ -229,6 +240,12 @@ class CurrencyConverterViewController: UIViewController {
             .responseDecodable(of: CurrencyConverterResponse.self) {response in
                 
                 self.removeBlurLoading()
+                
+                // save free convert in userDeafult
+                
+                let count = UserDefaults.standard.integer(forKey: UserDefKeys.currencyConvertCount)
+                
+                UserDefaults.standard.set(count+1, forKey: UserDefKeys.currencyConvertCount)
                 
                 switch response.result {
                 case .success(let data):
@@ -360,6 +377,18 @@ class CurrencyConverterViewController: UIViewController {
         self.toCurrencyDropDown.text = ""
         self.fromCurrencyCode = ""
         self.toCurrencyCode = ""
+    }
+    
+    
+    
+    // show pro vc
+    
+    func showProVC(){
+        let ProViewController = self.storyboard?.instantiateViewController(withIdentifier: "ProViewController") as! ProViewController
+        
+        ProViewController.modalPresentationStyle = .fullScreen
+        
+        self.present(ProViewController, animated: true)
     }
     
     
