@@ -241,14 +241,12 @@ class CurrencyConverterViewController: UIViewController {
                 
                 self.removeBlurLoading()
                 
-                // save free convert in userDeafult
-                
-                let count = UserDefaults.standard.integer(forKey: UserDefKeys.currencyConvertCount)
-                
-                UserDefaults.standard.set(count+1, forKey: UserDefKeys.currencyConvertCount)
-                
                 switch response.result {
                 case .success(let data):
+                    
+                    // save free convert in userDeafult
+                    let count = UserDefaults.standard.integer(forKey: UserDefKeys.currencyConvertCount)
+                    UserDefaults.standard.set(count+1, forKey: UserDefKeys.currencyConvertCount)
                     
                     print(data)
                     

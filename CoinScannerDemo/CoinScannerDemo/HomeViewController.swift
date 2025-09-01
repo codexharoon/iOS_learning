@@ -120,12 +120,25 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
     
     
     func getMergedCoinImage(image: UIImage) {
-        self.getCoinData(image: image)
+        let count = UserDefaults.standard.integer(forKey: UserDefKeys.coinScanCount)
+        
+        if isPremiumUser() {
+            self.getCoinData(image: image)
+        }else{
+            if count < 2 {
+                self.getCoinData(image: image)
+            }
+            else {
+                self.showProVC()
+            }
+        }
+        
     }
     
     // api call
     
     func getCoinData(image : UIImage){
+        
         DispatchQueue.main.async {
             self.showBlurLoading()
         }
@@ -149,6 +162,11 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
             
             switch response.result {
                 case .success(let result):
+                
+                // save free scan in userDeafult
+                let count = UserDefaults.standard.integer(forKey: UserDefKeys.coinScanCount)
+                UserDefaults.standard.set(count+1, forKey: UserDefKeys.coinScanCount)
+                
                     if let analyzeCoinResult = result.asFirst{
                         
                         if analyzeCoinResult.success{

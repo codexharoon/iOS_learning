@@ -411,15 +411,14 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     
     
     @IBAction func nextBtnAction(_ sender: Any) {
-        
         if let frontImage = frontImageView.image,
            let backImage = backImageView.image{
             
             guard let mergedImage = self.mergeImagesSideBySide(frontImage: frontImage, backImage: backImage) else {return}
             
-            self.delegate?.getMergedCoinImage(image: mergedImage)
-            
             self.dismiss(animated: true)
+            
+            self.delegate?.getMergedCoinImage(image: mergedImage)
         }
     }
     
