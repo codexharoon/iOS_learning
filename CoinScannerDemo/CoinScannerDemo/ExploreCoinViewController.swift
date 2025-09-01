@@ -40,6 +40,29 @@ class ExploreCoinViewController: UIViewController, UICollectionViewDelegate, UIC
         // main
         
         self.loadData()
+        
+        
+        // purchase check observer
+        NotificationCenter.default.addObserver(self, selector: #selector(handlePurchaseCheck), name: .purchaseCheck, object: nil)
+    }
+    
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        
+        self.handlePurchaseCheck()
+    }
+    
+    
+    @objc func handlePurchaseCheck(){
+        if isPremiumUser(){
+            self.proBtn.isHidden = true
+        }
+        else{
+            self.proBtn.isHidden = false
+        }
+        
+        self.collectionView.reloadData()
     }
     
     
@@ -61,6 +84,7 @@ class ExploreCoinViewController: UIViewController, UICollectionViewDelegate, UIC
     // pro btn
     
     @IBAction func proBtnAction(_ sender: Any) {
+        self.showProVC()
     }
     
     

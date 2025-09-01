@@ -53,6 +53,7 @@ class ProViewController: UIViewController, UICollectionViewDelegate, UICollectio
         // collection view
         self.plansCollectionView.delegate = self
         self.plansCollectionView.dataSource = self
+        
         NotificationCenter.default.addObserver(self, selector: #selector(loadProduct(notifiaction: )), name: .loadProduct, object: nil)
         
         

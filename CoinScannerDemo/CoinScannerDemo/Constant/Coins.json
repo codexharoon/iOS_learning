@@ -26,7 +26,7 @@
       "subtitle": "Modern Bullion Coin",
       "description": "The American Silver Eagle, introduced in 1986, is the official silver bullion coin of the United States, designed by Adolph A. Weinman and John Mercanti. Struck in 99.9% pure silver with a weight of 31.1 grams and a 40.6 mm diameter, it serves as both an investment and collectible. The obverse features a majestic Walking Liberty, striding forward with an American flag and olive branch, surrounded by stars and inscribed with 'LIBERTY' and 'IN GOD WE TRUST,' dated 1986. The reverse displays a heraldic eagle with a shield, holding an olive branch and arrows, encircled by 'UNITED STATES OF AMERICA,' '1 OZ. FINE SILVER,' and 'ONE DOLLAR.' This design embodies American ideals of freedom and peace. Issued by the U.S. Mint, it remains in production, with the 1986 edition marking its debut. Highly popular among investors and collectors, its pristine condition and legal tender status enhance its value. The coin’s enduring design and silver purity continue to symbolize American strength in the modern era.",
       "image": "us4",
-      "isFree" : true
+      "isFree" : false
     }
   ]
 }

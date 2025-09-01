@@ -46,8 +46,8 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     
     @IBOutlet weak var cameraBtnView: UIView!
     
-    var frontImageRemoveBtn: UIButton!
-    var backImageRemoveBtn: UIButton!
+//    var frontImageRemoveBtn: UIButton!
+//    var backImageRemoveBtn: UIButton!
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)

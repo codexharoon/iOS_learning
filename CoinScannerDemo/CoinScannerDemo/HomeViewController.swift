@@ -33,8 +33,6 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
         
-        handlePurchaseCheck()
-        
         // header view
         
         self.headerView.layer.cornerRadius = 25
@@ -75,6 +73,8 @@ class HomeViewController: UIViewController, CoinScannerDelegate {
         
         // observer
         NotificationCenter.default.addObserver(self, selector: #selector(handlePurchaseCheck), name: .purchaseCheck, object: nil)
+        
+        self.handlePurchaseCheck()
         
     }
     
