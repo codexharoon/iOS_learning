@@ -207,7 +207,9 @@
                                                                     <constraint firstItem="mrv-IA-yF4" firstAttribute="centerX" secondItem="NEy-XC-pci" secondAttribute="centerX" id="K5l-9T-afL"/>
                                                                     <constraint firstAttribute="width" secondItem="NEy-XC-pci" secondAttribute="height" multiplier="131:80" id="TQS-Ot-S6j"/>
                                                                     <constraint firstItem="D62-Kx-fm1" firstAttribute="top" secondItem="ahB-6l-PXN" secondAttribute="bottom" constant="8" symbolic="YES" id="UIj-yX-2oi"/>
-                                                                    <constraint firstItem="ahB-6l-PXN" firstAttribute="centerX" secondItem="mrv-IA-yF4" secondAttribute="centerX" constant="-65" id="UnO-jn-uCj"/>
+                                                                    <constraint firstItem="ahB-6l-PXN" firstAttribute="centerX" secondItem="mrv-IA-yF4" secondAttribute="centerX" constant="-65" id="UnO-jn-uCj">
+                                                                        <variation key="heightClass=regular-widthClass=regular" constant="-120"/>
+                                                                    </constraint>
                                                                     <constraint firstItem="ahB-6l-PXN" firstAttribute="width" secondItem="mrv-IA-yF4" secondAttribute="width" multiplier="0.515235" id="ej8-aK-Szf"/>
                                                                     <constraint firstItem="ahB-6l-PXN" firstAttribute="centerY" secondItem="NEy-XC-pci" secondAttribute="centerY" id="hK7-WS-Z6P"/>
                                                                     <constraint firstItem="ahB-6l-PXN" firstAttribute="leading" secondItem="D62-Kx-fm1" secondAttribute="leading" id="hsK-Zy-2y3"/>
@@ -551,7 +553,7 @@
                                         </connections>
                                     </button>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Scan Coin" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qcf-yh-qOZ">
-                                        <rect key="frame" x="156.66666666666666" y="58" width="89" height="32"/>
+                                        <rect key="frame" x="156.66666666666663" y="58" width="89.000000000000028" height="32"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="20"/>
                                         <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <nil key="highlightedColor"/>
@@ -1046,7 +1048,7 @@
                                         </connections>
                                     </button>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Explore" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Tf7-dM-h6R">
-                                        <rect key="frame" x="168.33333333333334" y="68" width="65.333333333333343" height="24"/>
+                                        <rect key="frame" x="168.33333333333337" y="68" width="65.333333333333314" height="24"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="20"/>
                                         <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <nil key="highlightedColor"/>
@@ -1309,7 +1311,7 @@
                                                                 </variation>
                                                             </label>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="✅ Early access to newly detected coins" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="eOO-LU-47w">
-                                                                <rect key="frame" x="0.0" y="24.333333333333336" width="370" height="20.333333333333336"/>
+                                                                <rect key="frame" x="0.0" y="40" width="370" height="36"/>
                                                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                                 <fontDescription key="fontDescription" type="system" weight="medium" pointSize="17"/>
                                                                 <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -1319,7 +1321,7 @@
                                                                 </variation>
                                                             </label>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="✅ Personalized coin collection" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="mBH-Uk-T84">
-                                                                <rect key="frame" x="0.0" y="48.666666666666664" width="370" height="20.333333333333336"/>
+                                                                <rect key="frame" x="0.0" y="80" width="370" height="36"/>
                                                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                                 <fontDescription key="fontDescription" type="system" weight="medium" pointSize="17"/>
                                                                 <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -2418,7 +2420,7 @@
                                         </connections>
                                     </button>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Explore" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4P7-Kf-gJ9">
-                                        <rect key="frame" x="168.33333333333334" y="68" width="65.333333333333343" height="24"/>
+                                        <rect key="frame" x="168.33333333333337" y="68" width="65.333333333333314" height="24"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="20"/>
                                         <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <nil key="highlightedColor"/>
@@ -2591,7 +2593,9 @@
                                         <rect key="frame" x="16" y="280" width="370" height="300"/>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <constraints>
-                                            <constraint firstAttribute="height" constant="300" id="6xY-ve-hcM"/>
+                                            <constraint firstAttribute="height" constant="300" id="6xY-ve-hcM">
+                                                <variation key="heightClass=regular-widthClass=regular" constant="500"/>
+                                            </constraint>
                                         </constraints>
                                         <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="e05-De-2FR">
                                             <size key="itemSize" width="370" height="60"/>
@@ -2622,7 +2626,7 @@
                                                                     </constraints>
                                                                 </imageView>
                                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Share App" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="eEs-d4-kTl">
-                                                                    <rect key="frame" x="57.000000000000007" y="19.666666666666668" width="83.666666666666686" height="21.000000000000004"/>
+                                                                    <rect key="frame" x="57.000000000000007" y="19.333333333333329" width="83.666666666666686" height="21.666666666666671"/>
                                                                     <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                                     <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                     <nil key="highlightedColor"/>
