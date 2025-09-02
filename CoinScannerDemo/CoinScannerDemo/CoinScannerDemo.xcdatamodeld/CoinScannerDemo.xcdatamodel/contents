@@ -1,4 +1,19 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="1" systemVersion="11A491" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithCloudKit="false" userDefinedModelVersionIdentifier="">
-    <elements/>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="23788.4" systemVersion="24F74" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="CoinCollection" representedClassName="CoinCollection" syncable="YES" codeGenerationType="class">
+        <attribute name="alignment" optional="YES" attributeType="String"/>
+        <attribute name="calligraphy" optional="YES" attributeType="String"/>
+        <attribute name="coinName" optional="YES" attributeType="String"/>
+        <attribute name="coinType" optional="YES" attributeType="String"/>
+        <attribute name="country" optional="YES" attributeType="String"/>
+        <attribute name="diameter" optional="YES" attributeType="String"/>
+        <attribute name="edgeType" optional="YES" attributeType="String"/>
+        <attribute name="history" optional="YES" attributeType="String"/>
+        <attribute name="id" optional="YES" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="imageData" optional="YES" attributeType="Binary"/>
+        <attribute name="inscription" optional="YES" attributeType="String"/>
+        <attribute name="monogram" optional="YES" attributeType="String"/>
+        <attribute name="yearOfIssue" optional="YES" attributeType="String"/>
+        <attribute name="yearOfMinting" optional="YES" attributeType="String"/>
+    </entity>
 </model>

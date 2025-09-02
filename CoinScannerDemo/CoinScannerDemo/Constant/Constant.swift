@@ -35,7 +35,7 @@ func isPremiumUser() -> Bool {
     if userDefault.bool(forKey: IS_SUBSCRIBED_USER) == true {
         return true
     }
-    return false
+    return true
 }
 
 

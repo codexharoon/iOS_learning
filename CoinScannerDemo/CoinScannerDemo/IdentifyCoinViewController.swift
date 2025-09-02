@@ -6,10 +6,9 @@
 //
 
 import UIKit
+import SVProgressHUD
 
 class IdentifyCoinViewController: UIViewController, UICollectionViewDelegate, UICollectionViewDataSource, UICollectionViewDelegateFlowLayout {
-    
-    var coinData : AnalyzeCoinModel!
     
     @IBOutlet weak var topView: UIView!
     @IBOutlet weak var backBtn: UIButton!
@@ -49,6 +48,10 @@ class IdentifyCoinViewController: UIViewController, UICollectionViewDelegate, UI
     @IBOutlet weak var docBtn: UIButton!
     @IBOutlet weak var shareBtn: UIButton!
     
+    var coinData : AnalyzeCoinModel!
+    var coinCollectionData : CoinCollection?
+    
+    
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -66,6 +69,10 @@ class IdentifyCoinViewController: UIViewController, UICollectionViewDelegate, UI
         // main
         
         self.mergedImageView.image = self.mergedImage
+        
+        if let data = self.coinCollectionData {
+            self.changeCollectBtnUI()
+        }
         
         self.setDataToUI()
         
@@ -204,6 +211,55 @@ class IdentifyCoinViewController: UIViewController, UICollectionViewDelegate, UI
     // collect btn
     
     @IBAction func collectBtnAction(_ sender: Any) {
+        
+        if let data = self.coinCollectionData{
+            
+            SVProgressHUD.show()
+            
+            Manager.shared.removeCoinCollection(coinCollection: data)
+            
+            DispatchQueue.main.async {
+                self.collectBtn.setTitle("Collect it", for: .normal)
+                self.collectBtn.backgroundColor = #colorLiteral(red: 1, green: 0.7179999948, blue: 0.0120000001, alpha: 1)
+                self.collectBtn.tintColor = #colorLiteral(red: 1, green: 0.7179999948, blue: 0.0120000001, alpha: 1)
+                
+                SVProgressHUD.dismiss()
+            }
+            
+            self.coinCollectionData = nil
+            return
+        }
+        
+        guard let image = mergedImage else {
+            print("no merged image")
+            return
+        }
+        
+        SVProgressHUD.show(withStatus: "Collecting...")
+        
+        self.coinCollectionData = Manager.shared.addCoinCollection(image: image, coinData: coinData)
+        
+        self.changeCollectBtnUI()
+    
+        SVProgressHUD.dismiss()
+        
+        // testing / checking...
+        let d = Manager.shared.fetchAllCoinCollectionData()
+        print(d)
+        
+        print(d.count)
+        
+    }
+    
+    
+    
+    func changeCollectBtnUI(){
+        DispatchQueue.main.async {
+            self.collectBtn.setTitle("Collected", for: .normal)
+            self.collectBtn.backgroundColor = UIColor.clear
+            self.collectBtn.layer.borderColor = #colorLiteral(red: 1, green: 0.7179999948, blue: 0.0120000001, alpha: 1)
+            self.collectBtn.layer.borderWidth = 1
+        }
     }
     
     // doc btn

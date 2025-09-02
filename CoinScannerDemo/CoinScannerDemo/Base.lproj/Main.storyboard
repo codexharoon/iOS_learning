@@ -553,7 +553,7 @@
                                         </connections>
                                     </button>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Scan Coin" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qcf-yh-qOZ">
-                                        <rect key="frame" x="156.66666666666663" y="58" width="89.000000000000028" height="32"/>
+                                        <rect key="frame" x="156.66666666666666" y="58" width="89" height="32"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="20"/>
                                         <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <nil key="highlightedColor"/>
@@ -1048,7 +1048,7 @@
                                         </connections>
                                     </button>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Explore" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Tf7-dM-h6R">
-                                        <rect key="frame" x="168.33333333333337" y="68" width="65.333333333333314" height="24"/>
+                                        <rect key="frame" x="168.33333333333334" y="68" width="65.333333333333343" height="24"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="20"/>
                                         <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <nil key="highlightedColor"/>
@@ -1745,7 +1745,7 @@
                                                                                             <fontDescription key="fontDescription" type="system" pointSize="20"/>
                                                                                             <nil key="highlightedColor"/>
                                                                                         </label>
-                                                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="value" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iTg-d3-fal">
+                                                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="value" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="iTg-d3-fal">
                                                                                             <rect key="frame" x="142" y="0.0" width="175" height="80"/>
                                                                                             <fontDescription key="fontDescription" type="system" pointSize="20"/>
                                                                                             <nil key="textColor"/>
@@ -1834,8 +1834,8 @@
                                                                         <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                                         <nil key="highlightedColor"/>
                                                                     </label>
-                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="InscriptionLabel" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Rry-ZW-WaE">
-                                                                        <rect key="frame" x="178" y="0.0" width="139" height="60"/>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="InscriptionLabel" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="Rry-ZW-WaE">
+                                                                        <rect key="frame" x="120.66666666666664" y="0.0" width="196.33333333333337" height="60"/>
                                                                         <fontDescription key="fontDescription" type="system" pointSize="20"/>
                                                                         <color key="textColor" name="ButtonColor"/>
                                                                         <nil key="highlightedColor"/>
@@ -1850,6 +1850,7 @@
                                                                     <constraint firstItem="GEK-H3-jNj" firstAttribute="leading" secondItem="qoF-Qh-VLx" secondAttribute="leading" constant="12" id="H6C-X1-eTv"/>
                                                                     <constraint firstItem="GEK-H3-jNj" firstAttribute="top" secondItem="qoF-Qh-VLx" secondAttribute="top" constant="18" id="gel-5g-fyE"/>
                                                                     <constraint firstItem="Rry-ZW-WaE" firstAttribute="top" secondItem="qoF-Qh-VLx" secondAttribute="top" id="yiV-0v-XUz"/>
+                                                                    <constraint firstItem="Rry-ZW-WaE" firstAttribute="leading" secondItem="GEK-H3-jNj" secondAttribute="trailing" constant="12" id="zam-Pd-VCK"/>
                                                                 </constraints>
                                                             </view>
                                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="5DU-yd-pZd">
@@ -1864,8 +1865,8 @@
                                                                         <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                                         <nil key="highlightedColor"/>
                                                                     </label>
-                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="mintingLabel" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fcm-nh-DFV">
-                                                                        <rect key="frame" x="204" y="0.0" width="113" height="60"/>
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="mintingLabel" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="fcm-nh-DFV">
+                                                                        <rect key="frame" x="160.33333333333337" y="0.0" width="156.66666666666663" height="60"/>
                                                                         <fontDescription key="fontDescription" type="system" pointSize="20"/>
                                                                         <color key="textColor" name="ButtonColor"/>
                                                                         <nil key="highlightedColor"/>
@@ -1881,6 +1882,7 @@
                                                                     <constraint firstItem="oxe-vZ-DlA" firstAttribute="leading" secondItem="5DU-yd-pZd" secondAttribute="leading" constant="12" id="TuV-Eb-6cY"/>
                                                                     <constraint firstAttribute="bottom" secondItem="fcm-nh-DFV" secondAttribute="bottom" id="eN1-5D-TaA"/>
                                                                     <constraint firstItem="fcm-nh-DFV" firstAttribute="top" secondItem="5DU-yd-pZd" secondAttribute="top" id="fzu-5M-Ewb"/>
+                                                                    <constraint firstItem="fcm-nh-DFV" firstAttribute="leading" secondItem="oxe-vZ-DlA" secondAttribute="trailing" constant="12" id="qCA-kc-flu"/>
                                                                 </constraints>
                                                             </view>
                                                         </subviews>
@@ -1919,7 +1921,7 @@
                                                                         <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                                         <nil key="highlightedColor"/>
                                                                     </label>
-                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="monogramLabel" textAlignment="right" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="fvM-ad-HuY">
+                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="monogramLabel" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="fvM-ad-HuY">
                                                                         <rect key="frame" x="124.33333333333336" y="0.0" width="192.66666666666663" height="60"/>
                                                                         <fontDescription key="fontDescription" type="system" pointSize="20"/>
                                                                         <color key="textColor" name="ButtonColor"/>
@@ -2070,16 +2072,17 @@
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="pCV-DL-l5J">
                                 <rect key="frame" x="0.0" y="722" width="393" height="130"/>
                                 <subviews>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="RXB-Ix-gaO">
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="RXB-Ix-gaO">
                                         <rect key="frame" x="20" y="30" width="180" height="50"/>
+                                        <color key="backgroundColor" name="ButtonColor"/>
                                         <constraints>
                                             <constraint firstAttribute="width" constant="180" id="cMZ-1Y-y0W"/>
                                             <constraint firstAttribute="height" constant="50" id="dqs-nh-Hf5"/>
                                         </constraints>
-                                        <color key="tintColor" name="ButtonColor"/>
-                                        <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="filled" image="search-interface-symbol (1) 7 (1)" title="Collect it" imagePadding="40">
-                                            <color key="baseBackgroundColor" name="ButtonColor"/>
+                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="40" maxY="0.0"/>
+                                        <state key="normal" title="Collect it" image="search-interface-symbol (1) 7 (1)"/>
+                                        <buttonConfiguration key="configuration" style="plain" image="search-interface-symbol (1) 7 (1)" title="Collect it" imagePadding="40">
+                                            <color key="baseForegroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         </buttonConfiguration>
                                         <connections>
                                             <action selector="collectBtnAction:" destination="5Zu-PD-ume" eventType="touchUpInside" id="ugd-OB-XMd"/>
@@ -2420,7 +2423,7 @@
                                         </connections>
                                     </button>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Explore" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4P7-Kf-gJ9">
-                                        <rect key="frame" x="168.33333333333337" y="68" width="65.333333333333314" height="24"/>
+                                        <rect key="frame" x="168.33333333333334" y="68" width="65.333333333333343" height="24"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="20"/>
                                         <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <nil key="highlightedColor"/>
