@@ -7,16 +7,14 @@
 
 import UIKit
 
-class SettingsViewController: UIViewController {
+class SettingsViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout {
     
     @IBOutlet weak var topView: UIView!
-    
-    
     @IBOutlet weak var headerView: UIView!
-
     
-    @IBOutlet weak var shareView: UIView!
     
+    @IBOutlet weak var collectionView: UICollectionView!
+    let data : [SettingsModel] = SettingsModel.getSettingsData()
     
     
     override func viewDidLoad() {
@@ -26,8 +24,12 @@ class SettingsViewController: UIViewController {
         self.makeRoundedView(views: [
             topView,
             headerView,
-            shareView
         ])
+        
+        
+        // collection view
+        self.collectionView.delegate = self
+        self.collectionView.dataSource = self
         
     }
     
@@ -49,9 +51,68 @@ class SettingsViewController: UIViewController {
     }
     
     
-    // share btn
     
-    @IBAction func shareBtnAction(_ sender: Any) {
+    
+    // collection view
+    
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        return data.count
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "SettingsCollectionViewCell", for: indexPath) as! SettingsCollectionViewCell
+        
+        let item = self.data[indexPath.item]
+        
+        cell.imageView.image = UIImage(named: item.imgName)
+        cell.titleLabel.text = item.title
+        
+        return cell
+    }
+    
+    
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+        let isPad = UIDevice.current.userInterfaceIdiom == .pad
+        
+        let height : CGFloat = isPad ? 80 : 60
+        let width : CGFloat = collectionView.frame.width
+        
+//        let height : CGFloat = collectionView.frame.height / 4 - 10
+//        let width : CGFloat = collectionView.frame.width - 10
+        
+        
+        return CGSize(width: width, height: height)
+    }
+    
+    
+    
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        
+        switch indexPath.item {
+        case 0:
+            print("share app")
+            
+        case 1:
+            if let url = URL(string: privacyPolicyURL) {
+                UIApplication.shared.open(url)
+            }
+            
+        case 2:
+            if let url = URL(string: contactusURL) {
+                UIApplication.shared.open(url)
+            }
+            
+        case 3:
+            if let url = URL(string: termsNcondition) {
+                UIApplication.shared.open(url)
+            }
+            
+        default:
+            print("default")
+            break
+                
+        }
+        
     }
     
     

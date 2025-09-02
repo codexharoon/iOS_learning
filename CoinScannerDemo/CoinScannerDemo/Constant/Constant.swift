@@ -21,6 +21,7 @@ let IS_SUBSCRIBED_USER = "SUBSCRIBED_USER"
 //let userDefaults = UserDefaults.standard
 let privacyPolicyURL = "https://www.tstechnology.org/privacy.html"
 let termsNcondition = "https://www.tstechnology.org/Term&con.html"
+let contactusURL = "https://www.tstechnology.org/contect-us.html"
 
 let appstorePurchaseDesc = """
    Payment will be charged to your iTunes account at confirmation of purchase. Your subscription will automatically renew unless auto-renew is turned off at least 24-hours before the end of the current subscription period. Your account will be charged for renewal within 24-hours prior to the end of the current subscription period. Automatic renewals will cost the same price you were originally charged for the subscription.You can manage your subscriptions and turn off auto-renewal by going to your Account Settings on the App Store after purchase. Read our terms of service and Privacy Policy for more information. 
