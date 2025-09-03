@@ -8,7 +8,7 @@
 import UIKit
 import Alamofire
 
-class HomeViewController: UIViewController, CoinScannerDelegate, UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout,ExploreCoinCollectionViewCellDelegate {
+class HomeViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegate, UICollectionViewDelegateFlowLayout,ExploreCoinCollectionViewCellDelegate {
     
     @IBOutlet weak var headerView: UIView!
     @IBOutlet weak var proBtn: UIButton!
@@ -28,6 +28,7 @@ class HomeViewController: UIViewController, CoinScannerDelegate, UICollectionVie
     
     
     @IBOutlet weak var coinScannerImg: UIImageView!
+    @IBOutlet weak var coinCollectionBtn: UIButton!
     
     var showpremium = true
     
@@ -86,6 +87,10 @@ class HomeViewController: UIViewController, CoinScannerDelegate, UICollectionVie
         
 //        self.handlePurchaseCheck()
         
+        
+        // coin scanner observer
+        NotificationCenter.default.addObserver(self, selector: #selector(handleCoinScanner), name: .coinScanner, object: nil)
+        
     }
     
     
@@ -114,6 +119,25 @@ class HomeViewController: UIViewController, CoinScannerDelegate, UICollectionVie
     }
     
     
+    // handle coin scanner
+    
+    @objc func handleCoinScanner(notification : Notification){
+        let identifyCoinVC = self.storyboard?.instantiateViewController(withIdentifier: "IdentifyCoinViewController") as! IdentifyCoinViewController
+        
+        let image = notification.userInfo?["image"] as! UIImage
+        let coinData = notification.userInfo?["coinData"] as! AnalyzeCoinModel
+
+        identifyCoinVC.mergedImage = image
+        identifyCoinVC.coinData = coinData
+        
+        identifyCoinVC.modalPresentationStyle = .fullScreen
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+            self.present(identifyCoinVC,animated: true)
+        }
+    }
+    
+    
     
     // pro btn
     
@@ -134,189 +158,6 @@ class HomeViewController: UIViewController, CoinScannerDelegate, UICollectionVie
         self.present(SettingsVC, animated: true)
     }
     
-    
-    // handle coin scanner
-    
-    
-    func getMergedCoinImage(image: UIImage) {
-        let count = UserDefaults.standard.integer(forKey: UserDefKeys.coinScanCount)
-        
-        if isPremiumUser() {
-            self.getCoinData(image: image)
-        }else{
-            if count < 2 {
-                self.getCoinData(image: image)
-            }
-            else {
-                self.showProVC()
-            }
-        }
-        
-    }
-    
-    // api call
-    
-    func getCoinData(image : UIImage){
-        
-        DispatchQueue.main.async {
-            self.showBlurLoading()
-        }
-        
-        let url = "https://api-uqm7bmjpbq-uc.a.run.app/coin/analyze-coin"
-        
-        guard let imageData = image.jpegData(compressionQuality: 0.4) else {
-            print("no image data")
-            return
-        }
-        
-        AF.upload(multipartFormData: {formData in
-            formData.append(imageData, withName: "image",fileName: "coin.jpeg",mimeType: "image/jpeg")
-            
-        }, to: url)
-        .validate(statusCode: 200..<300)
-        .responseDecodable(of : Either<AnalyzeCoinModel,AnalyzeCoinFailureModel>.self){
-            response in
-            
-            self.removeBlurLoading()
-            
-            switch response.result {
-                case .success(let result):
-                
-                // save free scan in userDeafult
-                let count = UserDefaults.standard.integer(forKey: UserDefKeys.coinScanCount)
-                UserDefaults.standard.set(count+1, forKey: UserDefKeys.coinScanCount)
-                
-                    if let analyzeCoinResult = result.asFirst{
-                        
-                        if analyzeCoinResult.success{
-                            print(analyzeCoinResult)
-                            
-                            let identifyCoinVC = self.storyboard?.instantiateViewController(withIdentifier: "IdentifyCoinViewController") as! IdentifyCoinViewController
-                
-                            identifyCoinVC.mergedImage = image
-                            identifyCoinVC.coinData = analyzeCoinResult
-                            identifyCoinVC.modalPresentationStyle = .fullScreen
-                
-                            self.present(identifyCoinVC,animated: true)
-                            
-                        }
-                        else {
-                            DispatchQueue.main.async {
-                                self.showAlert()
-                            }
-                        }
-                    }
-                    else if let analyzeCoinFailureModelResult = result.asSecond{
-                        
-                        if analyzeCoinFailureModelResult.success{
-                            print(analyzeCoinFailureModelResult)
-                            
-                            DispatchQueue.main.async{
-                                self.showAlert(mesage: analyzeCoinFailureModelResult.analysis.rawResponse)
-                            }
-                        }
-                        else {
-                            DispatchQueue.main.async {
-                                self.showAlert()
-                            }
-                        }
-                    }
-                
-                case .failure(let error):
-                    if let urlError = error.underlyingError as? URLError{
-                        switch urlError.code {
-                        case .notConnectedToInternet:
-                            DispatchQueue.main.async {
-                                self.showAlert(title: "No Internet",mesage: "Check your internet connection!")
-                            }
-                        
-                        case .timedOut:
-                            DispatchQueue.main.async{
-                                self.showAlert(title: "Request Timeout",mesage: "Check your internet connection!")
-                            }
-                        
-                        case .cannotFindHost, .cannotConnectToHost:
-                            DispatchQueue.main.async{
-                                self.showAlert(title: "Host unreachable",mesage: "Something went wrong...")
-                            }
-                        
-                        default:
-                            print("error",error.localizedDescription)
-                            DispatchQueue.main.async {
-                                self.showAlert(title: "Something went wrong",mesage: "unable to reach to the server...")
-                            }
-                        }
-                    }
-                
-                else if let httpStatusCode = response.response?.statusCode{
-                    print(httpStatusCode)
-                    switch httpStatusCode{
-                    case 400:
-                        DispatchQueue.main.async {
-                            self.showAlert(mesage: "Bad Request")
-                        }
-                    case 401:
-                        DispatchQueue.main.async {
-                            self.showAlert(mesage: "Unauthorized attempt")
-                        }
-                    case 404:
-                        DispatchQueue.main.async {
-                            self.showAlert(mesage: "Not found")
-                        }
-                    case 500..<599:
-                        DispatchQueue.main.async {
-                            self.showAlert(mesage: "unable to reach to the server...")
-                        }
-                    default:
-                        print(httpStatusCode)
-                    }
-                }
-            }
-            
-        }
-    }
-    
-    
-    func showAlert(title : String = "Alert",mesage : String = "no coin related information found!"){
-        let alert = UIAlertController(title: title, message: mesage, preferredStyle: .alert)
-    
-        alert.addAction(UIAlertAction(title: "OK", style: .cancel, handler: {_ in
-            self.dismiss(animated: true)
-        }))
-    
-        self.present(alert,animated: true)
-    
-    }
-    
-    
-    func showBlurLoading(){
-        let blurEffect = UIBlurEffect(style: .systemUltraThinMaterialDark)
-        let blurEffectView = UIVisualEffectView(effect: blurEffect)
-        
-        blurEffectView.frame = self.view.bounds
-        blurEffectView.autoresizingMask = [.flexibleWidth,.flexibleHeight]
-        blurEffectView.tag = 999
-        
-        
-        let activityIndicator = UIActivityIndicatorView()
-        activityIndicator.color = .button
-        activityIndicator.center = blurEffectView.contentView.center
-        activityIndicator.style = .large
-        activityIndicator.startAnimating()
-        
-        blurEffectView.contentView.addSubview(activityIndicator)
-        
-        self.view.addSubview(blurEffectView)
-    }
-    
-    func removeBlurLoading(){
-        if let blurView = self.view.viewWithTag(999){
-            blurView.removeFromSuperview()
-        }
-    }
-    
-    
-    
     // identify coin
     
     
@@ -334,7 +175,6 @@ class HomeViewController: UIViewController, CoinScannerDelegate, UICollectionVie
         let coinScanVC = self.storyboard?.instantiateViewController(identifier: "CoinScannerViewController") as! CoinScannerViewController
         
         coinScanVC.modalPresentationStyle = .fullScreen
-        coinScanVC.delegate = self
         
         present(coinScanVC, animated: true)
     }
@@ -465,6 +305,28 @@ class HomeViewController: UIViewController, CoinScannerDelegate, UICollectionVie
         let width: CGFloat = isIpad ? 600 : 300
         
         return CGSize(width: width, height: height)
+    }
+    
+    
+    
+    // coin collection btn
+    
+    
+    @IBAction func coinCollectionBtnAction(_ sender: Any) {
+        self.showCoinCollectionVC()
+    }
+    
+    
+    
+    // show coin collection vc
+    
+    func showCoinCollectionVC(){
+        let coinCollectionVC = self.storyboard?.instantiateViewController(withIdentifier: "CoinCollectionViewController") as! CoinCollectionViewController
+        
+        coinCollectionVC.modalPresentationStyle = .fullScreen
+        coinCollectionVC.modalTransitionStyle = .crossDissolve
+        
+        self.present(coinCollectionVC, animated: true)
     }
     
     

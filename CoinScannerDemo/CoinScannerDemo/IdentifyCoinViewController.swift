@@ -211,10 +211,9 @@ class IdentifyCoinViewController: UIViewController, UICollectionViewDelegate, UI
     // collect btn
     
     @IBAction func collectBtnAction(_ sender: Any) {
+        SVProgressHUD.show()
         
         if let data = self.coinCollectionData{
-            
-            SVProgressHUD.show()
             
             Manager.shared.removeCoinCollection(coinCollection: data)
             
@@ -235,7 +234,7 @@ class IdentifyCoinViewController: UIViewController, UICollectionViewDelegate, UI
             return
         }
         
-        SVProgressHUD.show(withStatus: "Collecting...")
+//        SVProgressHUD.show(withStatus: "Collecting...")
         
         self.coinCollectionData = Manager.shared.addCoinCollection(image: image, coinData: coinData)
         
