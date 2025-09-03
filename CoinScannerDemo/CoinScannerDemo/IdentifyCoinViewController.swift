@@ -70,10 +70,6 @@ class IdentifyCoinViewController: UIViewController, UICollectionViewDelegate, UI
         
         self.mergedImageView.image = self.mergedImage
         
-        if let data = self.coinCollectionData {
-            self.changeCollectBtnUI()
-        }
-        
         self.setDataToUI()
         
         
@@ -107,6 +103,10 @@ class IdentifyCoinViewController: UIViewController, UICollectionViewDelegate, UI
         ]
         
         // collect btn
+        if self.coinCollectionData != nil {
+            self.changeCollectBtnUI()
+        }
+        
         self.collectBtn.layer.cornerRadius = 25
         self.collectBtn.layer.masksToBounds = true
         
@@ -117,7 +117,7 @@ class IdentifyCoinViewController: UIViewController, UICollectionViewDelegate, UI
         self.createCircleBtnWithBorderColor(btn: self.shareBtn)
         
     }
-    
+
     
     // set data to ui
     
@@ -241,13 +241,6 @@ class IdentifyCoinViewController: UIViewController, UICollectionViewDelegate, UI
         self.changeCollectBtnUI()
     
         SVProgressHUD.dismiss()
-        
-        // testing / checking...
-        let d = Manager.shared.fetchAllCoinCollectionData()
-        print(d)
-        
-        print(d.count)
-        
     }
     
     

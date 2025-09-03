@@ -88,7 +88,7 @@ class Manager{
         
         coinCollection.id = UUID()
         
-        coinCollection.imageData = image.pngData()
+        coinCollection.imageData = image.jpegData(compressionQuality: 0.4, )
         
         let analysis = coinData.analysis
         
