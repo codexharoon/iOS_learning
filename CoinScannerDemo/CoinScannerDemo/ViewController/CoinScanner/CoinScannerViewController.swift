@@ -16,7 +16,10 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     @IBOutlet weak var topView: UIView!
     
     @IBOutlet weak var backBtn: UIButton!
+    @IBOutlet weak var captureBtn: UIButton!
+    @IBOutlet weak var resetBtn: UIButton!
     
+    @IBOutlet weak var cameraBtnView: UIView!
     @IBOutlet weak var nextBtn: UIButton!
     
     @IBOutlet weak var cameraView: UIView!
@@ -37,11 +40,7 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     
     var lastDetectedCircleFrame : CGRect?
     
-    @IBOutlet weak var captureBtn: UIButton!
-    
-    @IBOutlet weak var resetBtn: UIButton!
-    
-    @IBOutlet weak var cameraBtnView: UIView!
+
     
 //    var frontImageRemoveBtn: UIButton!
 //    var backImageRemoveBtn: UIButton!

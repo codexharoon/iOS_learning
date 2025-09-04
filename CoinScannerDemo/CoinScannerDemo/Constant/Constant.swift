@@ -68,4 +68,11 @@ extension Notification.Name {
     static let loadProduct = Notification.Name("loadProduct")
     static let purchaseCheck = Notification.Name("purchaseCheck")
     static let  buySubscription = Notification.Name("buySubscription")
+    static let coinScanner = Notification.Name("CoinScanner")
+}
+
+
+struct UserDefKeys{
+    static let currencyConvertCount = "currencyConvertCount"
+    static let coinScanCount = "coinScanCount"
 }
