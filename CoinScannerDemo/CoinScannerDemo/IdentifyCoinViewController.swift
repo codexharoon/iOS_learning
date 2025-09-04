@@ -8,7 +8,7 @@
 import UIKit
 import SVProgressHUD
 
-class IdentifyCoinViewController: UIViewController, UICollectionViewDelegate, UICollectionViewDataSource, UICollectionViewDelegateFlowLayout {
+class IdentifyCoinViewController: UIViewController, UICollectionViewDelegate, UICollectionViewDataSource, UICollectionViewDelegateFlowLayout, UIDocumentPickerDelegate {
     
     @IBOutlet weak var topView: UIView!
     @IBOutlet weak var backBtn: UIButton!
@@ -268,14 +268,84 @@ class IdentifyCoinViewController: UIViewController, UICollectionViewDelegate, UI
         }
     }
     
+    
     // doc btn
     
     @IBAction func docBtnAction(_ sender: Any) {
+        let data = self.getPdfDataAndFileName()
+        
+        self.saveFile(pdfData: data.pdfData, fileName: data.fileName)
     }
+    
+    
+    func saveFile(pdfData : Data , fileName : String){
+        let tempUrl = FileManager.default.temporaryDirectory.appendingPathComponent(fileName)
+        
+        do{
+            try pdfData.write(to: tempUrl)
+            
+            let picker = UIDocumentPickerViewController(forExporting: [tempUrl])
+            
+            picker.delegate = self
+            
+            self.present(picker,animated: true)
+        }
+        catch let error {
+            print("error to save file : \(error.localizedDescription)")
+        }
+    }
+    
+    
+    func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+        print("file save at \(urls)")
+        controller.dismiss(animated: true)
+    }
+    
+    
+    func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+        controller.dismiss(animated: true)
+    }
+    
+    
     
     // share btn
     
+    
     @IBAction func shareBtnAction(_ sender: Any) {
+        let data = self.getPdfDataAndFileName()
+        
+        self.shareFile(pdfData: data.pdfData, fileName: data.fileName)
+    }
+    
+    
+    func shareFile(pdfData : Data , fileName : String){
+        let tempUrl = FileManager.default.temporaryDirectory.appendingPathComponent(fileName)
+        
+        do{
+            try pdfData.write(to: tempUrl)
+            
+            let activityVC = UIActivityViewController(activityItems: [tempUrl], applicationActivities: nil)
+            
+            if let popOver = activityVC.popoverPresentationController {
+                popOver.sourceView = self.shareBtn
+                popOver.sourceRect = self.shareBtn.bounds
+            }
+            
+            self.present(activityVC, animated: true)
+        }
+        catch let error {
+            print("error to share file : \(error.localizedDescription)")
+        }
+    }
+    
+    
+    
+    func getPdfDataAndFileName() -> (pdfData : Data ,fileName : String){
+        let pdfData = IdentifyCoinPdfGenerator.createCoinPdf(image: self.mergedImage, coinData: self.coinData)
+        
+        let fileName = "Coin_\(self.coinData.analysis.country.trimmingCharacters(in: .whitespacesAndNewlines))_\(Date().timeIntervalSince1970).pdf"
+        
+        return (pdfData,fileName)
     }
     
 
