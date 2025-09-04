@@ -507,18 +507,18 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
             
             guard let mergedImage = self.mergeImagesSideBySide(frontImage: frontImage, backImage: backImage) else {return}
             
-            let count = UserDefaults.standard.integer(forKey: UserDefKeys.coinScanCount)
-            
-            if isPremiumUser() {
+            if isPremiumUser(){
                 self.getCoinData(image: mergedImage)
-            }else{
-                if count < 2 {
+            }
+            else{
+                if CountManager.shared.hasCoinScanFreeTrailRemaining(){
                     self.getCoinData(image: mergedImage)
                 }
-                else {
+                else{
                     self.showProVC()
                 }
             }
+            
         }
     }
     
@@ -553,9 +553,8 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
             switch response.result {
                 case .success(let result):
                 
-                // save free scan in userDeafult
-                let count = UserDefaults.standard.integer(forKey: UserDefKeys.coinScanCount)
-                UserDefaults.standard.set(count+1, forKey: UserDefKeys.coinScanCount)
+                    // incr free trail
+                    CountManager.shared.incrementCoinScanCount()
                 
                     if let analyzeCoinResult = result.asFirst{
                         

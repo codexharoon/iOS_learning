@@ -180,13 +180,12 @@ class CurrencyConverterViewController: UIViewController {
     // convert value btn
     
     @IBAction func convertValueBtnAction(_ sender: Any) {
-        let count = UserDefaults.standard.integer(forKey: UserDefKeys.currencyConvertCount)
         
         if isPremiumUser(){
             self.convertCurrencyApiCall()
         }else{
             
-            if count < 2 {
+            if CountManager.shared.hasCurrencyConvertFreeTrailRemaining() {
                 self.convertCurrencyApiCall()
             }
             else{
@@ -244,9 +243,9 @@ class CurrencyConverterViewController: UIViewController {
                 switch response.result {
                 case .success(let data):
                     
-                    // save free convert in userDeafult
-                    let count = UserDefaults.standard.integer(forKey: UserDefKeys.currencyConvertCount)
-                    UserDefaults.standard.set(count+1, forKey: UserDefKeys.currencyConvertCount)
+                    // incr free trail
+                    
+                    CountManager.shared.incrementCurrencyConvertCount()
                     
                     print(data)
                     
