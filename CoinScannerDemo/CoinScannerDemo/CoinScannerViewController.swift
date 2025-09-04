@@ -563,8 +563,11 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
                         if analyzeCoinResult.success{
                             print(analyzeCoinResult)
                             
+                            let compressedImageData = image.jpegData(compressionQuality: 0.8)
+                            let compressedImage = UIImage(data: compressedImageData!)
+                            
                             NotificationCenter.default.post(name: .coinScanner, object: nil, userInfo: [
-                                "image" : image,
+                                "image" : compressedImage!,
                                 "coinData" : analyzeCoinResult
                             ])
                             
