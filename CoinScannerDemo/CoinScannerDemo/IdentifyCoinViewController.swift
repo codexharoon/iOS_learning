@@ -50,6 +50,7 @@ class IdentifyCoinViewController: UIViewController, UICollectionViewDelegate, UI
     
     var coinData : AnalyzeCoinModel!
     var coinCollectionData : CoinCollection?
+    var isComingFromCoinCollection : Bool = false
     
     
 
@@ -211,21 +212,34 @@ class IdentifyCoinViewController: UIViewController, UICollectionViewDelegate, UI
     // collect btn
     
     @IBAction func collectBtnAction(_ sender: Any) {
-        SVProgressHUD.show()
         
         if let data = self.coinCollectionData{
             
-            Manager.shared.removeCoinCollection(coinCollection: data)
+            let alert = UIAlertController(title: "Alert", message: "This Will Remove Your Coin From Collection", preferredStyle: .alert)
             
-            DispatchQueue.main.async {
-                self.collectBtn.setTitle("Collect it", for: .normal)
-                self.collectBtn.backgroundColor = #colorLiteral(red: 1, green: 0.7179999948, blue: 0.0120000001, alpha: 1)
-                self.collectBtn.tintColor = #colorLiteral(red: 1, green: 0.7179999948, blue: 0.0120000001, alpha: 1)
+            alert.addAction(UIAlertAction(title: "Remove", style: .destructive, handler: {_ in
+                    
+                Manager.shared.removeCoinCollection(coinCollection: data)
                 
-                SVProgressHUD.dismiss()
-            }
+                DispatchQueue.main.async {
+                    self.collectBtn.setTitle("Collect it", for: .normal)
+                    self.collectBtn.backgroundColor = #colorLiteral(red: 1, green: 0.7179999948, blue: 0.0120000001, alpha: 1)
+                }
+                
+                self.coinCollectionData = nil
+                
+                if self.isComingFromCoinCollection{
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5){
+                        self.dismiss(animated: true)
+                    }
+                }
+                
+            }))
             
-            self.coinCollectionData = nil
+            alert.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: nil))
+            
+            self.present(alert, animated: true)
+            
             return
         }
         
@@ -234,7 +248,7 @@ class IdentifyCoinViewController: UIViewController, UICollectionViewDelegate, UI
             return
         }
         
-//        SVProgressHUD.show(withStatus: "Collecting...")
+        SVProgressHUD.show()
         
         self.coinCollectionData = Manager.shared.addCoinCollection(image: image, coinData: coinData)
         

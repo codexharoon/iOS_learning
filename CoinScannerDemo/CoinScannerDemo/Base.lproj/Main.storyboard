@@ -798,8 +798,10 @@
                                                         <connections>
                                                             <outlet property="cellDataView" destination="2dZ-tc-hRQ" id="4EN-jR-tn8"/>
                                                             <outlet property="cellView" destination="c3Q-zl-VdP" id="8NV-G9-MwO"/>
+                                                            <outlet property="collectedBtn" destination="sV0-YI-I81" id="zaW-CB-ENF"/>
                                                             <outlet property="countryLabel" destination="XH3-Xu-aX1" id="F3g-mG-YAI"/>
                                                             <outlet property="imageView" destination="uGq-Wd-2N7" id="Jm7-xc-8oi"/>
+                                                            <outlet property="nextBtn" destination="jU5-25-3nm" id="ziy-q1-zsc"/>
                                                             <outlet property="yearPlusEdgeLabel" destination="Xlp-11-O8H" id="Ufg-13-xLk"/>
                                                         </connections>
                                                     </collectionViewCell>

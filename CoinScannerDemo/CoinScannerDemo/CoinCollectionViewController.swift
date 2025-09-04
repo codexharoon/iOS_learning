@@ -212,6 +212,7 @@ class CoinCollectionViewController: UIViewController, UICollectionViewDelegate, 
         identifyCoinVC.mergedImage = image
         identifyCoinVC.coinData = coinData
         identifyCoinVC.coinCollectionData = coinCollectionData
+        identifyCoinVC.isComingFromCoinCollection = true
         
         identifyCoinVC.modalPresentationStyle = .fullScreen
 
