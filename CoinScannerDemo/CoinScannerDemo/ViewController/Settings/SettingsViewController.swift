@@ -13,6 +13,10 @@ class SettingsViewController: UIViewController, UICollectionViewDataSource, UICo
     @IBOutlet weak var headerView: UIView!
     
     
+    @IBOutlet weak var coinXLabel: UILabel!
+    @IBOutlet weak var accessAllFeatureLabel: UILabel!
+    @IBOutlet weak var proBtn: UIButton!
+    
     @IBOutlet weak var collectionView: UICollectionView!
     let data : [SettingsModel] = SettingsModel.getSettingsData()
     
@@ -31,6 +35,39 @@ class SettingsViewController: UIViewController, UICollectionViewDataSource, UICo
         self.collectionView.delegate = self
         self.collectionView.dataSource = self
         
+        
+        
+        // observer
+        
+        NotificationCenter.default.addObserver(self, selector: #selector(handlePurchaseCheck), name: .purchaseCheck, object: nil)
+        
+        self.handlePurchaseCheck()
+        
+    }
+    
+    
+    
+    // purchase check
+    
+    @objc func handlePurchaseCheck(){
+        if isPremiumUser(){
+            self.accessAllFeatureLabel.isHidden = true
+            self.proBtn.isUserInteractionEnabled = false
+            
+            let isPad = UIDevice.current.userInterfaceIdiom == .pad
+            let fontSize : CGFloat = isPad ? 80 : 40
+            self.coinXLabel.font = UIFont.systemFont(ofSize: fontSize, weight: .bold)
+            
+            
+        }else{
+            self.accessAllFeatureLabel.isHidden = false
+            self.proBtn.isUserInteractionEnabled = true
+        }
+    }
+    
+    
+    @IBAction func proBttnAction(_ sender: Any) {
+        self.showProVC()
     }
     
     
@@ -90,7 +127,9 @@ class SettingsViewController: UIViewController, UICollectionViewDataSource, UICo
         
         switch indexPath.item {
         case 0:
-            print("share app")
+            if let url = URL(string: "https://apps.apple.com/app/" + appId) {
+                UIApplication.shared.open(url)
+            }
             
         case 1:
             if let url = URL(string: privacyPolicyURL) {
@@ -113,6 +152,18 @@ class SettingsViewController: UIViewController, UICollectionViewDataSource, UICo
                 
         }
         
+    }
+    
+    
+    
+    // show pro vc
+    
+    func showProVC(){
+        let ProViewController = self.storyboard?.instantiateViewController(withIdentifier: "ProViewController") as! ProViewController
+        
+        ProViewController.modalPresentationStyle = .fullScreen
+        
+        self.present(ProViewController, animated: true)
     }
     
     

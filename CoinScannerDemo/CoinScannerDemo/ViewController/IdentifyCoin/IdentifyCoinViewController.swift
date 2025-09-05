@@ -108,6 +108,8 @@ class IdentifyCoinViewController: UIViewController, UICollectionViewDelegate, UI
             self.changeCollectBtnUI()
         }
         
+        self.collectBtn.layer.borderColor = #colorLiteral(red: 1, green: 0.7179999948, blue: 0.0120000001, alpha: 1)
+        self.collectBtn.layer.borderWidth = 1
         self.collectBtn.layer.cornerRadius = 25
         self.collectBtn.layer.masksToBounds = true
         
@@ -223,7 +225,7 @@ class IdentifyCoinViewController: UIViewController, UICollectionViewDelegate, UI
                 
                 DispatchQueue.main.async {
                     self.collectBtn.setTitle("Collect it", for: .normal)
-                    self.collectBtn.backgroundColor = #colorLiteral(red: 1, green: 0.7179999948, blue: 0.0120000001, alpha: 1)
+                    self.collectBtn.backgroundColor = #colorLiteral(red: 0.1059999987, green: 0.2820000052, blue: 0.3729999959, alpha: 1)
                 }
                 
                 self.coinCollectionData = nil
@@ -262,9 +264,7 @@ class IdentifyCoinViewController: UIViewController, UICollectionViewDelegate, UI
     func changeCollectBtnUI(){
         DispatchQueue.main.async {
             self.collectBtn.setTitle("Collected", for: .normal)
-            self.collectBtn.backgroundColor = UIColor.clear
-            self.collectBtn.layer.borderColor = #colorLiteral(red: 1, green: 0.7179999948, blue: 0.0120000001, alpha: 1)
-            self.collectBtn.layer.borderWidth = 1
+            self.collectBtn.backgroundColor = #colorLiteral(red: 1, green: 0.7179999948, blue: 0.0120000001, alpha: 1)
         }
     }
     

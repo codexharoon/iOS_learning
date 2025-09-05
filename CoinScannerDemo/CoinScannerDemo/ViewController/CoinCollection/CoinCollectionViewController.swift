@@ -12,6 +12,8 @@ class CoinCollectionViewController: UIViewController, UICollectionViewDelegate, 
     
     @IBOutlet weak var topView: UIView!
     @IBOutlet weak var bottomView: UIView!
+
+    @IBOutlet weak var noCollectionView: UIView!
     
     @IBOutlet weak var homeBtn: UIButton!
     @IBOutlet weak var coinScannerImg: UIImageView!
@@ -122,6 +124,7 @@ class CoinCollectionViewController: UIViewController, UICollectionViewDelegate, 
         
         DispatchQueue.main.async {
             self.coinCollections = data
+            self.checkForNoCollectionData()
             self.collectionView.reloadData()
         }
         
@@ -201,6 +204,19 @@ class CoinCollectionViewController: UIViewController, UICollectionViewDelegate, 
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
         return CGFloat(30)
+    }
+    
+    
+    
+    // check for no collection data
+    func checkForNoCollectionData(){
+        if self.coinCollections.count == 0 {
+            self.noCollectionView.isHidden = false
+            self.collectionView.isHidden = true
+        }else{
+            self.noCollectionView.isHidden = true
+            self.collectionView.isHidden = false
+        }
     }
     
     
