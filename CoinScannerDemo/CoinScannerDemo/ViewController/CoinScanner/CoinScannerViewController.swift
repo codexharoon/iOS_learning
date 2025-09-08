@@ -166,20 +166,21 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
     // camera setup
     
     func setupCamera(){
+        guard let camera = AVCaptureDevice.default(for: .video) else {
+            print("no camera")
+            return
+        }
+        
         session.beginConfiguration()
-//        session.sessionPreset = .high
         
         self.session.sessionPreset = .photo
         
-        guard let camera = AVCaptureDevice.default(for: .video),
-              let input = try? AVCaptureDeviceInput(device: camera) else {return}
-        
-        if session.canAddInput(input){
+        if let input = try? AVCaptureDeviceInput(device: camera),
+           session.canAddInput(input) {
             session.addInput(input)
         }
         
         if session.canAddOutput(photoOutput){
-//            session.canAddOutput(photoOutput)
             session.addOutput(photoOutput)
         }
         
@@ -206,7 +207,6 @@ class CoinScannerViewController: UIViewController, AVCaptureVideoDataOutputSampl
             session.addOutput(videoOutput)
         }
         
-//        session.startRunning()
         session.commitConfiguration()
     }
     

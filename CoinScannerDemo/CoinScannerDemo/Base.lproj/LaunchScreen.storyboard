@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="01J-lp-oVM">
-    <device id="retina6_0" orientation="portrait" appearance="light"/>
+    <device id="retina6_3" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
@@ -14,17 +14,14 @@
             <objects>
                 <viewController id="01J-lp-oVM" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Ze5-6b-2t3">
-                        <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
+                        <rect key="frame" x="0.0" y="0.0" width="402" height="874"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Gfh-BN-VXR">
-                                <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
+                                <rect key="frame" x="0.0" y="124" width="402" height="682"/>
                                 <subviews>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="redraw" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="launch" translatesAutoresizingMaskIntoConstraints="NO" id="xIm-u0-rmw">
-                                        <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
-                                    </imageView>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" usesAttributedText="YES" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="p0z-0Q-A0c">
-                                        <rect key="frame" x="55" y="337.66666666666669" width="280.33333333333331" height="169"/>
+                                    <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" usesAttributedText="YES" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="p0z-0Q-A0c">
+                                        <rect key="frame" x="61" y="256.66666666666669" width="280.33333333333331" height="168.66666666666669"/>
                                         <attributedString key="attributedText">
                                             <fragment content="CoinX">
                                                 <attributes>
@@ -34,7 +31,7 @@
                                                 </attributes>
                                             </fragment>
                                         </attributedString>
-                                        <nil key="highlightedColor"/>
+                                        <color key="highlightedColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                         <variation key="heightClass=regular-widthClass=regular">
                                             <attributedString key="attributedText">
                                                 <fragment content="CoinX">
@@ -47,8 +44,8 @@
                                             </attributedString>
                                         </variation>
                                     </label>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" usesAttributedText="YES" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="X30-ga-RoT">
-                                        <rect key="frame" x="70" y="656.66666666666663" width="250" height="56"/>
+                                    <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" usesAttributedText="YES" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="X30-ga-RoT">
+                                        <rect key="frame" x="76" y="578" width="250" height="56"/>
                                         <constraints>
                                             <constraint firstAttribute="width" constant="250" id="N8O-rT-VuE">
                                                 <variation key="heightClass=regular-widthClass=regular" constant="400"/>
@@ -86,37 +83,40 @@
                                             </attributedString>
                                         </variation>
                                     </label>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Get started screen" translatesAutoresizingMaskIntoConstraints="NO" id="xIm-u0-rmw">
+                                        <rect key="frame" x="0.0" y="0.0" width="402" height="682"/>
+                                    </imageView>
                                 </subviews>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
-                                    <constraint firstAttribute="bottom" secondItem="xIm-u0-rmw" secondAttribute="bottom" id="7JI-rj-e0j"/>
                                     <constraint firstItem="X30-ga-RoT" firstAttribute="centerX" secondItem="Gfh-BN-VXR" secondAttribute="centerX" id="AIu-S5-dbn"/>
-                                    <constraint firstAttribute="trailing" secondItem="xIm-u0-rmw" secondAttribute="trailing" id="E4T-hi-vzJ"/>
+                                    <constraint firstItem="xIm-u0-rmw" firstAttribute="leading" secondItem="Gfh-BN-VXR" secondAttribute="leading" id="E4l-cL-NAV"/>
                                     <constraint firstItem="p0z-0Q-A0c" firstAttribute="centerY" secondItem="Gfh-BN-VXR" secondAttribute="centerY" id="FWU-sL-rDx"/>
-                                    <constraint firstItem="xIm-u0-rmw" firstAttribute="top" secondItem="Gfh-BN-VXR" secondAttribute="top" id="NZF-gV-ryZ"/>
+                                    <constraint firstAttribute="bottom" secondItem="X30-ga-RoT" secondAttribute="bottom" constant="48" id="JtL-Gs-W0M"/>
+                                    <constraint firstAttribute="trailing" secondItem="xIm-u0-rmw" secondAttribute="trailing" id="MHV-zV-jHw"/>
+                                    <constraint firstItem="xIm-u0-rmw" firstAttribute="top" secondItem="Gfh-BN-VXR" secondAttribute="top" id="PDO-GB-fwa"/>
+                                    <constraint firstAttribute="bottom" secondItem="xIm-u0-rmw" secondAttribute="bottom" id="UYp-e5-dqv"/>
                                     <constraint firstItem="p0z-0Q-A0c" firstAttribute="centerX" secondItem="Gfh-BN-VXR" secondAttribute="centerX" id="coY-XY-bee"/>
-                                    <constraint firstItem="xIm-u0-rmw" firstAttribute="leading" secondItem="Gfh-BN-VXR" secondAttribute="leading" id="iHQ-OK-IKk"/>
-                                    <constraint firstItem="X30-ga-RoT" firstAttribute="top" secondItem="p0z-0Q-A0c" secondAttribute="bottom" constant="150" id="k7q-Mm-xj3"/>
                                 </constraints>
                             </view>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" name="PrimaryColor"/>
                         <constraints>
-                            <constraint firstItem="Gfh-BN-VXR" firstAttribute="top" secondItem="Ze5-6b-2t3" secondAttribute="top" id="Div-Jl-qJ0"/>
                             <constraint firstItem="Gfh-BN-VXR" firstAttribute="trailing" secondItem="6Tk-OE-BBY" secondAttribute="trailing" id="H0p-Hw-Na6"/>
+                            <constraint firstItem="Gfh-BN-VXR" firstAttribute="bottom" secondItem="6Tk-OE-BBY" secondAttribute="bottom" id="lof-dQ-dw1"/>
                             <constraint firstItem="Gfh-BN-VXR" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="mjS-gc-T09"/>
-                            <constraint firstAttribute="bottom" secondItem="Gfh-BN-VXR" secondAttribute="bottom" id="nNn-5Y-DOi"/>
+                            <constraint firstItem="Gfh-BN-VXR" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="n4N-XO-a8G"/>
                         </constraints>
                     </view>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="iYj-Kq-Ea1" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="52.671755725190835" y="374.64788732394368"/>
+            <point key="canvasLocation" x="52.238805970149251" y="374.14187643020591"/>
         </scene>
     </scenes>
     <resources>
-        <image name="launch" width="1760" height="3824"/>
+        <image name="Get started screen" width="880" height="1912"/>
         <namedColor name="ButtonColor">
             <color red="1" green="0.71799999475479126" blue="0.012000000104308128" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
