@@ -151,6 +151,8 @@ class ProViewController: UIViewController, UICollectionViewDelegate, UICollectio
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "plancell", for: indexPath) as! ProPlansCollectionViewCell
         
+        cell.priceBreakDownLabel.attributedText = nil
+        
         cell.titleLabel.text = plans[indexPath.item]
         cell.subTitleLabel.text = planType[indexPath.item]
         
@@ -163,7 +165,7 @@ class ProViewController: UIViewController, UICollectionViewDelegate, UICollectio
                 let attributeString = NSMutableAttributedString(string: lifetimePrice)
                 attributeString.addAttribute(NSAttributedString.Key.strikethroughStyle, value: NSUnderlineStyle.thick.rawValue, range: NSRange(location: 0, length: attributeString.length))
                 attributeString.addAttribute(NSAttributedString.Key.strikethroughColor, value: UIColor.red, range: NSRange(location: 0, length: attributeString.length))
-                cell.priceLabel.attributedText = attributeString
+                cell.priceBreakDownLabel.attributedText = attributeString
             }
         } else {
             cell.priceLabel.text = "$" + String(amount[indexPath.item])
@@ -206,8 +208,9 @@ class ProViewController: UIViewController, UICollectionViewDelegate, UICollectio
             if indexPath.item == 1{
                 changeButton()
             } else if indexPath.item == 0{
-                let str = NSAttributedString(string: "SUBSCRIBE", attributes: [NSAttributedString.Key.font: UIFont.boldSystemFont(ofSize: CGFloat(size))])
-                continueBtn.setAttributedTitle(str, for: .normal)
+//                let str = NSAttributedString(string: "SUBSCRIBE", attributes: [NSAttributedString.Key.font: UIFont.boldSystemFont(ofSize: CGFloat(size))])
+//                continueBtn.setAttributedTitle(str, for: .normal)
+                changeButton()
             } else if indexPath.item == 2{
                 let str = NSAttributedString(string: "SUBSCRIBE NOW", attributes: [NSAttributedString.Key.font: UIFont.boldSystemFont(ofSize: CGFloat(size))])
                 continueBtn.setAttributedTitle(str, for: .normal)
@@ -258,7 +261,7 @@ extension ProViewController{
         let paragraphStyle = NSMutableParagraphStyle()
         paragraphStyle.alignment = .center
         
-        if let prod = getSelectedPro(id: monthSub) {
+        if let prod = getSelectedPro(id: productList[selectedProduct]) {
             let amount = prod.localizedPrice ?? ""
             continueBtn.setTitle("", for: .normal)
             
@@ -269,7 +272,8 @@ extension ProViewController{
                 NSAttributedString.Key.paragraphStyle: paragraphStyle
             ])
             let newLineStr = NSAttributedString(string: "\n")
-            let freestring = NSAttributedString(string: "then \(amount) per month", attributes: [
+            let freestring = NSAttributedString(
+                string: "then \(amount) per \(selectedProduct == 0 ? "week" : "month")", attributes: [
                 NSAttributedString.Key.font: UIFont.systemFont(ofSize: subTextFontSize),
                 NSAttributedString.Key.foregroundColor: #colorLiteral(red: 0.00800000038, green: 0.1879999936, blue: 0.2779999971, alpha: 1),
                 NSAttributedString.Key.paragraphStyle: paragraphStyle
@@ -289,7 +293,8 @@ extension ProViewController{
             ])
             // attributeString.addAttribute(.font, value: UIFont.systemFont(ofSize: 24))
             let newLineStr = NSAttributedString(string: "\n")
-            let freestring = NSAttributedString(string: "then $9.99 per month", attributes: [
+            let freestring = NSAttributedString(
+                string: "then \(self.amount[selectedProduct]) per \(selectedProduct == 0 ? "week" : "month")", attributes: [
                 NSAttributedString.Key.font: UIFont.systemFont(ofSize: subTextFontSize),
                 NSAttributedString.Key.foregroundColor: #colorLiteral(red: 0.00800000038, green: 0.1879999936, blue: 0.2779999971, alpha: 1),
                 NSAttributedString.Key.paragraphStyle: paragraphStyle

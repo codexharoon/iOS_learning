@@ -21,7 +21,12 @@ class ProPlansCollectionViewCell: UICollectionViewCell {
     
     override func awakeFromNib() {
         self.cellView.layer.cornerRadius = 25
+    }
+    
+    override func prepareForReuse() {
+        super.prepareForReuse()
         
+        priceBreakDownLabel.attributedText = nil
     }
     
 }
